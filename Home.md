@@ -8,7 +8,8 @@ public class ReadyListener implements EventListener
 {
     public static void main(String[] args)
     {
-        JDA jda = new JDABuilder(args[0], args[1]).addListener(new ReadyListener()).build();
+        JDA jda = new JDABuilder(args[0], args[1])
+            .addListener(new ReadyListener()).build();
     }
 
     @Override
