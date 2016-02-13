@@ -9,7 +9,7 @@ public class ReadyListener implements EventListener
     public static void main(String[] args)
     {
         JDA jda = new JDABuilder(args[0], args[1])
-            .addListener(new ReadyListener()).build();
+            .addListener(new ReadyListener()).buildAsync();
     }
 
     @Override
@@ -26,7 +26,7 @@ public class MessageListener extends ListenerAdapter
 {
     public static void main(String[] args)
     {
-        JDA jda = new JDABuilder(args[0], args[1]).build();
+        JDA jda = new JDABuilder(args[0], args[1]).buildAsync();
         jda.addListener(new MessageListener());
     }
 
