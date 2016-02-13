@@ -1,0 +1,31 @@
+# How to start developing with JDA in Eclipse
+
+1. If you have *Eclipse IDE for Java Developers* installed, skip to **2.**, otherwise you need to install the *Gradle Integration plugin* first:
+  - Open up Eclipse and go to the Marketplace (located under the *Help* tab)
+  - Search for *"gradle"* and install ***Gradle Integration for Eclipse***
+  - After the plugin is installed, relaunch Eclipse
+- Right click within *Package/Project Explorer* and select **New > Other...**
+- In the *Gradle* folder, select **Gradle Project**
+
+  ![Gradle Project](https://i.imgur.com/74F6MgS.png)
+- Type a name for your Project and click on *Finish*. Your setup should look like this at this point:
+
+  ![Folder Structure](https://i.imgur.com/oDJOnCm.png)
+- Delete the classes within `src/main/java` and `src/test/java`
+- Open up and edit the file `build.gradle`
+- Replace its content with the following code:
+
+  ```java
+  apply plugin: 'java'
+
+  repositories {
+    mavenCentral()
+  }
+
+  dependencies {
+    // Modify the following based on the latest recommended build!
+    compile 'net.dv8tion:JDA:1.2.1_106'
+  }
+  ```
+- Save the file and do the following: *Right click your project > Gradle > Refresh Gradle Project*
+- Once all of the dependencies have been downloaded, create your desired packages/classes in `src/main/java` and start coding!
