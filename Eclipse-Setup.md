@@ -24,7 +24,7 @@
 
   dependencies {
     // Modify the following based on the latest recommended build!
-    compile 'net.dv8tion:JDA:1.2.1_106'
+    compile 'net.dv8tion:JDA:1.2.2_139'
   }
   ```
 - Save the file and do the following: *Right click your project > Gradle > Refresh Gradle Project*
