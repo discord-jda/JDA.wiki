@@ -27,5 +27,5 @@
     compile 'net.dv8tion:JDA:1.2.2_139'
   }
   ```
-- Save the file and do the following: *Right click your project > Gradle > Refresh Gradle Project*
+- Save the file and do the following: *Right click your project > Gradle > Refresh All*
 - Once all of the dependencies have been downloaded, create your desired packages/classes in `src/main/java` and start coding!
