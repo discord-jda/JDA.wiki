@@ -1,4 +1,4 @@
-# How to start developing with JDA in Eclipse
+# How to start developing with Eclipse
 
 1. If you have *Eclipse IDE for Java Developers* installed, skip to **2.**, otherwise you need to install the *Gradle Integration plugin* first:
   - Open up Eclipse and go to the Marketplace (located under the *Help* tab)
