@@ -18,13 +18,22 @@
   ```java
   apply plugin: 'java'
 
-  repositories {
-    mavenCentral()
+  dependencies {
+    compile 'net.dv8tion:JDA:1.2.2_139'
   }
 
-  dependencies {
-    // Modify the following based on the latest recommended build!
-    compile 'net.dv8tion:JDA:1.2.2_139'
+  repositories {
+    mavenCentral()  //Used for Maven Central artifacts
+
+    //Used for JDA dependency: tritonus_dsp
+    maven {
+      url "http://lutece.paris.fr/nexus/content/repositories/lutece_third_party/"
+    }
+   
+    //Used for JDA dependency: jFLAC and JAADec
+    maven {
+      url "https://github.com/DV8FromTheWorld/Maven-Repository/raw/master/repo"
+    }
   }
   ```
 - Save the file and do the following: *Right click your project > Gradle > Refresh All*
