@@ -1,8 +1,8 @@
 # How to start developing with Eclipse
 
-1. If you have *Eclipse IDE for Java Developers* installed, skip to **2.**, otherwise you need to install the *Gradle Integration plugin* first:
+1. If you have *Eclipse IDE for Java Developers* installed, skip to **2.**, otherwise you need to install the *Buildship Gradle Integration plugin* first:
   - Open up Eclipse and go to the Marketplace (located under the *Help* tab)
-  - Search for *"gradle"* and install ***Gradle Integration for Eclipse***
+  - Search for *"gradle"* and install ***Buildship Gradle Integration*** ([Plugin-Page](http://marketplace.eclipse.org/content/buildship-gradle-integration))
   - After the plugin is installed, relaunch Eclipse
 - Right click within *Package/Project Explorer* and select **New > Other...**
 - In the *Gradle* folder, select **Gradle Project**
