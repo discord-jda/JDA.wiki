@@ -1,8 +1,8 @@
 ## How to start developing with Eclipse
 
 To start developing with Eclipse, follow one of the guides below:
-- [[Normal Setup|normal-setup]]
-- [[Gradle Setup|gradle-setup]]
+- [Normal Setup](#normal-setup)
+- [Gradle Setup](#gradle-setup)
 
 ***
 ####Normal Setup
