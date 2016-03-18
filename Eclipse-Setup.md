@@ -1,4 +1,40 @@
-# How to start developing with Eclipse
+## How to start developing with Eclipse
+
+To start developing with Eclipse, follow one of the guides below:
+- [[Normal Setup|normal-setup]]
+- [[Gradle Setup|gradle-setup]]
+
+***
+####Normal Setup
+
+1. Download the latest (Binary) version of JDA (with Dependencies):
+  - (Recommended) <https://github.com/DV8FromTheWorld/JDA/releases/>
+  - (Latest/Dev) <http://ci.dv8tion.net/job/JDA/>
+2. Create a new Java Project
+3. Fill out the bot name, and set it to Java 8 (if available).
+
+  ![Java 8](http://i.imgur.com/vKYZ1dC.png)
+4. Right click the project, go to **Properties**
+5. Click on **Java Build Path**, then click on **Libraries**, then on **Add External JARs...**
+
+  ![Add JDA](http://i.imgur.com/tyNSwsM.png)
+6. Add your downloaded **JDA-withDependencies-x.x.x_xxx.jar** and expand It's properties
+  - If you don't want Javadoc and source annotations, skip to 11.
+
+  ![Added And Expanded](http://i.imgur.com/YMjy3ZR.png)
+7. Click on **Source Attachment**, then on **Edit...** then mark **External Locations* and click on *External File**
+
+  ![External File](http://i.imgur.com/KW4XFn9.png)
+8. Here, add your **JDA-x.x.x_xxx-sources.jar** and click on **OK**
+9. Next, click on **Javadoc Location**, then on **Edit...**, then mark **Javadoc in archive** and click on **Browse**
+
+  ![Javadoc](http://i.imgur.com/3j5MKnu.png)
+10. Here, add your **JDA-x.x.x_xxx-javadoc.jar** and click on **OK**
+
+You Are Done! You can start by taking a look at the examples [Here](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) or **Reading** the docs [Here](http://ci.dv8tion.net/job/JDA/lastCompletedBuild/javadoc/).
+
+***
+####Gradle Setup
 
 1. If you have *Eclipse IDE for Java Developers* installed, skip to **2.**, otherwise you need to install the *Buildship Gradle Integration plugin* first:
   - Open up Eclipse and go to the Marketplace (located under the *Help* tab)
