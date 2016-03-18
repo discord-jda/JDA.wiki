@@ -1,8 +1,8 @@
 ## How to start developing with Eclipse
 
 To start developing with Eclipse, follow one of the guides below:
-- [Normal Setup](#normal-setup)
-- [Gradle Setup](#gradle-setup)
+- [[Normal Setup|Eclipse-Setup#normal-setup]]
+- [[Gradle Setup|Eclipse-Setup#gradle-setup]]
 
 ***
 ####Normal Setup
@@ -22,7 +22,7 @@ To start developing with Eclipse, follow one of the guides below:
   - If you don't want Javadoc and source annotations, skip to 11.
 
   ![Added And Expanded](http://i.imgur.com/YMjy3ZR.png)
-7. Click on **Source Attachment**, then on **Edit...** then mark **External Locations* and click on *External File**
+7. Click on **Source Attachment**, then on **Edit...**, then mark **External Locations** and click on **External File**
 
   ![External File](http://i.imgur.com/KW4XFn9.png)
 8. Here, add your **JDA-x.x.x_xxx-sources.jar** and click on **OK**
