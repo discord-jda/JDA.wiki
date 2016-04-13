@@ -61,6 +61,25 @@ You Are Done! You can start by taking a look at the examples [Here](https://gith
   repositories {
     jcenter()
   }
+
+  task fatJar(type: Jar) {
+      manifest {
+          attributes 'Main-Class': 'your.main.class.goes.Here'
+      }
+  
+      from { 
+          configurations.compile.collect {
+              dependency ->
+              if (dependency.directory) {
+                  return dependency
+              } else {
+                  return zipTree(dependency)
+              }
+          }
+      }
+      with jar
+  }
   ```
+- Adjust the version of JDA you want to use (see dependencies-section of file) and fill in your Main-Class as soon as you have one (the one containing your `public static void main(String[] args)` method)
 - Save the file and do the following: *Right click your project > Gradle > Refresh All*
 - Once all of the dependencies have been downloaded, create your desired packages/classes in `src/main/java` and start coding!
