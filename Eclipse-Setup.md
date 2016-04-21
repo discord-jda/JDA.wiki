@@ -55,7 +55,7 @@ You Are Done! You can start by taking a look at the examples [Here](https://gith
   apply plugin: 'java'
 
   dependencies {
-    compile 'net.dv8tion:JDA:1.3.0_188'
+    compile 'net.dv8tion:JDA:X.X.X_XXX'
   }
 
   repositories {
