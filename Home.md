@@ -8,7 +8,7 @@ public class ReadyListener implements EventListener
 {
     public static void main(String[] args)
     {
-        JDA jda = new JDABuilder(args[0], args[1])
+        JDA jda = new JDABuilder().setBotToken(args[0])
             .addListener(new ReadyListener()).buildAsync();
     }
 
@@ -26,7 +26,7 @@ public class MessageListener extends ListenerAdapter
 {
     public static void main(String[] args)
     {
-        JDA jda = new JDABuilder(args[0], args[1]).buildAsync();
+        JDA jda = new JDABuilder().setBotToken(args[0]).buildAsync();
         jda.addListener(new MessageListener());
     }
 
@@ -34,7 +34,7 @@ public class MessageListener extends ListenerAdapter
     public void onMessageReceived(MessageReceivedEvent event)
     {
         System.out.printf("[%s][%s] %s: %s\n", event.getGuild().getName(),
-            event.getChannel().getName(), event.getAuthor().getUsername(),
+            event.getTextChannel().getName(), event.getAuthor().getUsername(),
             event.getMessage().getContent());
     }
 }
@@ -78,27 +78,6 @@ and create your PR into that same branch. **We will be rejecting any PRs to mast
 
 It is also highly recommended to get in touch with the Devs via the Discord API Guild (see section above).
 
-## TODO
-* Voice (The current focus and planned for v1.3.0) (gonna take some time)
-  * Sending audio
-  * Receiving audio
-    * Ability to access a single combined stream and individual user audio streams.
-  * Usage examples
-  * Extensive documentation
-* Read-States (which Message was last read in which channel)
-
 ## Dependencies:
 This project requires **Java 8**.<br>
-All dependencies are managed automatically by Gradle.
- * NV Websocket Client
-   * Version: **1.16**
-   * [Github](https://github.com/TakahikoKawasaki/nv-websocket-client)
-   * [Central Repository](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22com.neovisionaries%22%20AND%20a%3A%22nv-websocket-client%22)
- * Apache Commons Lang3
-   * Version: **3.4**
-   * [Website](https://commons.apache.org/proper/commons-lang/)
-   * [Central Repository](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.apache.commons%22%20AND%20a%3A%22commons-lang3%22)
- * json.org
-   * Version: **20150729**
-   * [Github](https://github.com/douglascrockford/JSON-java)
-   * [Central Repository](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22org.json%22%20AND%20a%3A%22json%22)
+For other dependencies, see [README](https://github.com/DV8FromTheWorld/JDA/tree/master/README.md)
