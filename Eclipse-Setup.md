@@ -3,6 +3,7 @@
 To start developing with Eclipse, follow one of the guides below:
 - [[Normal Setup|Eclipse-Setup#normal-setup]]
 - [[Gradle Setup|Eclipse-Setup#gradle-setup]]
+- [[Maven Setup|Eclipse-Setup#maven-setup]]
 
 ***
 ####Normal Setup
@@ -83,3 +84,86 @@ You Are Done! You can start by taking a look at the examples [Here](https://gith
 - Adjust the version of JDA you want to use (see dependencies-section of file) and fill in your Main-Class as soon as you have one (the one containing your `public static void main(String[] args)` method)
 - Save the file and do the following: *Right click your project > Gradle > Refresh All*
 - Once all of the dependencies have been downloaded, create your desired packages/classes in `src/main/java` and start coding!
+
+***
+####Maven Setup
+
+Prerequisites: Maven-Plugin and local Maven installation
+
+1. Create a new Maven project. (File -> New -> Other -> Maven -> Maven Project)
+2. Now let's start configuring it, first off, open up your pom.xml and add the following lines right after `</description>`
+  ```xml
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+  </properties>
+  ```
+  - This will make your project support UTF-8 characters (So you can have it on Japanese servers for example) and also force Java 8, which is needed.
+
+3. Now let's add JDA's repository so we can fetch the jar (Place this after `</properties>`)
+  ```xml
+  <repositories>
+    <repository>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+      <id>bintray-dv8fromtheworld-maven</id>
+      <name>bintray</name>
+      <url>http://dl.bintray.com/dv8fromtheworld/maven</url>
+    </repository>
+  </repositories>
+  ```
+
+4. Now, add the dependency, make sure you change `X.X.X_XXX` to the latest version number (Check out at http://ci.dv8tion.net/job/JDA/)
+  ```xml
+  <dependencies>
+    <dependency>
+      <groupId>net.dv8tion</groupId>
+      <artifactId>JDA</artifactId>
+      <version>X.X.X_XXX</version>
+      <type>jar</type>
+      <scope>compile</scope>
+    </dependency>
+  </dependencies>
+  ```
+
+5. Now you need to set up the (build) maven-shade and maven-compile plugins, add the following lines right after `</dependencies>`
+  - **NOTE**: The following changes will force the compiler to use Java 8 (JDA needs it), so make sure you have it installed.
+  ```xml
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.5.1</version>
+        <configuration>
+          <source>1.8</source>
+          <target>1.8</target>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>2.4.3</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <artifactSet>
+                <excludes>
+                  <exclude>example</exclude> <!-- You may add jars to exclude from shading -->
+                </excludes>
+              </artifactSet>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+  ```
+
+6. You are done! Now you can head to the [Javadocs](http://ci.dv8tion.net/job/JDA/lastCompletedBuild/javadoc/) or see examples at the [Examples](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) page.
