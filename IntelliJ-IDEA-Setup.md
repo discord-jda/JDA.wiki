@@ -3,7 +3,7 @@
 1. [Download gradle.zip](https://dl.dropboxusercontent.com/u/33175902/ideaJDA/gradle.zip) and extract it
 - Rename contained folder to your desired project name
 - Navigate to the folder
-- in the `build.gradle` file, edit the line in the dependencies section to contain desired JDA version (e.g. 1.3.0_188), set your Main-Class in the fatJar section (if you already have one) and save the changes
+- in the `build.gradle` file, edit the line in the dependencies section to contain desired JDA version (e.g. 2.2.1_368), set your Main-Class in the fatJar section (if you already have one) and save the changes
 - Open a terminal in this folder
 - Type *"gradlew idea"*
 
