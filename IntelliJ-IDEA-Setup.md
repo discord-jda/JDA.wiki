@@ -1,9 +1,10 @@
 # IntelliJ IDEA Setup
 
-1. [Download gradle.zip](https://dl.dropboxusercontent.com/u/33175902/ideaJDA/gradle.zip) and extract it
+1. [Download gradle.zip](https://www.dropbox.com/s/q4vlsqdt9eygg66/jda%20gradle%20setup%20example.zip?dl=1) and extract it
 - Rename contained folder to your desired project name
 - Navigate to the folder
-- in the `build.gradle` file, edit the line in the dependencies section to contain desired JDA version (e.g. 2.2.1_368), set your Main-Class in the fatJar section (if you already have one) and save the changes
+- in the `settings.gradle` file, change the `rootProject.name` property also to your desired project name
+- in the `build.gradle` file, set your mainClassName (if you already have one, skip this step else) and save the changes
 - Open a terminal in this folder
 - Type *"gradlew idea"*
 
