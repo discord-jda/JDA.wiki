@@ -4,7 +4,7 @@
 - Rename contained folder to your desired project name
 - Navigate to the folder
 - in the `settings.gradle` file, change the `rootProject.name` property also to your desired project name
-- in the `build.gradle` file, set your mainClassName (if you already have one, skip this step else) and save the changes
+- in the `build.gradle` file, set your `mainClassName` (if you already have one, skip this step else) and save the changes
 - Open a terminal in this folder
 - Type *"gradlew idea"*
 
