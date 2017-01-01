@@ -1,12 +1,12 @@
 ## How to start developing with Eclipse
 
 To start developing with Eclipse, follow one of the guides below:
-- [[Normal Setup|Eclipse-Setup#normal-setup]]
+- [[Jar Setup|Eclipse-Setup#jar-setup]]
 - [[Gradle Setup|Eclipse-Setup#gradle-setup]]
 - [[Maven Setup|Eclipse-Setup#maven-setup]]
 
 ***
-####Normal Setup
+####Jar Setup
 
 1. Download the latest (Binary) version of JDA (with Dependencies):
   - (Recommended) <https://github.com/DV8FromTheWorld/JDA/releases/>
