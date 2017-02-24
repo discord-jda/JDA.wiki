@@ -62,8 +62,11 @@ public class MusicBot extends ListenerAdapter
 
 ## Using LavaPlayer
 
-1. Setup LavaPlayer [guide](https://github.com/sedmelluq/LavaPlayer#lavaplayer---audio-player-library-for-discord)
-2. Implement an AudioSendHandler -> [Example](https://github.com/sedmelluq/LavaPlayer#jda-integration)
+1. Setup LavaPlayer [guide](/sedmelluq/LavaPlayer#lavaplayer---audio-player-library-for-discord)
+2. Implement an AudioSendHandler -> [Example](/sedmelluq/LavaPlayer#jda-integration)
+3. Connect to a voice channel [[how?|Making-a-Music-Bot#Connecting-to-a-VoiceChannel]]
+4. Register your AudioSendHandler [[how?|Making-a-Music-Bot#Sending-Audio-to-an-Open-Audio-Connection]]
+5. Use the LavaPlayer resources [How To Use LavaPlayer](/sedmelluq/LavaPlayer#usage)
 
 
 ### More example implementations can be found in existing bots like:
