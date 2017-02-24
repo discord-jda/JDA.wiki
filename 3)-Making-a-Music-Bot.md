@@ -1,8 +1,8 @@
 # What do I need to get started?
 
 1. Setup your project
-  - Using eclipse: [[setup|Eclipse-Setup]]
-  - Using intellij IDEA: [[setup|IntelliJ-IDEA-Setup]]
+  - Using eclipse: [[setup|2)-Eclipse-Setup]]
+  - Using intellij IDEA: [[setup|2)-IntelliJ-IDEA-Setup]]
 2. Once you have your project you will need an additional dependency for your [AudioSendHandler](/DV8FromTheWorld/JDA/tree/master/src/main/java/net/dv8tion/jda/core/audio/AudioSendHandler.java)
   - If you don't want to implement it yourself use [LavaPlayer](/sedmelluq/LavaPlayer)
 
