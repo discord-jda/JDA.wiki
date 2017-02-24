@@ -12,7 +12,7 @@
   - By the channel id: [`jda.getVoiceChannelById(CHANNEL_ID)`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getVoiceChannelById-java.lang.String-)
     -> `VoiceChannel myChannel = jda.getVoiceChannelById(CHANNEL_ID);`
   - By the channel name: [`guild.getVoiceChannelsByName(CHANNEL_NAME, true)`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Guild.html#getVoiceChannelsByName-java.lang.String-boolean-)
-    -> `VoiceChannel myChannel = guild.getVoiceChannelsByName(CHANNEL_NAME).get(0);`
+    -> `VoiceChannel myChannel = guild.getVoiceChannelsByName(CHANNEL_NAME, true).get(0);`
 2. Retrieve the [`AudioManager`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Guild.html#getAudioManager--) 
     -> `AudioManager audioManager = guild.getAudioManager();`
 3. Open an audio connection [`audioManager.openAudioConnection()`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/managers/AudioManager.html#openAudioConnection-net.dv8tion.jda.core.entities.VoiceChannel-) 
