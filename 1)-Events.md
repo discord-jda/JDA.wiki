@@ -4,13 +4,13 @@
 
 To register your listener, we currently have 2 Systems. Annotated Listeners _(AnnotatedEventManager)_ and Listeners implementing the Interface _EventListener (InterfacedEventManager)_. By default, the Interfaced one is used.
 
-To switch between them, you can either use `JDABuilder#useAnnotatedEventManager(boolean)`, or `JDA#setEventManager(IEventManager)`.
+To switch between them, you can either use `JDABuilder#setEventManager(new AnnotatedEventManager())`, or `JDA#setEventManager(new MyEventManager())`.
 
-After that, you just need to call `JDABuilder#addListener(Object)` or `JDA#addEventListener(Object)` with your Listener object.
+After that, you just need to call `JDABuilder#addListener(Object...)` or `JDA#addEventListener(Object...)` with your Listener implementation.
 
 ## Using the Interfaced System (default)
 
-When using the interfaced system (default), your Listener(s) have to implement the Interface _EventListener_, which only has a single function to implement: `public void handle(Event event)`.
+When using the interfaced system (default), your Listener(s) have to implement the Interface _EventListener_, which only has a single function to implement: `public void onEvent(Event event)`.
 
 For convenience, we also included the class _ListenerAdapter_, which comes with a wide set of predefined functions targeted at specific event-types.
 
@@ -19,7 +19,7 @@ For convenience, we also included the class _ListenerAdapter_, which comes with 
 public class Test implements EventListener
 {
     @Override
-    public void handle(Event event)
+    public void onEvent(Event event)
     {
         if(event instanceof MessageReceivedEvent)
             System.out.println(event.getMessage().getContent());
