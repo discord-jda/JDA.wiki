@@ -8,7 +8,7 @@ public class ReadyListener implements EventListener
 {
     public static void main(String[] args)
     {
-        JDA jda = new JDABuilder().setBotToken(args[0])
+        JDA jda = new JDABuilder(AccountType.BOT).setToken(args[0])
             .addListener(new ReadyListener()).buildAsync();
     }
 
@@ -26,7 +26,7 @@ public class MessageListener extends ListenerAdapter
 {
     public static void main(String[] args)
     {
-        JDA jda = new JDABuilder().setBotToken(args[0]).buildAsync();
+        JDA jda = new JDABuilder(AccountType.BOT).setToken(args[0]).buildAsync();
         jda.addListener(new MessageListener());
     }
 
@@ -34,7 +34,7 @@ public class MessageListener extends ListenerAdapter
     public void onMessageReceived(MessageReceivedEvent event)
     {
         System.out.printf("[%s][%s] %s: %s\n", event.getGuild().getName(),
-            event.getTextChannel().getName(), event.getAuthor().getUsername(),
+            event.getTextChannel().getName(), event.getAuthor().getName(),
             event.getMessage().getContent());
     }
 }
@@ -70,7 +70,9 @@ Example: Build 90's javadoc url would be http://home.dv8tion.net:8080/job/JDA/90
 ## Getting Help
 If you need help, or just want to talk with the JDA or other Discord Devs, you can join the [Unofficial Discord API](https://discord.gg/0SBTUU1wZTUydsWv) Guild.
 
-Once you joined, you can find JDA-specific help in the #java_jda channel
+Once you joined, you can find JDA-specific help in the `#java_jda` channel.
+
+Or join the official development discord [here](https://discord.gg/0hMr4ce0tIk3pSjp)!
 
 ## Contributing to JDA
 If you want to contribute to JDA, make sure to base your branch off of our development branch (or a feature-branch)
