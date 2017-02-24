@@ -10,7 +10,7 @@ To start developing with Eclipse, follow one of the guides below:
 
 1. Download the latest (Binary) version of JDA (with Dependencies):
   - (Recommended) <https://github.com/DV8FromTheWorld/JDA/releases/>
-  - (Latest/Dev) <http://ci.dv8tion.net/job/JDA/>
+  - (Latest/Dev) <http://home.dv8tion.net:8080/job/JDA/>
 2. Create a new Java Project
 3. Fill out the bot name, and set it to Java 8 (if available).
 
@@ -19,8 +19,8 @@ To start developing with Eclipse, follow one of the guides below:
 5. Click on **Java Build Path**, then click on **Libraries**, then on **Add External JARs...**
 
   ![Add JDA](http://i.imgur.com/tyNSwsM.png)
-6. Add your downloaded **JDA-withDependencies-x.x.x_xxx.jar** and expand It's properties
-  - If you don't want Javadoc and source annotations, skip to 11.
+6. Add your downloaded **JDA-withDependencies-x.x.x_xxx.jar** and expand its properties
+  - If you don't want Javadoc and source annotations, skip to 11 (not recommended).
 
   ![Added And Expanded](http://i.imgur.com/YMjy3ZR.png)
 7. Click on **Source Attachment**, then on **Edit...**, then mark **External Locations** and click on **External File**
@@ -32,7 +32,7 @@ To start developing with Eclipse, follow one of the guides below:
   ![Javadoc](http://i.imgur.com/3j5MKnu.png)
 10. Here, add your **JDA-x.x.x_xxx-javadoc.jar** and click on **OK**
 
-You Are Done! You can start by taking a look at the examples [Here](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) or **Reading** the docs [Here](http://ci.dv8tion.net/job/JDA/lastCompletedBuild/javadoc/).
+You Are Done! You can start by taking a look at the examples [Here](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) or **Reading** the docs [Here](http://home.dv8tion.net:8080/job/JDA/lastCompletedBuild/javadoc/).
 
 ***
 ####Gradle Setup
@@ -52,38 +52,33 @@ You Are Done! You can start by taking a look at the examples [Here](https://gith
 - Open up and edit the file `build.gradle`
 - Replace its content with the following code:
 
-  ```java
-  apply plugin: 'java'
-
-  dependencies {
-    compile 'net.dv8tion:JDA:X.X.X_XXX'
+  ```gradle
+  plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '1.2.4'
   }
-
+  
+  mainClassName = 'com.example.jda.Bot'
+  
+  version '1.0'
+  
+  sourceCompatibility = 1.8
+  
   repositories {
     jcenter()
   }
-
-  task fatJar(type: Jar) {
-      manifest {
-          attributes 'Main-Class': 'your.main.class.goes.Here'
-      }
   
-      from { 
-          configurations.compile.collect {
-              dependency ->
-              if (dependency.directory) {
-                  return dependency
-              } else {
-                  return zipTree(dependency)
-              }
-          }
-      }
-      with jar
+  dependencies {
+    compile 'net.dv8tion:JDA:X.X.X_XXX'
   }
+  
+  compileJava.options.encoding = 'UTF-8'
   ```
 - Adjust the version of JDA you want to use (see dependencies-section of file) and fill in your Main-Class as soon as you have one (the one containing your `public static void main(String[] args)` method)
 - Save the file and do the following: *Right click your project > Gradle > Refresh All*
 - Once all of the dependencies have been downloaded, create your desired packages/classes in `src/main/java` and start coding!
+- To build your project you can run `gradlew shadowJar` in a terminal of your project root and it will produce a jar filled with your compiled code and JDA included in a single jar file!
 
 ***
 ####Maven Setup
@@ -108,14 +103,14 @@ Prerequisites: Maven-Plugin and local Maven installation
       <snapshots>
         <enabled>false</enabled>
       </snapshots>
-      <id>bintray-dv8fromtheworld-maven</id>
-      <name>bintray</name>
-      <url>http://dl.bintray.com/dv8fromtheworld/maven</url>
+      <id>jcenter</id>
+      <name>jcenter-bintray</name>
+      <url>http://jcenter.bintray.com</url>
     </repository>
   </repositories>
   ```
 
-4. Now, add the dependency, make sure you change `X.X.X_XXX` to the latest version number (Check out at http://ci.dv8tion.net/job/JDA/)
+4. Now, add the dependency, make sure you change `X.X.X_XXX` to the latest version number (Check out at http://home.dv8tion.net:8080/job/JDA/)
   ```xml
   <dependencies>
     <dependency>
@@ -166,4 +161,4 @@ Prerequisites: Maven-Plugin and local Maven installation
   </build>
   ```
 
-6. You are done! Now you can head to the [Javadocs](http://ci.dv8tion.net/job/JDA/lastCompletedBuild/javadoc/) or see examples at the [Examples](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) page.
+6. You are done! Now you can head to the [Javadocs](http://home.dv8tion.net:8080/job/JDA/lastCompletedBuild/javadoc/) or see examples at the [Examples](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) page.
