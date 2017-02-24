@@ -45,13 +45,17 @@ public class MusicBot extends ListenerAdapter
     @Override
     public void onGuildMessageReceived(GuildMessageReceivedEvent event) 
     {
-        if (event.getMessage().getRawContent().startsWith("!play") return; // This makes sure we only execute our code when someone sends a message with "!play"
+        // This makes sure we only execute our code when someone sends a message with "!play"
+        if (event.getMessage().getRawContent().startsWith("!play") return;
         Guild guild = event.getGuild();
-        VoiceChannel channel = guild.getVoiceChannelsByName("music", true).get(0); // This will get the first voice channel with the name "music" - matching by voiceChannel.getName().equalsIgnoreCase("music")
+        // This will get the first voice channel with the name "music" - matching by voiceChannel.getName().equalsIgnoreCase("music")
+        VoiceChannel channel = guild.getVoiceChannelsByName("music", true).get(0);
         AudioManager manager = guild.getAudioManager();
 
-        manager.setSendingHandler(new MySendHandler()); // MySendHandler should be your AudioSendHandler implementation
-        manager.openAudioConnection(channel); // Here we finally connect to the target voice channel and it will automatically start pulling the audio from the MySendHandler instance
+        // MySendHandler should be your AudioSendHandler implementation
+        manager.setSendingHandler(new MySendHandler());
+        // Here we finally connect to the target voice channel and it will automatically start pulling the audio from the MySendHandler instance
+        manager.openAudioConnection(channel);
     }
 }
 ```
@@ -60,3 +64,9 @@ public class MusicBot extends ListenerAdapter
 
 1. Setup LavaPlayer [guide](https://github.com/sedmelluq/LavaPlayer#lavaplayer---audio-player-library-for-discord)
 2. Implement an AudioSendHandler -> [Example](https://github.com/sedmelluq/LavaPlayer#jda-integration)
+
+
+### More example implementations can be found in existing bots like:
+- Yui by @DV8FromTheWorld [GitHub](/DV8FromTheWorld/Yui) -> [relevant package](/DV8FromTheWorld/Yui/tree/master/src/main/java/net/dv8tion/discord/music)
+- Clarity by @jagrosh [GitHub](/jagrosh/MusicBot) [Wiki](/jagrosh/MusicBot/wiki) 
+- FredBoat by @Frederikam [GitHub](/Frederikam/FredBoat) -> [relevant package](/Frederikam/FredBoat/tree/master/FredBoat/src/main/java/fredboat/audio)
