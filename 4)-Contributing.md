@@ -3,7 +3,7 @@
 
 1. Create a Fork (If you already have a local repository skip to step 3)
     
-    ![Create Fork](http://i.imgur.com/DqDWls4.png)
+    ![Create Fork](https://i.imgur.com/DqDWls4.png)
 
 2. Clone Repository
     ```bash
@@ -56,6 +56,42 @@ Based on the current `upstream/development` changes!
   - Before you start committing make sure your fork is updated.
     (See [Syncing a Fork](https://help.github.com/articles/syncing-a-fork/)
      or [Keeping a Fork Updated](https://robots.thoughtbot.com/keeping-a-github-fork-updated))
+
+## Creating a Pull Request
+
+
+1. Commit your changes
+    ```bash
+    $ git commit -m "Updated Copyright in build.gradle"
+    [patch-1 340383d] Updated Copyright in build.gradle
+    1 file changed, 1 insertion(+), 1 deletion(-)
+    ```
+
+2. Push your commits
+    ```bash
+    $ git push origin patch-1:patch-1
+    Counting objects: 3, done.
+    Delta compression using up to 8 threads.
+    Compressing objects: 100% (3/3), done.
+    Writing objects: 100% (3/3), 313 bytes | 0 bytes/s, done.
+    Total 3 (delta 2), reused 0 (delta 0)
+    remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+    To https://github.com/MinnDevelopment/JDA.git
+     * [new branch]      patch-1 -> patch-1
+    ```
+
+3. Open Pull-Request
+
+    ![open pull request](https://i.imgur.com/YpRISyh.png)
+
+4. Set base branch to 
+    `base fork: DV8FromTheWorld/JDA` `base: development`
+
+5. Allow edits from Maintainers
+
+6. Done! Just click **Create pull request** and await a review by one of the maintainers!
+
+![Example Pull-Request](https://i.imgur.com/ELZJSn2.png)
 
 ### Examples
 
