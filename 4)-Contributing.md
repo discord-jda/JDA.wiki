@@ -1,0 +1,94 @@
+## Setting up your Environment
+
+
+1. Create a Fork (If you already have a local repository skip to step 3)
+    
+    ![Create Fork](http://i.imgur.com/DqDWls4.png)
+
+2. Clone Repository
+    ```bash
+     $ git clone https://github.com/ExampleName/JDA.git
+    Cloning into 'JDA'...
+    remote: Counting objects: 15377, done.
+    remote: Total 15377 (delta 0), reused 0 (delta 0), pack-reused 15377
+    Receiving objects: 100% (15377/15377), 21.64 MiB | 2.36 MiB/s, done.
+    Resolving deltas: 100% (8584/8584), done.
+    Checking connectivity... done.
+    ```
+
+3. Move to your local repository (here `JDA`)
+
+4. Configure upstream remote to keep your fork updated
+    ```bash
+     $ git remote add upstream https://github.com/DV8FromTheWorld/JDA.git
+    ```
+
+5. Create branch based on `upstream/development`
+    ```bash
+    $ git checkout -b patch-1 upstream/development
+    Switched to a new branch 'upstream/development'
+    ```
+
+## Making Changes
+
+Depending on your changes there are certain rules you have to follow if you expect
+your Pull Request to be merged.
+
+**Note**: It is recommended to create a new remote branch for each Pull Request. 
+Based on the current `upstream/development` changes!
+
+1. Adding a new Method or Class
+  - If your addition is not internal (e.g. an impl class or private method) you have to write documentation.
+    - For that follow please 
+      [the JavaDoc template](https://gist.github.com/MinnDevelopment/c8276d979770355ab5f4aad8a8b6a86f)
+  - Keep your code consistent! [[example|4)-contributing#examples]]
+    - Compare your code style to the one used all over JDA and ensure you
+      do not break the consistency (if you find issues in the JDA style you can include and update it)
+    - In JDA we place all opening and closing brackets (`{` -> `}`) in a new line.
+    - Use **4 spaces** as indentation!
+
+2. Making a Commit
+  - While having multiple commits can help the reader understand your changes, it might be sometimes
+    better to include more changes in a single commit.
+  - When you commit your changes write a proper commit caption which explains what you have done
+
+3. Updating your Fork
+  - Before you start committing make sure your fork is updated.
+    (See [Syncing a Fork](https://help.github.com/articles/syncing-a-fork/)
+     or [Keeping a Fork Updated](https://robots.thoughtbot.com/keeping-a-github-fork-updated))
+
+### Examples
+
+***
+**Bad Addition**
+```diff
++    public void reset() {
++        name.reset();
++        avatar.reset();
++
++        if (isType(AccountType.CLIENT)) {
++            email.reset();
++            password.reset();
++        }
++    }
+```
+
+**Good Addition**
+```diff
++    /*
++     * Resets all {@link net.dv8tion.jda.core.managers.fields.AccountField Fields}
++     * for this manager instance by calling
++     * {@link net.dv8tion.jda.core.managers.fields.Field#reset() Field.reset()} sequentially
++     */
++    public void reset() 
++    {
++        name.reset();
++        avatar.reset();
++
++        if (isType(AccountType.CLIENT)) 
++        {
++            email.reset();
++            password.reset();
++        }
++    }
+```
