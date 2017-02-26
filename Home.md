@@ -1,6 +1,5 @@
 # JDA (Java Discord API)
-JDA strives to provide a clean and full wrapping of the Discord REST api and its Websocket-Events for Java.<br>
-Besides audio, this library is full featured, allowing every operation that the Discord Client can provide.
+JDA strives to provide a clean and full wrapping of the Discord REST api and its Websocket-Events for Java.
 
 ## Examples:
 ```java
@@ -70,8 +69,7 @@ Example: Build 90's javadoc url would be http://home.dv8tion.net:8080/job/JDA/90
 ## Getting Help
 If you need help, or just want to talk with the JDA or other Discord Devs, you can join the [Unofficial Discord API](https://discord.gg/0SBTUU1wZTUydsWv) Guild.
 
-Once you joined, you can find JDA-specific help in the `#java_jda` channel.
-
+Once you joined, you can find JDA-specific help in the `#java_jda` channel.<br>
 Or join the official development discord [here](https://discord.gg/0hMr4ce0tIk3pSjp)!
 
 ## Contributing to JDA
