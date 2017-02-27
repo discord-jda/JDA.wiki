@@ -26,7 +26,7 @@ public class MessageListener extends ListenerAdapter
     public static void main(String[] args)
     {
         JDA jda = new JDABuilder(AccountType.BOT).setToken(args[0]).buildAsync();
-        jda.addListener(new MessageListener());
+        jda.addEventListener(new MessageListener());
     }
 
     @Override
