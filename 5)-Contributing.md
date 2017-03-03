@@ -41,7 +41,7 @@ Based on the current `upstream/development` changes!
   - If your addition is not internal (e.g. an impl class or private method) you have to write documentation.
     - For that follow please 
       [the JavaDoc template](https://gist.github.com/MinnDevelopment/c8276d979770355ab5f4aad8a8b6a86f)
-  - Keep your code consistent! [[example|4)-contributing#examples]]
+  - Keep your code consistent! [[example|5)-contributing#examples]]
     - Compare your code style to the one used all over JDA and ensure you
       do not break the consistency (if you find issues in the JDA style you can include and update it)
     - In JDA we place all opening and closing brackets (`{` -> `}`) in a new line.
