@@ -52,7 +52,7 @@
 
 ## Making a Ping-Pong Protocol
 
-1. Setup your JDA instance (see [[Connecting To Discord|Connecting-to-Discord-with-a-Bot-Account]])
+1. Setup your JDA instance (see [[Connecting To Discord|3)-Getting-Started#Connecting-to-Discord-with-a-Bot-Account]])
 2. Implement an `EventListener` or extend `ListenerAdapter`
 
     ```java
