@@ -26,7 +26,7 @@
 1. Retrieve the [`AudioManager`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Guild.html#getAudioManager--) 
    -> `AudioManager audioManager = guild.getAudioManager();`
 2. Create a **new** [AudioSendHandler](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/audio/AudioSendHandler.html) instance for your implementation. 
-   (Note: For LavaPlayer read [[here|3)-Making-a-Music-Bot#using-lavaplayer]])
+   (Note: For LavaPlayer read [[here|4)-Making-a-Music-Bot#using-lavaplayer]])
 3. Register your AudioSendHandler: 
   [`audioManager.setSendingHandler(myAudioSendHandler)`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/managers/AudioManager.html#setSendingHandler-net.dv8tion.jda.core.audio.AudioSendHandler-)
 
@@ -65,8 +65,8 @@ public class MusicBot extends ListenerAdapter
 
 1. Setup LavaPlayer [guide](/sedmelluq/LavaPlayer#lavaplayer---audio-player-library-for-discord)
 2. Implement an AudioSendHandler -> [Example](/sedmelluq/LavaPlayer#jda-integration)
-3. Connect to a voice channel [[how?|3)-Making-a-Music-Bot#Connecting-to-a-VoiceChannel]]
-4. Register your AudioSendHandler [[how?|3)-Making-a-Music-Bot#Sending-Audio-to-an-Open-Audio-Connection]]
+3. Connect to a voice channel [[how?|4)-Making-a-Music-Bot#Connecting-to-a-VoiceChannel]]
+4. Register your AudioSendHandler [[how?|4)-Making-a-Music-Bot#Sending-Audio-to-an-Open-Audio-Connection]]
 5. Use the LavaPlayer resources [How To Use LavaPlayer](/sedmelluq/LavaPlayer#usage)
 
 
