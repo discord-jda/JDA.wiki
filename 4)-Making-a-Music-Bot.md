@@ -47,7 +47,7 @@ public class MusicBot extends ListenerAdapter
     public void onGuildMessageReceived(GuildMessageReceivedEvent event) 
     {
         // This makes sure we only execute our code when someone sends a message with "!play"
-        if (event.getMessage().getRawContent().startsWith("!play") return;
+        if (!event.getMessage().getRawContent().startsWith("!play")) return;
         Guild guild = event.getGuild();
         // This will get the first voice channel with the name "music" - matching by voiceChannel.getName().equalsIgnoreCase("music")
         VoiceChannel channel = guild.getVoiceChannelsByName("music", true).get(0);
