@@ -1,5 +1,7 @@
 ## How to start developing with Eclipse
 
+[ ![Download](https://api.bintray.com/packages/dv8fromtheworld/maven/JDA/images/download.svg) ](https://bintray.com/dv8fromtheworld/maven/JDA/_latestVersion)
+
 To start developing with Eclipse, follow one of the guides below:
 - [[Jar Setup|2)-Eclipse-Setup#jar-setup]]
 - [[Gradle Setup|2)-Eclipse-Setup#gradle-setup]]
