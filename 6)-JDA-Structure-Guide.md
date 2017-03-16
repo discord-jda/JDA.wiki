@@ -39,7 +39,7 @@ When trying to order your fields, methods or nested classes we recommend using t
 3. Protected Members
 4. Private Members
 
-In addition it is recommended to always put `static` fields and methods (not [[nested classes|6)-JDA-Structure-Guide#Nested-Classes]]) first in your class.
+In addition it is recommended to always put `static` fields and methods (not [[nested classes|6)-JDA-Structure-Guide#nested-classes]]) first in your class.
 <br>Fields marked with the `final` keyword should come first and should be separated from other fields.
 
 ### Methods
