@@ -42,6 +42,7 @@ Based on the current `upstream/development` changes!
     - For that please follow 
       [the JavaDoc template](https://gist.github.com/MinnDevelopment/c8276d979770355ab5f4aad8a8b6a86f)
   - Keep your code consistent! [[example|5)-contributing#examples]]
+    - Follow the guides provided at [[6) JDA Structure Guide|6)-JDA-Structure-Guide]]
     - Compare your code style to the one used all over JDA and ensure you
       do not break the consistency (if you find issues in the JDA style you can include and update it)
     - In JDA we place all opening and closing brackets (`{` -> `}`) in a new line.
