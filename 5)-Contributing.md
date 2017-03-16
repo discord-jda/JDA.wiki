@@ -45,8 +45,6 @@ Based on the current `upstream/development` changes!
     - Follow the guides provided at [[6) JDA Structure Guide|6)-JDA-Structure-Guide]]
     - Compare your code style to the one used all over JDA and ensure you
       do not break the consistency (if you find issues in the JDA style you can include and update it)
-    - In JDA we place all opening and closing brackets (`{` -> `}`) in a new line.
-    - Use **4 spaces** as indentation!
 
 2. Making a Commit
   - While having multiple commits can help the reader understand your changes, it might be sometimes
