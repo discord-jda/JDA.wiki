@@ -3,6 +3,206 @@
 On this page we will try to concentrate all structure and code style guides that we ourself
 use in JDA to ensure consistency and readability.
 
+## Indentation and Brackets
+
+In JDA we use a specific brackets placement that is common for C# development.
+We put each `{` curly bracket on its own respective line:
+```java
+public void someMethod()
+{
+    this.works.well();
+    for (Each element : from())
+    {
+        System.out.println(element);
+    }
+}
+```
+> Note: This rule goes for every curly bracket (open `{`/close `}`) and every scope usage such as try/catch/finally, loops, methods, lambda expressions, class scopes...
+
+### Indentation
+
+We only use indentation of **4 spaces** consistently throughout JDA.
+<br>If a Pull Request does not use this indentation we will not accept it.
+
+## Class Structure
+
+In this section we guide you through a logically ordered and structure class under JDA's point of view.
+
+### Access Modifiers
+
+Access Modifies are the keywords such as `public`, `protected` and `private`. They restrict other members from
+accessing these fields, methods or classes from locations throughout the library.
+
+When trying to order your fields, methods or nested classes we recommend using this logical order:
+1. Package Private Members (no access modifier)
+2. Public Members
+3. Protected Members
+4. Private Members
+
+In addition it is recommended to always put `static` fields and methods (not [[nested classes|6)-JDA-Structure-Guide#Nested-Classes]]) first in your class.
+<br>Fields marked with the `final` keyword should come first and should be separated from other fields.
+
+### Methods
+
+Methods are always defined after fields and the constructor of your class.
+There are 3 types of methods listed in logical order of appearance:
+1. Overriding or Implementing which make use of the `@Override` tag
+2. Internal (impl) setters which can be found in the impl classes of JDA.
+3. Object Overrides such as `toString`, `equals` and `hashCode`
+
+### Nested Classes
+
+Nested classes no matter if `static` or member should always be placed at the very bottom of your class.
+<br>These include enums and other class types. It is also recommended following the access modifier (see above sections) order here again.
+
+### Imports and Copyright
+
+Every class in JDA has a **Copyright Header** (see example).
+<br>Imports use wildcard `*` when they import 5+ classes from the same package.
+
+### Example Class
+
+```java
+/*
+ *     Copyright 2015-2017 Austin Keener & Michael Ritter
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package net.dv8tion.jda.core.entities.impl;
+
+import net.dv8tion.jda.client.managers.EmoteManager;
+import net.dv8tion.jda.client.managers.EmoteManagerUpdatable;
+import net.dv8tion.jda.core.AccountType;
+import net.dv8tion.jda.core.JDA;
+import net.dv8tion.jda.core.Permission;
+import net.dv8tion.jda.core.entities.Emote;
+import net.dv8tion.jda.core.entities.Guild;
+import net.dv8tion.jda.core.entities.Role;
+import net.dv8tion.jda.core.exceptions.AccountTypeException;
+import net.dv8tion.jda.core.exceptions.PermissionException;
+import net.dv8tion.jda.core.requests.Request;
+import net.dv8tion.jda.core.requests.Response;
+import net.dv8tion.jda.core.requests.RestAction;
+import net.dv8tion.jda.core.requests.Route;
+import net.dv8tion.jda.core.utils.PermissionUtil;
+
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+
+/**
+ * Represents a Custom Emote. (Emoji in official Discord API terminology)
+ *
+ * @since  2.2
+ * @author Florian Spieß
+ */
+public class EmoteImpl implements Emote
+{
+
+    private final String id;
+    private final Guild guild;
+    private final JDA api;
+
+    private volatile EmoteManager manager = null;
+    private volatile EmoteManagerUpdatable managerUpdatable = null;
+    private Object mngLock = new Object();
+
+    private boolean managed = false;
+    private HashSet<Role> roles = null;
+    private String name;
+
+    public EmoteImpl(String id,  Guild guild)
+    {
+        this.id = id;
+        this.guild = guild;
+        this.api = guild.getJDA();
+        this.roles = new HashSet<>();
+    }
+
+    public EmoteImpl(String id,  JDA api)
+    {
+        this.id = id;
+        this.api = api;
+        this.guild = null;
+    }
+
+    @Override
+    public Guild getGuild()
+    {
+        return guild;
+    }
+
+    @Override
+    public List<Role> getRoles()
+    {
+        if (isFake())
+            throw new IllegalStateException("Unable to return roles because this emote is fake. (We do not know the origin Guild of this emote)");
+        return Collections.unmodifiableList(new LinkedList<>(roles));
+    }
+    // ... 
+    // Other overrides
+    // ...
+
+    // -- Setters --
+
+    public EmoteImpl setName(String name)
+    {
+        this.name = name;
+        return this;
+    }
+
+    public EmoteImpl setManaged(boolean val)
+    {
+        this.managed = val;
+        return this;
+    }
+
+    // -- Set Getter --
+
+    public HashSet<Role> getRoleSet()
+    {
+        return this.roles;
+    }
+
+    // -- Object overrides --
+
+    @Override
+    public boolean equals(Object obj)
+    {
+        if (!(obj instanceof Emote))
+            return false;
+
+        Emote oEmote = (Emote) obj;
+        return getId().equals(oEmote.getId()) && getName().equals(oEmote.getName());
+    }
+
+
+    @Override
+    public int hashCode()
+    {
+        return getId().hashCode();
+    }
+
+    @Override
+    public String toString()
+    {
+        return "E:" + getName() + '(' + getId() + ')';
+    }
+}
+```
+
 ## JavaDoc
 
 We put JavaDoc on the following targets:
