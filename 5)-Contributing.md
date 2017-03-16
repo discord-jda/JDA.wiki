@@ -39,8 +39,7 @@ Based on the current `upstream/development` changes!
 
 1. Adding a new Method or Class
   - If your addition is not internal (e.g. an impl class or private method) you have to write documentation.
-    - For that please follow 
-      [the JavaDoc template](https://gist.github.com/MinnDevelopment/c8276d979770355ab5f4aad8a8b6a86f)
+    - For that please follow the [[JavaDoc template|6)-JDA-Structure-Guide#javadoc]]
   - Keep your code consistent! [[example|5)-contributing#examples]]
     - Follow the guides provided at [[6) JDA Structure Guide|6)-JDA-Structure-Guide]]
     - Compare your code style to the one used all over JDA and ensure you
