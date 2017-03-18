@@ -1,8 +1,6 @@
 # IntelliJ IDEA Setup
 
-[ ![Download](https://api.bintray.com/packages/dv8fromtheworld/maven/JDA/images/download.svg) ](https://bintray.com/dv8fromtheworld/maven/JDA/_latestVersion)
-
-1. [Download gradle.zip](https://www.dropbox.com/s/q4vlsqdt9eygg66/jda%20gradle%20setup%20example.zip?dl=1) and extract it
+- [Download gradle.zip](https://www.dropbox.com/s/q4vlsqdt9eygg66/jda%20gradle%20setup%20example.zip?dl=1) and extract it
 - Rename contained folder to your desired project name
 - Navigate to the folder
 - in the `settings.gradle` file, change the `rootProject.name` property also to your desired project name
