@@ -1,1 +1,0 @@
-In this section we are looking at JDA itself and how to change and extend its source code.
