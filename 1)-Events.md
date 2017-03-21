@@ -8,6 +8,36 @@ To switch between them, you can either use `JDABuilder#setEventManager(new Annot
 
 After that, you just need to call `JDABuilder#addListener(Object...)` or `JDA#addEventListener(Object...)` with your Listener implementation.
 
+### Using JDABuilder
+
+```java
+// imports {...}
+public class PingPongBot
+{
+    public static void main(String[] arguments)
+    throws LoginException, RateLimitedException, InterruptedException
+    {
+        JDA api = new JDABuilder(AccountType.BOT)
+                      .setToken(token)
+                      .addListener(new PingPongBot())
+                      .buildBlocking();
+    }
+}
+```
+
+### Using JDA
+
+```java
+// imports {...}
+public class MyListeners
+{
+    public static void registerPingPongListener(JDA api)
+    {
+        api.addEventListener(new PingPongBot());
+    }
+}
+```
+
 ## Using the Interfaced System (default)
 
 When using the interfaced system (default), your Listener(s) have to implement the Interface _EventListener_, which only has a single function to implement: `public void onEvent(Event event)`.
