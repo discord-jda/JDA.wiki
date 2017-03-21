@@ -45,10 +45,6 @@ public class MessageListener extends ListenerAdapter
 We provide a small set of Examples in the [Example Directory](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java).
 
 ## Download
-Current Promoted Version:
-
-![JDA promoted verison](https://www.dropbox.com/s/4jddygn33340uf4/version.png?dl=1)
-
 You can get the latest promoted builds here:
 [Promoted Downloads](https://github.com/DV8FromTheWorld/JDA/releases)
 
