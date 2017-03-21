@@ -12,7 +12,7 @@ After that, you just need to call `JDABuilder#addListener(Object...)` or `JDA#ad
 
 ```java
 // imports {...}
-public class PingPongBot
+public class Launcher
 {
     public static void main(String[] arguments)
     throws LoginException, RateLimitedException, InterruptedException
