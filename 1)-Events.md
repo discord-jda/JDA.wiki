@@ -18,7 +18,7 @@ public class Launcher
     throws LoginException, RateLimitedException, InterruptedException
     {
         JDA api = new JDABuilder(AccountType.BOT)
-                      .setToken(token)
+                      .setToken(arguments[0])
                       .addListener(new PingPongBot())
                       .buildBlocking();
     }
