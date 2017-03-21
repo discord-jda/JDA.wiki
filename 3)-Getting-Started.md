@@ -75,4 +75,4 @@
         }
     }
     ```
-3. Register your listener with either `JDABuilder.addListener(new MyListener())` or `JDA.addEventListener(new MyListener())`
+3. Register your listener with either `JDABuilder.addListener(new MyListener())` or `JDA.addEventListener(new MyListener())` [ct. [[1) Events|1)-Events]]]
