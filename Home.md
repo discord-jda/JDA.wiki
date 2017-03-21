@@ -6,6 +6,7 @@ JDA strives to provide a clean and full wrapping of the Discord REST api and its
 public class ReadyListener implements EventListener
 {
     public static void main(String[] args)
+    throws LoginException, RateLimitedException, InterruptedException
     {
         JDA jda = new JDABuilder(AccountType.BOT).setToken(args[0])
             .addListener(new ReadyListener()).buildAsync();
@@ -24,6 +25,7 @@ public class ReadyListener implements EventListener
 public class MessageListener extends ListenerAdapter
 {
     public static void main(String[] args)
+    throws LoginException, RateLimitedException, InterruptedException
     {
         JDA jda = new JDABuilder(AccountType.BOT).setToken(args[0]).buildAsync();
         jda.addEventListener(new MessageListener());
