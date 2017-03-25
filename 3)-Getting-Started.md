@@ -75,4 +75,5 @@
         }
     }
     ```
+> More information about [RestAction](http://home.dv8tion.net:8080/job/JDA/lastSuccessfulBuild/javadoc/net/dv8tion/jda/core/requests/RestAction.html)
 3. Register your listener with either `JDABuilder.addListener(new MyListener())` or `JDA.addEventListener(new MyListener())` [ct. [[1) Events|1)-Events]]]
