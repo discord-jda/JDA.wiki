@@ -85,3 +85,7 @@ public Message sendAndLog(MessageChannel channel, String message)
     return response;
 }
 ```
+
+## Using `completeAfter` and `queueAfter`
+
+Coming Soon.
