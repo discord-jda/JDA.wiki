@@ -6,7 +6,9 @@ deal with their `Request`.
 
 However this only works if you actually tell the `RestAction` to do _something_. That is why we recommend checking out whether or not something in JDA returns a `RestAction`. If that is the case you **have** to execute it using one of the `RestAction` execution operations:
 
-- [[queue()|7)-Using-RestAction#using-queue]], [[queue(Consumer)|7)-Using-RestAction#using-queue]], [[queue(Consumer, Consumer)|7)-Using-RestAction#using-queue]]
+- [[queue()|7)-Using-RestAction#using-queue]],
+  [[queue(Consumer)|7)-Using-RestAction#using-queue]], 
+  [queue(Consumer, Consumer)](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/requests/RestAction.html#queue-java.util.function.Consumer-java.util.function.Consumer-)
     <br>These operations are __asynchronous__ and will not execute within the same Thread.
     <br>This means that you cannot use procedural logic when you use `queue()`, unless you use the callback Consumers.
 - [[complete()|7)-Using-RestAction#using-complete]]
