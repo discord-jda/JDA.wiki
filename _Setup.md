@@ -1,2 +1,0 @@
-- Using Intellij IDEA
-- Using Eclipse
