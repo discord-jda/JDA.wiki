@@ -93,7 +93,7 @@ public Message sendAndLog(MessageChannel channel, String message)
 public Message getMessage(MessageChannel channel, String messageId)
 {
     // messageMap is a HashMap<String, Message> instance that caches messages
-    return messageMap.computIfAbsent(messageId, (key) -> channel.getMessageById(messageId).complete())
+    return messageMap.computIfAbsent(messageId, (key) -> channel.getMessageById(messageId).complete());
 }
 ```
 
