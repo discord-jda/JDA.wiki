@@ -14,6 +14,8 @@ However this only works if you actually tell the `RestAction` to do _something_.
 
 __Note__: We recommend using `queue()` when possible as blocking the current Thread can cause downtime and will use more resources.
 
+__JavaDocs__: http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/requests/RestAction.html
+
 ## Using `queue()`
 
 The most common way to execute a `RestAction` is by simply calling `.queue()` after the operation:
