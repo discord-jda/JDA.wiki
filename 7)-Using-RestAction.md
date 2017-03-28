@@ -80,13 +80,20 @@ The `complete()` operation is simply for your convenience. It will **block** the
 able to continue with other tasks in the meantime.
 <br>If you don't use the return value and don't need the request to be completed before continuing with other operations it is recommended to use `queue()` instead!
 
-Example
+### Examples
 ```java
 public Message sendAndLog(MessageChannel channel, String message)
 {
     Message response = channel.sendMessage(message).complete();
     System.out.printf("Sent Message %s", response);
     return response;
+}
+```
+```java
+public Message getMessage(MessageChannel channel, String messageId)
+{
+    // messageMap is a HashMap<String, Message> instance that caches messages
+    return messageMap.computIfAbsent(messageId, (key) -> channel.getMessageById(messageId).complete())
 }
 ```
 
