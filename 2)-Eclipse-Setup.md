@@ -21,6 +21,7 @@ To start developing with Eclipse, follow one of the guides below:
 5. Click on **Java Build Path**, then click on **Libraries**, then on **Add External JARs...**
 
   ![Add JDA](http://i.imgur.com/tyNSwsM.png)
+
 6. Add your downloaded **JDA-withDependencies-x.x.x_xxx.jar** and expand its properties
   - If you don't want Javadoc and source annotations, skip to 11 (not recommended).
 
