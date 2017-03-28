@@ -12,3 +12,6 @@
   ![Import Window](https://dl.dropboxusercontent.com/u/33175902/ideaJDA/images/import2.png)
 
 9. You are done!
+
+
+> Help rewrite this page, send a direct message to Minn#6688 for further information
