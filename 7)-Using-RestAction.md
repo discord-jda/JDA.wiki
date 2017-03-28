@@ -6,10 +6,10 @@ deal with their `Request`.
 
 However this only works if you actually tell the `RestAction` to do _something_. That is why we recommend checking out whether or not something in JDA returns a `RestAction`. If that is the case you **have** to execute it using one of the `RestAction` execution operations:
 
-- [[queue()|7)-Using-RestAction#Using-`queue()`]], [[queue(Consumer)|7)-Using-RestAction#Using-`queue()`]], [[queue(Consumer, Consumer)|7)-Using-RestAction#Using-`queue()`]]
+- [[queue()|7)-Using-RestAction#using-queue]], [[queue(Consumer)|7)-Using-RestAction#using-queue]], [[queue(Consumer, Consumer)|7)-Using-RestAction#using-queue]]
     <br>These operations are __asynchronous__ and will not execute within the same Thread.
     <br>This means that you cannot use procedural logic when you use `queue()`, unless you use the callback Consumers.
-- [[complete()|7)-Using-RestAction#Using-`complete()`]]
+- [[complete()|7)-Using-RestAction#using-complete]]
     <br>This operation will __block__ the current Thread until the request has been finished and will return the response type.
 
 __Note__: We recommend using `queue()` when possible as blocking the current Thread can cause downtime and will use more resources.
