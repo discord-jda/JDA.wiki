@@ -17,6 +17,7 @@ To start developing with Eclipse, follow one of the guides below:
 3. Fill out the bot name, and set it to Java 8 (if available).
 
   ![Java 8](http://i.imgur.com/vKYZ1dC.png)
+
 4. Right click the project, go to **Properties**
 5. Click on **Java Build Path**, then click on **Libraries**, then on **Add External JARs...**
 
@@ -26,13 +27,16 @@ To start developing with Eclipse, follow one of the guides below:
   - If you don't want Javadoc and source annotations, skip to 11 (not recommended).
 
   ![Added And Expanded](http://i.imgur.com/YMjy3ZR.png)
+
 7. Click on **Source Attachment**, then on **Edit...**, then mark **External Locations** and click on **External File**
 
   ![External File](http://i.imgur.com/KW4XFn9.png)
+
 8. Here, add your **JDA-x.x.x_xxx-sources.jar** and click on **OK**
 9. Next, click on **Javadoc Location**, then on **Edit...**, then mark **Javadoc in archive** and click on **Browse**
 
   ![Javadoc](http://i.imgur.com/3j5MKnu.png)
+
 10. Here, add your **JDA-x.x.x_xxx-javadoc.jar** and click on **OK**
 
 You Are Done! You can start by taking a look at the examples [Here](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) or **Reading** the docs [Here](http://home.dv8tion.net:8080/job/JDA/lastCompletedBuild/javadoc/).
@@ -44,16 +48,18 @@ You Are Done! You can start by taking a look at the examples [Here](https://gith
   - Open up Eclipse and go to the Marketplace (located under the *Help* tab)
   - Search for *"gradle"* and install ***Buildship Gradle Integration*** ([Plugin-Page](http://marketplace.eclipse.org/content/buildship-gradle-integration))
   - After the plugin is installed, relaunch Eclipse
-- Right click within *Package/Project Explorer* and select **New > Other...**
-- In the *Gradle* folder, select **Gradle Project**
+2. Right click within *Package/Project Explorer* and select **New > Other...**
+3. In the *Gradle* folder, select **Gradle Project**
 
   ![Gradle Project](https://i.imgur.com/74F6MgS.png)
-- Type a name for your Project and click on *Finish*. Your setup should look like this at this point:
+
+4. Type a name for your Project and click on *Finish*. Your setup should look like this at this point:
 
   ![Folder Structure](https://i.imgur.com/oDJOnCm.png)
-- Delete the classes within `src/main/java` and `src/test/java`
-- Open up and edit the file `build.gradle`
-- Replace its content with the following code:
+
+6. Delete the classes within `src/main/java` and `src/test/java`
+7. Open up and edit the file `build.gradle`
+8. Replace its content with the following code:
 
   ```gradle
   plugins {
@@ -78,10 +84,11 @@ You Are Done! You can start by taking a look at the examples [Here](https://gith
   
   compileJava.options.encoding = 'UTF-8'
   ```
-- Adjust the version of JDA you want to use (see dependencies-section of file) and fill in your Main-Class as soon as you have one (the one containing your `public static void main(String[] args)` method)
-- Save the file and do the following: *Right click your project > Gradle > Refresh All*
-- Once all of the dependencies have been downloaded, create your desired packages/classes in `src/main/java` and start coding!
-- To build your project you can run `gradlew shadowJar` in a terminal of your project root and it will produce a jar filled with your compiled code and JDA included in a single jar file!
+
+9. Adjust the version of JDA you want to use (see dependencies-section of file) and fill in your Main-Class as soon as you have one (the one containing your `public static void main(String[] args)` method)
+10. Save the file and do the following: *Right click your project > Gradle > Refresh All*
+11. Once all of the dependencies have been downloaded, create your desired packages/classes in `src/main/java` and start coding!
+12. To build your project you can run `gradlew shadowJar` in a terminal of your project root and it will produce a jar filled with your compiled code and JDA included in a single jar file!
 
 ***
 ####Maven Setup
