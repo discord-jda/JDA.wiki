@@ -78,7 +78,7 @@ public void sendAndLog(MessageChannel channel, String message)
 
 The `complete()` operation is simply for your convenience. It will **block** the Thread that you call it on which means it will not be
 able to continue with other tasks in the meantime.
-<br>We don't recommend using `complete()` unless absolutely necessary!
+<br>If you don't use the return value and don't need the request to be completed before continuing with other operations it is recommended to use `queue()` instead!
 
 Example
 ```java
