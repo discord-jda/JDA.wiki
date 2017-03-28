@@ -7,6 +7,9 @@ To start developing with Eclipse, follow one of the guides below:
 - [[Gradle Setup|2)-Eclipse-Setup#gradle-setup]]
 - [[Maven Setup|2)-Eclipse-Setup#maven-setup]]
 
+
+> Help rewrite this page, send a direct message to Minn#6688 for further information
+
 ***
 ####Jar Setup
 
