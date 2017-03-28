@@ -35,7 +35,7 @@ Is one of the common conversations we had when people started using JDA 3.0.
 
 > You: What does that mean?
 
-A success callback is what we call the primary `Consumer` that can be passed to a `queue()` statement:
+A success callback is what we call the primary [`Consumer`](https://docs.oracle.com/javase/8/docs/api/java/util/function/Consumer.html) that can be passed to a `queue()` statement:
 ```java
 public void sendAndLog(MessageChannel channel, String message) 
 {
@@ -51,7 +51,7 @@ public void sendAndLog(MessageChannel channel, String message)
 ```
 
 Here we used an inline implementation of `Consumer<Message>` that handles the response of a REST Request.
-<br>The method `Consumer.accept` is automatically called once the response has been received by the JDA Requester.
+<br>The method `Consumer.accept(Message)` is automatically called once the response has been received by the JDA Requester.
 
 > Minn: But that looks really ugly...<br>
 > You: Yeah but it works!!
