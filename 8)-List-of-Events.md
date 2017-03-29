@@ -2,6 +2,9 @@
 
 All events mentioned in this list are a sub-type of [Event](https://github.com/DV8FromTheWorld/JDA/tree/master/src/main/java/net/dv8tion/jda/core/events/Event.java)
 
+Core Events
+=============
+
 ## JDA Events
 
 - ReadyEvent
@@ -146,3 +149,56 @@ Fires only in relation to the currently logged in account.
 - GenericMessageReactionEvent
   - MessageReactionAddEvent
   - MessageReactionRemoveEvent
+
+Client Events
+===============
+
+## Call Events
+
+- GenericCallEvent
+  - CallCreateEvent
+  - CallDeleteEvent
+  - GenericCallUpdateEvent
+    - CallUpdateRegionEvent
+    - CallUpdateRingingUsersEvent
+  - GenericCallVoiceEvents
+    - CallVoiceJoinEvent
+    - CallVoiceLeaveEvent
+    - CallVoiceDeafenEvent
+    - CallVoiceMuteEvent
+
+## Group Events
+
+- GenericGroupEvent
+  - GroupJoinEvent
+  - GroupLeaveEvent
+  - GroupUserJoinEvent
+  - GroupUserLeaveEvent
+  - GenericGroupUpdateEvent
+    - GroupUpdateIconEvent
+    - GroupUpdateNameEvent
+    - GroupUpdateOwnerEvent
+
+### Group Message Events
+
+These events inherit from the core event `GenericMessageEvent`
+
+- GenericGroupMessageEvent
+  - GroupMessageEmbedEvent
+  - GroupMessageReceivedEvent
+  - GroupMessageUpdateEvent
+  - GroupMessageDeleteEvent
+
+## Relationship Events
+
+- GenericRelationshipEvent
+  - GenericRelationshipAddEvent
+    - FriendAddedEvent
+    - FriendRequestReceivedRequest
+    - FriendRequestSentRequest
+    - UserBlockedEvent
+  - GenericRelationshipRemoveEvent
+    - FriendRemovedEvent
+    - FriendRequestCanceledEvent
+    - FriendRequestIgnoredEvent
+    - UserUnblockedEvent
