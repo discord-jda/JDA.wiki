@@ -2,7 +2,7 @@
 
 All events mentioned in this list are a sub-type of [Event](https://github.com/DV8FromTheWorld/JDA/tree/master/src/main/java/net/dv8tion/jda/core/events/Event.java)
 
-### JDA Events
+## JDA Events
 
 - ReadyEvent
 - ResumedEvent
@@ -11,7 +11,7 @@ All events mentioned in this list are a sub-type of [Event](https://github.com/D
 - ShutdownEvent
 - StatusChangeEvent
 
-### Self Events
+## Self Events
 
 Fires only in relation to the currently logged in account.
 
@@ -22,7 +22,7 @@ Fires only in relation to the currently logged in account.
   - SelfUpdateNameEvent
   - SelfUpdateVerifiedEvent
 
-### User Events
+## User Events
 
 - GenericUserEvent
   - UserAvatarUpdateEvent
@@ -31,7 +31,7 @@ Fires only in relation to the currently logged in account.
   - UserOnlineStatusUpdateEvent
   - UserTypingEvent
 
-### Guild Events
+## Guild Events
 
 - UnavailableGuildJoinedEvent
 - GenericGuildEvent
