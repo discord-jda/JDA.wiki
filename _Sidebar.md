@@ -1,20 +1,20 @@
-####Introduction
+#### Introduction
 
 - [[Home]]
 - [[Events]]
 
-####Setup
+#### Setup
 
 - [[Eclipse Setup]]
 - [[Intellij IDEA Setup]]
 
-####Using JDA
+#### Using JDA
 
 - [[Getting Started]]
 - [[Making a Music Bot]]
 - [[Using RestAction]]
 
-###Contributing
+### Contributing
 
 - [[Contributing]]
 - [[Structure Guide]]
