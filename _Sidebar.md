@@ -2,7 +2,7 @@
 
 - [[Home]]
 - [[Using Events|1)-Events]]
-  - [[List of Events|8)-List-of-Events]]
+- [[List of Events|8)-List-of-Events]]
 
 ### Setup
 
