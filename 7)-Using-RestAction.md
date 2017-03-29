@@ -97,6 +97,6 @@ public Message getMessage(MessageChannel channel, String messageId)
 }
 ```
 
-## Using `completeAfter` and `queueAfter`
+## Using `completeAfter`, `submitAfter` and `queueAfter`
 
 Coming Soon.
