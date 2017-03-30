@@ -90,10 +90,14 @@ public Message sendAndLog(MessageChannel channel, String message)
 }
 ```
 ```java
-public Message getMessage(MessageChannel channel, String messageId)
+public PermissionOverride getOverride(Channel channel, Member member)
 {
-    // messageMap is a HashMap<String, Message> instance that caches messages
-    return messageMap.computIfAbsent(messageId, (key) -> channel.getMessageById(messageId).complete());
+    final PermissionOverride override = channel.getPermissionOverride(member);
+    
+    if (override == null)
+        return channel.createPermissionOverride(member).complete();
+    
+    return override;
 }
 ```
 
