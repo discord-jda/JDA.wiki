@@ -23,10 +23,10 @@
      $ git remote add upstream https://github.com/DV8FromTheWorld/JDA.git
     ```
 
-5. Create branch based on `upstream/development`
+5. Create branch based on `upstream/master`
     ```bash
-    $ git checkout -b patch-1 upstream/development
-    Switched to a new branch 'upstream/development'
+    $ git checkout -b patch-1 upstream/master
+    Switched to a new branch 'upstream/master'
     ```
 
 ## Making Changes
@@ -83,7 +83,7 @@ Based on the current `upstream/development` changes!
     ![open pull request](https://i.imgur.com/YpRISyh.png)
 
 4. Set base branch to 
-    `base fork: DV8FromTheWorld/JDA` `base: development`
+    `base fork: DV8FromTheWorld/JDA` `base: master`
 
 5. Allow edits from Maintainers
 
