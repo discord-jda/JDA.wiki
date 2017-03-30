@@ -15,6 +15,7 @@
     Resolving deltas: 100% (8584/8584), done.
     Checking connectivity... done.
     ```
+> Replace `ExampleName` with your GitHub username, mine for example is `MinnDevelopment`
 
 3. Move to your local repository (here `JDA`)
 
@@ -35,7 +36,7 @@ Depending on your changes there are certain rules you have to follow if you expe
 your Pull Request to be merged.
 
 **Note**: It is recommended to create a new remote branch for each Pull Request. 
-Based on the current `upstream/development` changes!
+Based on the current `upstream/master` changes!
 
 1. Adding a new Method or Class
   - If your addition is not internal (e.g. an impl class or private method) you have to write documentation.
