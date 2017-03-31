@@ -39,25 +39,24 @@ your Pull Request to be merged.
 Based on the current `upstream/master` changes!
 
 1. Adding a new Method or Class
-  - If your addition is not internal (e.g. an impl class or private method) you have to write documentation.
-    - For that please follow the [[JavaDoc template|6)-JDA-Structure-Guide#javadoc]]
-  - Keep your code consistent! [[example|5)-contributing#examples]]
-    - Follow the guides provided at [[6) JDA Structure Guide|6)-JDA-Structure-Guide]]
-    - Compare your code style to the one used all over JDA and ensure you
-      do not break the consistency (if you find issues in the JDA style you can include and update it)
+    - If your addition is not internal (e.g. an impl class or private method) you have to write documentation.
+        - For that please follow the [[JavaDoc template|6)-JDA-Structure-Guide#javadoc]]
+    - Keep your code consistent! [[example|5)-contributing#examples]]
+        - Follow the guides provided at [[6) JDA Structure Guide|6)-JDA-Structure-Guide]]
+        - Compare your code style to the one used all over JDA and ensure you
+          do not break the consistency (if you find issues in the JDA style you can include and update it)
 
 2. Making a Commit
-  - While having multiple commits can help the reader understand your changes, it might be sometimes
-    better to include more changes in a single commit.
-  - When you commit your changes write a proper commit caption which explains what you have done
+    - While having multiple commits can help the reader understand your changes, it might sometimes be
+      better to include more changes in a single commit.
+    - When you commit your changes write a proper commit caption which explains what you have done
 
 3. Updating your Fork
-  - Before you start committing make sure your fork is updated.
-    (See [Syncing a Fork](https://help.github.com/articles/syncing-a-fork/)
-     or [Keeping a Fork Updated](https://robots.thoughtbot.com/keeping-a-github-fork-updated))
+    - Before you start committing make sure your fork is updated.
+      (See [Syncing a Fork](https://help.github.com/articles/syncing-a-fork/)
+      or [Keeping a Fork Updated](https://robots.thoughtbot.com/keeping-a-github-fork-updated))
 
 ## Creating a Pull Request
-
 
 1. Commit your changes
     ```bash
