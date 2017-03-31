@@ -128,10 +128,10 @@ Fires only in relation to the currently logged in account.
 
 - MessageDeleteEvent
 - MessageBulkDeleteEvent
+- MessageEmbedEvent
+- MessageReceivedEvent
+- MessageUpdateEvent
 - GenericMessageEvent
-  - MessageEmbedEvent
-  - MessageReceivedEvent
-  - MessageUpdateEvent
   - GenericGuildMessageEvent
     - GuildMessageEmbedEvent
     - GuildMessageReceivedEvent
