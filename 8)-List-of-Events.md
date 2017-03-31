@@ -143,6 +143,8 @@ Fires only in relation to the currently logged in account.
     - PrivateMessageUpdateEvent
     - PrivateMessageDeleteEvent
 
+Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
+
 ### Reaction Events
 
 - MessageReactionRemoveAllEvent
