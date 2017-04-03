@@ -1,5 +1,7 @@
 # What is a RestAction?
 
+If you understand RestAction you understand JDA.
+
 In JDA 3.0 we introduced the new `RestAction` class which basically is a terminal between the JDA user and the Discord REST API.
 <br>The `RestAction` is a step between specifying what the user wants to do and executing it, it allows the user to specify _how_ JDA should
 deal with their `Request`.
