@@ -76,6 +76,25 @@ public void sendAndLog(MessageChannel channel, String message)
 > You: Wow that looks so much better!<br>
 > Minn: Yes, please learn more about lambda expressions: [lambda quickstart](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/Lambda-QuickStart/index.html)
 
+### Example: Sending a Private Message
+
+```java
+public void sendPrivateMessage(User user, String content)
+{
+    // openPrivateChannel provides a RestAction<PrivateChannel> 
+    // which means it supplies you with the resulting channel
+    user.openPrivateChannel().queue((value) ->
+    {
+        // value is a parameter for the `accept(T value)` method of our callback.
+        // here we implement the body of that method, which will be called later by JDA automatically.
+        PrivateChannel channel = value; 
+        sendAndLog(channel, content);
+        // here we access the outer scope variable -content-
+        // which was provided to sendPrivateMessage(User, String) as a parameter
+    });
+}
+```
+
 ## Using `complete()`
 
 The `complete()` operation is simply for your convenience. It will **block** the Thread that you call it on which means it will not be
