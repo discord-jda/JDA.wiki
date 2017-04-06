@@ -14,6 +14,8 @@
 - [[Getting Started|3)-Getting-Started]]
 - [[Making a Music Bot|4)-Making-a-Music-Bot]]
 - [[Using RestAction|7)-Using-RestAction]]
+    - [[queue(...)|7)-Using-RestAction#using-queue]]
+    - [[complete()|7)-Using-RestAction#using-complete]]
 
 ## Contributing
 
