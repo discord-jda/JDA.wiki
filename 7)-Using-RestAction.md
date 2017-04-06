@@ -131,8 +131,8 @@ calls to either [[complete|7)-Using-RestAction#using-complete]] or [[queue|7)-Us
 There are three possible ways to plan a RestAction execution
 - [[completeAfter(long, TimeUnit)|7)-Using-RestAction#example-completeafter]]
     <br>Blocks and executes on the current Thread, similar to `complete()`!
-- [[submitAfter(long, TimeUnit), submitAfter(long, TimeUnit, ScheduledExecutorService)|7)-Using-RestAction#using-submitafter]]
-- [[queueAfter(long, TimeUnit), queueAfter(long, TimeUnit, Consumer<T>), queueAfter(long, TimeUnit, Consumer<T>, Consumer<Throwable>)|7)-Using-RestAction#using-queueafter]]
+- [[submitAfter(long, TimeUnit), submitAfter(long, TimeUnit, ScheduledExecutorService)|7)-Using-RestAction#example-submitafter]]
+- [[queueAfter(long, TimeUnit), queueAfter(long, TimeUnit, Consumer<T>), queueAfter(long, TimeUnit, Consumer<T>, Consumer<Throwable>)|7)-Using-RestAction#example-queueafter]]
     <br>You can optionally provide a ScheduledExecutorService to any of the `queueAfter` operations as the last argument.
 
 When no ScheduledExecutorService is provided, these operations will use the default internal JDA ScheduledExecutorService that is also used to
