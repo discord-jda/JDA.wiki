@@ -124,4 +124,65 @@ public PermissionOverride getOverride(Channel channel, Member member)
 
 ## Using `completeAfter`, `submitAfter` and `queueAfter`
 
-Coming Soon.
+These three methods are also known under the term of __Planned Execution__ 
+as they use a [ScheduledExecutorService](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ScheduledExecutorService.html) to [schedule](https://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ScheduledExecutorService.html#schedule-java.lang.Runnable-long-java.util.concurrent.TimeUnit-)
+calls to either [[complete|7)-Using-RestAction#using-complete]] or [[queue|7)-Using-RestAction#using-queue]].
+
+There are three possible ways to plan a RestAction execution
+- [[completeAfter(long, TimeUnit)|7)-Using-RestAction#example-completeafter]]
+    <br>Blocks and executes on the current Thread, similar to `complete()`!
+- [[submitAfter(long, TimeUnit), submitAfter(long, TimeUnit, ScheduledExecutorService)|7)-Using-RestAction#using-submitafter]]
+- [[queueAfter(long, TimeUnit), queueAfter(long, TimeUnit, Consumer<T>), queueAfter(long, TimeUnit, Consumer<T>, Consumer<Throwable>)|7)-Using-RestAction#using-queueafter]]
+    <br>You can optionally provide a ScheduledExecutorService to any of the `queueAfter` operations as the last argument.
+
+When no ScheduledExecutorService is provided, these operations will use the default internal JDA ScheduledExecutorService that is also used to
+execute queue callback consumers.
+
+### Example `completeAfter`
+
+```java
+public Message waitForEdit(Message message)
+{
+    return message.editMessage("5 Minutes are over").completeAfter(5, TimeUnit.MINUTES);
+}
+```
+
+### Example `queueAfter`
+
+```java
+public void remind(User user, String reminder, long delay, TimeUnit unit)
+{
+    user.openPrivateChannel().queue(
+        (channel) -> channel.sendMessage(reminder).queueAfter(delay, unit)
+    );
+}
+
+public void remindAlternate(User user, String reminder, long delay, TimeUnit unit)
+{
+    user.openPrivateChannel().queueAfter(delay, unit,
+        (channel) -> channel.sendMessage(reminder).queue()
+    );
+}
+```
+
+### Example `submitAfter`
+
+```java
+private Map<String, ScheduledFuture<Message>> tasks = new HashMap<>();
+
+public ScheduledFuture<Message> sendWithTask(MessageChannel channel, String message)
+{
+    ScheduledFuture<Message> task = channel.sendMessage(message).submitAfter(5, TimeUnit.SECONDS);
+    return task;
+}
+
+public void doSomething(MessageChannel channel, String message)
+throws Exception
+{
+    tasks.add(channel, sendWithTask(channel, message));
+    for (ScheduledFuture<Message> task : tasks.values())
+    {
+        System.out.printf("Task completed: %s\n", task.get());
+    }
+}
+```
