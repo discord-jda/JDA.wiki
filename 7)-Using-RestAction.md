@@ -179,7 +179,7 @@ public ScheduledFuture<Message> sendWithTask(MessageChannel channel, String mess
 public void doSomething(MessageChannel channel, String message)
 throws Exception
 {
-    tasks.add(channel, sendWithTask(channel, message));
+    tasks.add(channel.getId(), sendWithTask(channel, message));
     for (ScheduledFuture<Message> task : tasks.values())
     {
         System.out.printf("Task completed: %s\n", task.get());
