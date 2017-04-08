@@ -22,8 +22,7 @@ __JavaDocs__: http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/
 
 ## Using `queue()`
 
-The most common way to execute a `RestAction` is by simply calling `.queue()` after the operation:
-Example:
+The most common way to execute a `RestAction` is by simply calling `.queue()` after the operation: 
 ```java
 public void sendMessage(MessageChannel channel, String message) 
 {
