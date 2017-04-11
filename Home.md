@@ -10,7 +10,7 @@ public class ReadyListener implements EventListener
     throws LoginException, RateLimitedException
     {
         JDA jda = new JDABuilder(AccountType.BOT).setToken(args[0])
-            .addListener(new ReadyListener()).buildAsync();
+            .addEventListener(new ReadyListener()).buildAsync();
     }
 
     @Override
