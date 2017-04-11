@@ -50,3 +50,7 @@
 13. Configure the `mainClassName` value in the `build.gradle` to your class. Example: `me.name.bot.Bot`
 
 ![final](https://i.imgur.com/sTeHgZc.png)
+
+14. To build your finished project simply use the `shadowJar` task in your gradle tool window on right hand side of your editor.
+    > You can also run your project with the `run` gradle task!
+15. Continue with [[Getting Started|3)-Getting-Started]]
