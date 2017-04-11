@@ -11,7 +11,7 @@ To start developing with Eclipse, follow one of the guides below:
 > Help rewrite this page, send a direct message to Minn#6688 for further information
 
 ***
-####Jar Setup
+#### Jar Setup
 
 1. Download the latest (Binary) version of JDA (with Dependencies):
   - (Recommended) <https://github.com/DV8FromTheWorld/JDA/releases/>
@@ -45,7 +45,7 @@ To start developing with Eclipse, follow one of the guides below:
 You Are Done! You can start by taking a look at the examples [Here](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) or **Reading** the docs [Here](http://home.dv8tion.net:8080/job/JDA/lastCompletedBuild/javadoc/).
 
 ***
-####Gradle Setup
+#### Gradle Setup
 
 1. If you have *Eclipse IDE for Java Developers* installed, skip to **2.**, otherwise you need to install the *Buildship Gradle Integration plugin* first:
   - Open up Eclipse and go to the Marketplace (located under the *Help* tab)
@@ -94,7 +94,7 @@ You Are Done! You can start by taking a look at the examples [Here](https://gith
 12. To build your project you can run `gradlew shadowJar` in a terminal of your project root and it will produce a jar filled with your compiled code and JDA included in a single jar file!
 
 ***
-####Maven Setup
+#### Maven Setup
 
 Prerequisites: Maven-Plugin and local Maven installation
 
