@@ -152,7 +152,7 @@ These all inherit from `GenericMessageEvent`!
 
 - MessageReactionRemoveAllEvent
 - PrivateMessageReactionRemoveAllEvent
-- GuildMessageReactionREmoveAllEvent
+- GuildMessageReactionRemoveAllEvent
 - GenericMessageReactionEvent
   - MessageReactionAddEvent
   - MessageReactionRemoveEvent
