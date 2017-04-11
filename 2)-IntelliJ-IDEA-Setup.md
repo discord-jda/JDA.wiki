@@ -1,17 +1,50 @@
 # IntelliJ IDEA Setup
 
-1. [Download gradle.zip](https://www.dropbox.com/s/q4vlsqdt9eygg66/jda%20gradle%20setup%20example.zip?dl=1) and extract it
-2. Rename contained folder to your desired project name
-3. Navigate to the folder
-4. in the `settings.gradle` file, change the `rootProject.name` property also to your desired project name
-5. in the `build.gradle` file, set your `mainClassName` (if you already have one, skip this step else) and save the changes
-6. Open IntelliJ and click on *"Import Project"*
-7. Navigate to the extracted folder and select the *"build.gradle"* file
-8. In the popup-window, select *"Use auto-import"* and press OK
+1. Open the Project view
+2. Create a new Project
 
-  ![Import Window](https://dl.dropboxusercontent.com/u/33175902/ideaJDA/images/import2.png)
+    ![project](https://i.imgur.com/webTCoy.png)
+3. Select `Gradle` > `Java`
+4. Configure your SDK to use Java 1.8
 
-9. You are done!
+    ![gradle](https://i.imgur.com/qpdkFph.png)
+5. Click `Next` and fill in your groupId and your artifactId. Example: `me.name` and `bot`
 
+    ![artifact](https://i.imgur.com/wK89v0C.png)
+6. Check `Use auto-import` and click `Next` > `Finish`
 
-> Help rewrite this page, send a direct message to Minn#6688 for further information
+    ![settings](https://i.imgur.com/ANSIjtw.png)
+7. Let intellij index your project.
+8. Open `build.gradle`
+9. Populate the build file with the following
+    ```gradle
+    plugins {
+        id'java'
+        id'application'
+        id'com.github.johnrengelman.shadow' version '1.2.4'
+    }
+    
+    mainClassName = 'com.example.jda.Bot'
+    
+    version '1.0'
+    
+    sourceCompatibility = 1.8
+    
+    repositories {
+        jcenter()
+    }
+    
+    dependencies {
+        compile 'net.dv8tion:JDA:3.0.0_171'
+    }
+    
+    compileJava.options.encoding = 'UTF-8'
+    ```
+> Note: Change the version with the one mentioned in the README.md<br>
+> Replace the `mainClassName` value with the path to your main class later on!
+10. Setup a source folder as `src/main/java`
+11. Create your group package. Example: `me.name.bot`
+12. Make your main class. Example: `Bot.java`
+13. Configure the `mainClassName` value in the `build.gradle` to your class. Example: `me.name.bot.Bot`
+
+![final](https://i.imgur.com/sTeHgZc.png)
