@@ -27,6 +27,7 @@
     mainClassName = 'com.example.jda.Bot'
     
     version '1.0'
+    def jdaVersion = '3.0.0_171'
     
     sourceCompatibility = 1.8
     
@@ -35,12 +36,12 @@
     }
     
     dependencies {
-        compile 'net.dv8tion:JDA:3.0.0_171'
+        compile "net.dv8tion:JDA:$jdaVersion"
     }
     
     compileJava.options.encoding = 'UTF-8'
     ```
-> Note: Change the version with the one mentioned here: 
+> Note: Replace the `jdaVersion` with the one mentioned here: 
 [ ![Download](https://api.bintray.com/packages/dv8fromtheworld/maven/JDA/images/download.svg) ](https://bintray.com/dv8fromtheworld/maven/JDA/_latestVersion)<br>
 > Replace the `mainClassName` value with the path to your main class later on! 
 10. Setup a source folder as `src/main/java`
