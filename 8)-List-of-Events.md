@@ -7,10 +7,11 @@ Core Events
 
 ## JDA Events
 
+- DisconnectEvent
+- ExceptionEvent
 - ReadyEvent
 - ResumedEvent
 - ReconnectedEvent
-- DisconnectEvent
 - ShutdownEvent
 - StatusChangeEvent
 
@@ -126,12 +127,12 @@ Fires only in relation to the currently logged in account.
 
 ## Message Events
 
-- MessageDeleteEvent
 - MessageBulkDeleteEvent
-- MessageEmbedEvent
-- MessageReceivedEvent
-- MessageUpdateEvent
 - GenericMessageEvent
+  - MessageDeleteEvent
+  - MessageEmbedEvent
+  - MessageReceivedEvent
+  - MessageUpdateEvent
   - GenericGuildMessageEvent
     - GuildMessageEmbedEvent
     - GuildMessageReceivedEvent
@@ -147,10 +148,22 @@ Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
 
 ### Reaction Events
 
+These all inherit from `GenericMessageEvent`!
+
 - MessageReactionRemoveAllEvent
+- PrivateMessageReactionRemoveAllEvent
+- GuildMessageReactionREmoveAllEvent
 - GenericMessageReactionEvent
   - MessageReactionAddEvent
   - MessageReactionRemoveEvent
+  - GenericPrivateMessageReactionEvent
+    - PrivateMessageReactionAddEvent
+    - PrivateMessageReactionRemoveEvent
+  - GenericGuildMessageReactionEvent
+    - GuildMessageReactionAddEvent
+    - GuildMessageReactionRemoveEvent
+
+Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
 
 Client Events
 ===============
@@ -190,6 +203,10 @@ These events inherit from the core event `GenericMessageEvent`
   - GroupMessageReceivedEvent
   - GroupMessageUpdateEvent
   - GroupMessageDeleteEvent
+  - GroupMessageReactionRemoveAllEvent
+  - GenericGroupMessageReactionEvent
+    - GroupMessageReactionAddEvent
+    - GroupMessageReactionRemoveEvent
 
 ## Relationship Events
 
