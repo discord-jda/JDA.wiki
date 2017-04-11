@@ -19,7 +19,7 @@ public class Launcher
     {
         JDA api = new JDABuilder(AccountType.BOT)
                       .setToken(arguments[0])
-                      .addListener(new PingPongBot())
+                      .addEventListener(new PingPongBot())
                       .buildBlocking();
     }
 }
