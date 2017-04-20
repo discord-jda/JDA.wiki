@@ -35,6 +35,15 @@ Fires only in relation to the currently logged in account.
   - UserOnlineStatusUpdateEvent
   - UserTypingEvent
 
+## Emote Events
+
+- GenericEmoteEvent
+  - EmoteAddedEvent
+  - EmoteRemovedEvent
+  - GenericEmoteUpdateEvent
+    - EmoteUpdateNameEvent
+    - EmoteUpdateRolesEvent
+
 ## Guild Events
 
 - UnavailableGuildJoinedEvent
