@@ -1,4 +1,24 @@
 # List of Events
+ - [Core Events](#core-events)
+   - [JDA Events](#jda-events)
+   - [Self Events](#self-events)
+   - [User Events](#user-events)
+   - [Message Events](#message-events)
+     - [Reaction Events](#reaction-events)
+   - [Guild Events](#guild-events)
+     - [Guild Member Events](#guild-member-events)
+     - [Guild Voice Events](#guild-voice-events)
+   - [Channel Events](#channel-events)
+     - [TextChannel Events](#text-channel-events)
+     - [VoiceChannel Events](#voice-channel-events)
+     - [PrivateChannel Events](#private-channel-events)
+   - [Role Events](#role-events)
+   - [Emote Events](#emote-events)
+ - [Client Specific Events](#client-events)
+   - [Relationship Events](#relationship-events)
+   - [Group Events](#group-events)
+     - [Group Message Events](#group-message-events)
+   - [Call Events](#call-events)
 
 All events mentioned in this list are a sub-type of [Event](https://github.com/DV8FromTheWorld/JDA/tree/master/src/main/java/net/dv8tion/jda/core/events/Event.java)
 
@@ -35,14 +55,45 @@ Fires only in relation to the currently logged in account.
   - UserOnlineStatusUpdateEvent
   - UserTypingEvent
 
-## Emote Events
+## Message Events
 
-- GenericEmoteEvent
-  - EmoteAddedEvent
-  - EmoteRemovedEvent
-  - GenericEmoteUpdateEvent
-    - EmoteUpdateNameEvent
-    - EmoteUpdateRolesEvent
+- MessageBulkDeleteEvent
+- GenericMessageEvent
+  - MessageDeleteEvent
+  - MessageEmbedEvent
+  - MessageReceivedEvent
+  - MessageUpdateEvent
+  - GenericGuildMessageEvent
+    - GuildMessageEmbedEvent
+    - GuildMessageReceivedEvent
+    - GuildMessageUpdateEvent
+    - GuildMessageDeleteEvent
+  - GenericPrivateMessageEvent
+    - PrivateMessageEmbedEvent
+    - PrivateMessageReceivedEvent
+    - PrivateMessageUpdateEvent
+    - PrivateMessageDeleteEvent
+
+Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
+
+### Reaction Events
+
+These all inherit from `GenericMessageEvent`!
+
+- MessageReactionRemoveAllEvent
+- PrivateMessageReactionRemoveAllEvent
+- GuildMessageReactionRemoveAllEvent
+- GenericMessageReactionEvent
+  - MessageReactionAddEvent
+  - MessageReactionRemoveEvent
+  - GenericPrivateMessageReactionEvent
+    - PrivateMessageReactionAddEvent
+    - PrivateMessageReactionRemoveEvent
+  - GenericGuildMessageReactionEvent
+    - GuildMessageReactionAddEvent
+    - GuildMessageReactionRemoveEvent
+
+Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
 
 ## Guild Events
 
@@ -89,20 +140,18 @@ Fires only in relation to the currently logged in account.
   - GuildVoiceLeaveEvent
   - GuildVoiceMoveEvent
 
-### Role Events
+## Channel Events
 
-- GenericRoleEvent
-  - RoleCreateEvent
-  - RoleDeleteEvent
-  - GenericRoleUpdateEvent
-    - RoleUpdateColorEvent
-    - RoleUpdateHoistedEvent
-    - RoleUpdateMentionableEvent
-    - RoleUpdateNameEvent
-    - RoleUpdatePermissionsEvent
-    - RoleUpdatePositionEvent
+#### Text Channel Events
 
-### Channel Events
+- GenericTextChannelEvent
+  - TextChannelCreateEvent
+  - TextChannelDeleteEvent
+  - GenericTextChannelUpdateEvent
+    - TextChannelUpdateNameEvent
+    - TextChannelUpdatePermissionsEvent
+    - TextChannelUpdatePositionEvent
+    - TextChannelUpdateTopicEvent
 
 #### Voice Channel Events
 
@@ -116,17 +165,6 @@ Fires only in relation to the currently logged in account.
     - VoiceChannelUpdatePositionEvent
     - VoiceChannelUpdateUserLimitEvent
 
-#### Text Channel Events
-
-- GenericTextChannelEvent
-  - TextChannelCreateEvent
-  - TextChannelDeleteEvent
-  - GenericTextChannelUpdateEvent
-    - TextChannelUpdateNameEvent
-    - TextChannelUpdatePermissionsEvent
-    - TextChannelUpdatePositionEvent
-    - TextChannelUpdateTopicEvent
-
 #### Private Channel Events
 
 - GenericPrivateChannelEvent
@@ -134,62 +172,46 @@ Fires only in relation to the currently logged in account.
   - PrivateChannelDeleteEvent
   - GenericPrivateChannelUpdateEvent
 
-## Message Events
+## Role Events
 
-- MessageBulkDeleteEvent
-- GenericMessageEvent
-  - MessageDeleteEvent
-  - MessageEmbedEvent
-  - MessageReceivedEvent
-  - MessageUpdateEvent
-  - GenericGuildMessageEvent
-    - GuildMessageEmbedEvent
-    - GuildMessageReceivedEvent
-    - GuildMessageUpdateEvent
-    - GuildMessageDeleteEvent
-  - GenericPrivateMessageEvent
-    - PrivateMessageEmbedEvent
-    - PrivateMessageReceivedEvent
-    - PrivateMessageUpdateEvent
-    - PrivateMessageDeleteEvent
+- GenericRoleEvent
+  - RoleCreateEvent
+  - RoleDeleteEvent
+  - GenericRoleUpdateEvent
+    - RoleUpdateColorEvent
+    - RoleUpdateHoistedEvent
+    - RoleUpdateMentionableEvent
+    - RoleUpdateNameEvent
+    - RoleUpdatePermissionsEvent
+    - RoleUpdatePositionEvent
 
-Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
+## Emote Events
 
-### Reaction Events
+- GenericEmoteEvent
+  - EmoteAddedEvent
+  - EmoteRemovedEvent
+  - GenericEmoteUpdateEvent
+    - EmoteUpdateNameEvent
+    - EmoteUpdateRolesEvent
 
-These all inherit from `GenericMessageEvent`!
 
-- MessageReactionRemoveAllEvent
-- PrivateMessageReactionRemoveAllEvent
-- GuildMessageReactionRemoveAllEvent
-- GenericMessageReactionEvent
-  - MessageReactionAddEvent
-  - MessageReactionRemoveEvent
-  - GenericPrivateMessageReactionEvent
-    - PrivateMessageReactionAddEvent
-    - PrivateMessageReactionRemoveEvent
-  - GenericGuildMessageReactionEvent
-    - GuildMessageReactionAddEvent
-    - GuildMessageReactionRemoveEvent
-
-Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
 
 Client Events
 ===============
 
-## Call Events
+## Relationship Events
 
-- GenericCallEvent
-  - CallCreateEvent
-  - CallDeleteEvent
-  - GenericCallUpdateEvent
-    - CallUpdateRegionEvent
-    - CallUpdateRingingUsersEvent
-  - GenericCallVoiceEvents
-    - CallVoiceJoinEvent
-    - CallVoiceLeaveEvent
-    - CallVoiceDeafenEvent
-    - CallVoiceMuteEvent
+- GenericRelationshipEvent
+  - GenericRelationshipAddEvent
+    - FriendAddedEvent
+    - FriendRequestReceivedRequest
+    - FriendRequestSentRequest
+    - UserBlockedEvent
+  - GenericRelationshipRemoveEvent
+    - FriendRemovedEvent
+    - FriendRequestCanceledEvent
+    - FriendRequestIgnoredEvent
+    - UserUnblockedEvent
 
 ## Group Events
 
@@ -217,16 +239,16 @@ These events inherit from the core event `GenericMessageEvent`
     - GroupMessageReactionAddEvent
     - GroupMessageReactionRemoveEvent
 
-## Relationship Events
+## Call Events
 
-- GenericRelationshipEvent
-  - GenericRelationshipAddEvent
-    - FriendAddedEvent
-    - FriendRequestReceivedRequest
-    - FriendRequestSentRequest
-    - UserBlockedEvent
-  - GenericRelationshipRemoveEvent
-    - FriendRemovedEvent
-    - FriendRequestCanceledEvent
-    - FriendRequestIgnoredEvent
-    - UserUnblockedEvent
+- GenericCallEvent
+  - CallCreateEvent
+  - CallDeleteEvent
+  - GenericCallUpdateEvent
+    - CallUpdateRegionEvent
+    - CallUpdateRingingUsersEvent
+  - GenericCallVoiceEvents
+    - CallVoiceJoinEvent
+    - CallVoiceLeaveEvent
+    - CallVoiceDeafenEvent
+    - CallVoiceMuteEvent
