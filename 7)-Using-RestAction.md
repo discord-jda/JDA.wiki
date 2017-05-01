@@ -82,15 +82,21 @@ public void sendPrivateMessage(User user, String content)
 {
     // openPrivateChannel provides a RestAction<PrivateChannel> 
     // which means it supplies you with the resulting channel
-    user.openPrivateChannel().queue((value) ->
+    user.openPrivateChannel().queue((channel) ->
     {
-        // value is a parameter for the `accept(T value)` method of our callback.
+        // value is a parameter for the `accept(T channel)` method of our callback.
         // here we implement the body of that method, which will be called later by JDA automatically.
-        PrivateChannel channel = value; 
         sendAndLog(channel, content);
         // here we access the outer scope variable -content-
         // which was provided to sendPrivateMessage(User, String) as a parameter
     });
+}
+```
+Since this only calls a single method in the callback you can use the short form:
+```java
+public void sendPrivateMessage(User user, String content)
+{
+    user.openPrivateChannel().queue((channel) -> sendAndLog(channel, content));
 }
 ```
 
