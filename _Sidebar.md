@@ -8,6 +8,7 @@
 
 - [[Eclipse Setup|2)-Eclipse-Setup]]
 - [[Intellij IDEA Setup|2)-Intellij-IDEA-Setup]]
+- [[Netbeans Setup|2)-Netbeans-Setup]]
 
 ### Using JDA
 
