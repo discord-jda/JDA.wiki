@@ -54,9 +54,9 @@ If you want the most up-to-date builds, you can get them here: [Latest Build Dow
 ## Docs
 Javadocs are available in both jar format and web format.<br>
 The jar format is available on the [Promoted Downloads](https://github.com/DV8FromTheWorld/JDA/releases) page or on any of the
-build pages of the [Beta Downloads](http://home.dv8tion.net:8080/job/JDA/).<br>
+build pages of the [Downloads](http://home.dv8tion.net:8080/job/JDA/).<br>
 <br>
-The web format allows for viewing of the [Latest Promoted Docs](http://home.dv8tion.net:8080/job/JDA/Promoted%20Build/javadoc/)
+The web format allows for viewing of the [Latest Docs](http://home.dv8tion.net:8080/job/JDA/javadoc/)
 and also viewing of each individual build's javadoc. To view the javadoc for a specific build, you will need to go to that build's page
 on [the build server](http://home.dv8tion.net:8080/job/JDA/) and click the javadoc button on the left side of the build page.<br>
 A shortcut would be: http://home.dv8tion.net:8080/job/JDA/BUILD_NUMBER_GOES_HERE/javadoc/, you just need to replace the 
