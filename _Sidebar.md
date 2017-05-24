@@ -4,7 +4,7 @@
 - [[Using Events|1)-Events]]
 - [[List of Events|8)-List-of-Events]]
 
-### Setup
+### [[Setup|2)-Setup]]
 
 - [[Eclipse Setup|2)-Eclipse-Setup]]
 - [[Intellij IDEA Setup|2)-Intellij-IDEA-Setup]]
