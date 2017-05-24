@@ -6,7 +6,7 @@ To register your listener, we currently have 2 Systems. Annotated Listeners _(An
 
 To switch between them, you can either use `JDABuilder#setEventManager(new AnnotatedEventManager())`, or `JDA#setEventManager(new MyEventManager())`.
 
-After that, you just need to call `JDABuilder#addListener(Object...)` or `JDA#addEventListener(Object...)` with your Listener implementation.
+After that, you just need to call `JDABuilder#addEventListener(Object...)` or `JDA#addEventListener(Object...)` with your Listener implementation.
 
 ### Using JDABuilder
 
