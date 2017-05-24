@@ -44,7 +44,7 @@
 5. Build JDA using either `JDABuilder.buildBlocking()` or `JDABuilder.buildAsync()` depending on your needs
 
     ```java
-    public static void main(String[] arguments)
+    public static void main(String[] arguments) throws Exception
     {
         JDA api = new JDABuilder(AccountType.BOT).setToken("[REDACTED]").buildAsync();
     }
