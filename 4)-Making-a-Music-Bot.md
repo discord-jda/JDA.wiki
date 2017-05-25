@@ -9,11 +9,13 @@
 
 ### Connecting to a VoiceChannel
 
-1. Getting a VoiceChannel (`jda` references an instance of `JDA`)
-    - By the channel id: [`jda.getVoiceChannelById(CHANNEL_ID)`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getVoiceChannelById-java.lang.String-)
-    <br>`VoiceChannel myChannel = jda.getVoiceChannelById(CHANNEL_ID);`
+1. Getting a VoiceChannel (`guild` references an instance of `Guild`)
+    - By the channel id: [`guild.getVoiceChannelById(CHANNEL_ID)`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Guild.html#getVoiceChannelById-long-)
+    <br>`VoiceChannel myChannel = guild.getVoiceChannelById(CHANNEL_ID);`
     - By the channel name: [`guild.getVoiceChannelsByName(CHANNEL_NAME, true)`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Guild.html#getVoiceChannelsByName-java.lang.String-boolean-)
     <br>`VoiceChannel myChannel = guild.getVoiceChannelsByName(CHANNEL_NAME, true).get(0);`
+    - By the voice state of a member [`member.getVoiceState().getChannel()`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/GuildVoiceState.html#getChannel--)
+    <br>`VoiceChannel myChannel = member.getVoiceState().getChannel();`
 2. Retrieve the [`AudioManager`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Guild.html#getAudioManager--) 
     <br>`AudioManager audioManager = guild.getAudioManager();`
 3. Open an audio connection [`audioManager.openAudioConnection()`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/managers/AudioManager.html#openAudioConnection-net.dv8tion.jda.core.entities.VoiceChannel-) 
@@ -40,23 +42,30 @@ public class MusicBot extends ListenerAdapter
     {
         new JDABuilder(AccountType.BOT)
             .setToken(args[0]) // Use token provided as JVM argument
-            .addListener(new MusicBot()) // Register new MusicBot instance as EventListener
+            .addEventListener(new MusicBot()) // Register new MusicBot instance as EventListener
             .buildAsync(); // Build JDA - connect to discord
     }
 
+    // Note that we are using GuildMessageReceivedEvent to only include messages from a Guild!
     @Override
     public void onGuildMessageReceived(GuildMessageReceivedEvent event) 
     {
         // This makes sure we only execute our code when someone sends a message with "!play"
         if (!event.getMessage().getRawContent().startsWith("!play")) return;
+        // Now we want to exclude messages from bots since we want to avoid command loops in chat!
+        // this will include own messages as well for bot accounts
+        // if this is not a bot make sure to check if this message is sent by yourself!
+        if (event.getAuthor().isBot()) return;
         Guild guild = event.getGuild();
-        // This will get the first voice channel with the name "music" - matching by voiceChannel.getName().equalsIgnoreCase("music")
+        // This will get the first voice channel with the name "music"
+        // matching by voiceChannel.getName().equalsIgnoreCase("music")
         VoiceChannel channel = guild.getVoiceChannelsByName("music", true).get(0);
         AudioManager manager = guild.getAudioManager();
 
         // MySendHandler should be your AudioSendHandler implementation
         manager.setSendingHandler(new MySendHandler());
-        // Here we finally connect to the target voice channel and it will automatically start pulling the audio from the MySendHandler instance
+        // Here we finally connect to the target voice channel 
+        // and it will automatically start pulling the audio from the MySendHandler instance
         manager.openAudioConnection(channel);
     }
 }
