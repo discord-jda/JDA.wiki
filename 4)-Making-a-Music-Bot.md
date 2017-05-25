@@ -31,6 +31,8 @@
    (Note: For LavaPlayer read [[here|4)-Making-a-Music-Bot#using-lavaplayer]])
 3. Register your AudioSendHandler: 
   [`audioManager.setSendingHandler(myAudioSendHandler)`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/managers/AudioManager.html#setSendingHandler-net.dv8tion.jda.core.audio.AudioSendHandler-)
+    <br>You may only use __one__ AudioSendHandler per Guild and not use the same instance on another Guild! 
+    <br>Doing that will result in speedup due to multiple send threads pulling from the same instance!
 
 ### A Working Example
 
@@ -70,6 +72,9 @@ public class MusicBot extends ListenerAdapter
     }
 }
 ```
+
+> Note: This example expects you to have your own AudioSendHandler implementation<br>
+> It is crucial you only use one AudioSendHandler per Guild!
 
 ## Using LavaPlayer
 
