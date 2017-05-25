@@ -35,9 +35,9 @@
 
   ![get token](http://i.imgur.com/FUgeps1.png)
 
-2. Setup JDA Project [ ![Download](https://api.bintray.com/packages/dv8fromtheworld/maven/JDA/images/download.svg) ](https://bintray.com/dv8fromtheworld/maven/JDA/_latestVersion)
-  - [[Eclipse|2)-Eclipse-Setup]]
-  - [[IntelliJ IDEA|2)-IntelliJ-IDEA-Setup]]
+2. **[[Setup JDA Project|2)-Setup]]**
+
+    [ ![Download](https://api.bintray.com/packages/dv8fromtheworld/maven/JDA/images/download.svg) ](https://bintray.com/dv8fromtheworld/maven/JDA/_latestVersion)
 
 3. Create [`JDABuilder`](/DV8FromTheWorld/JDA/tree/master/src/main/java/net/dv8tion/jda/core/JDABuilder.java) instance with token type `AccountType.BOT`
 4. Set your token
