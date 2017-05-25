@@ -34,13 +34,14 @@ Access Modifies are the keywords such as `public`, `protected` and `private`. Th
 accessing these fields, methods or classes from locations throughout the library.
 
 When trying to order your fields, methods or nested classes we recommend using this logical order:
-1. Package Private Members (no access modifier)
-2. Public Members
-3. Protected Members
-4. Private Members
+1. Public Members
+2. Protected Members
+3. Private Members
+4. Package Private Members (no access modifier)
 
 In addition it is recommended to always put `static` fields and methods (not [[nested classes|6)-JDA-Structure-Guide#nested-classes]]) first in your class.
 <br>Fields marked with the `final` keyword should come first and should be separated from other fields.
+<br>For better structure it is suggested to group fields by their declared types.
 
 ### Methods
 
