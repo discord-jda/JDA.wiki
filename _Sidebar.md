@@ -18,6 +18,7 @@
     - [[Asynchronous|7)-Using-RestAction#using-queue]]
     - [[Blocking|7)-Using-RestAction#using-complete]]
     - [[Planning|7)-Using-RestAction#using-completeafter-submitafter-and-queueafter]]
+- [[Paginating Entities|7)-Paginating-Entities]]
 
 ## Contributing
 
