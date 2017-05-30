@@ -14,8 +14,10 @@ In JDA we allow iterating such endpoints with the [Iterable](https://docs.oracle
 public List<Message> get1000(MessageChannel channel)
 {
     List<Message> messages = new ArrayList<>(1000);
+    int i = 1000;
     for (Message message : channel.getIterableHistory().cache(false))
     {
+        if (i-- <= 0) break;
         messages.add(message);
     }
     return messages;
