@@ -56,8 +56,8 @@ public class PaginationUtil
         MessagePaginationAction paginator = channel.getIterableHistory();
         for (Message message : paginator)
         {
-            if (limit-- <= 0) break;
             action.apply(message);
+            if (--limit <= 0) break;
         }
         return paginator.getCached();
     }
