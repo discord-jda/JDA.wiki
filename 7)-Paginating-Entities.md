@@ -17,8 +17,8 @@ public List<Message> get1000(MessageChannel channel)
     int i = 1000;
     for (Message message : channel.getIterableHistory().cache(false))
     {
-        if (i-- <= 0) break;
         messages.add(message);
+        if (--i <= 0) break;
     }
     return messages;
 }
