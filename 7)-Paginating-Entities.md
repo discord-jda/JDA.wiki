@@ -45,13 +45,13 @@ By default the PaginationAction will retrieve the maximum amount of entities per
 ```java
 public class PaginationUtil
 {
-    public boolean hasReacted(MessageReaction reaction, User user)
+    public static boolean hasReacted(MessageReaction reaction, User user)
     {
         return reaction.getUsers().cache(false).stream()
                 .anyMatch(it -> it.equals(user));
     }
 
-    public List<Message> forEachMessage(int limit, MessageChannel channel, Consumer<Message> action)
+    public static List<Message> forEachMessage(int limit, MessageChannel channel, Consumer<Message> action)
     {
         MessagePaginationAction paginator = channel.getIterableHistory();
         for (Message message : paginator)
