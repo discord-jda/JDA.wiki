@@ -36,7 +36,7 @@ public class MessageListener extends ListenerAdapter
     public void onMessageReceived(MessageReceivedEvent event)
     {
         System.out.printf("[%s][%s] %s: %s\n", event.getGuild().getName(),
-            event.getTextChannel().getName(), event.getAuthor().getName(),
+            event.getChannel().getName(), event.getAuthor().getName(),
             event.getMessage().getContent());
     }
 }
