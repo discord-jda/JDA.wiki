@@ -13,6 +13,7 @@ However this only works if you actually tell the `RestAction` to do _something_.
   [queue(Consumer, Consumer)](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/requests/RestAction.html#queue-java.util.function.Consumer-java.util.function.Consumer-)
     <br>These operations are __asynchronous__ and will not execute within the same Thread.
     <br>This means that you cannot use procedural logic when you use `queue()`, unless you use the callback Consumers.
+    <br>Only similar requests are internally executed in sequence such as sending messages in the same channel or adding reactions to the same message.
 - [[complete()|7)-Using-RestAction#using-complete]]
     <br>This operation will __block__ the current Thread until the request has been finished and will return the response type.
 
@@ -132,14 +133,27 @@ public void sendPrivateMessage(User user, String content)
 
 The `complete()` operation is simply for your convenience. It will **block** the Thread that you call it on which means it will not be
 able to continue with other tasks in the meantime.
-<br>If you don't use the return value and don't need the request to be completed before continuing with other operations it is recommended to use `queue()` instead!
+<br>If you don't use the return value or don't need the request to be completed before continuing with other operations it is recommended to use `queue()` instead!
 
 ### Examples
+```java
+public void setTestingChannel(TextChannel channel)
+{
+    channel.getManager().setName("testing-channel").queue( (v) ->
+        channel.sendMessage("Update Channel").queue( (m) ->
+            m.delete().queueAfter(30, TimeUnit.SECONDS, (t) ->
+                logChannel.sendMessage("Deleted Response in %s", channel).queue()
+            )
+        )
+    );
+}
+```
+> This is called a [callback hell](https://i.imgur.com/6cfYoU3.png)
 ```java
 public Message sendAndLog(MessageChannel channel, String message)
 {
     Message response = channel.sendMessage(message).complete();
-    System.out.printf("Sent Message %s", response);
+    System.out.printf("Sent Message %s\n", response);
     return response;
 }
 ```
