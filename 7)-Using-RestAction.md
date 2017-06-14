@@ -115,7 +115,7 @@ public void sendPrivateMessage(User user, String content)
         // value is a parameter for the `accept(T channel)` method of our callback.
         // here we implement the body of that method, which will be called later by JDA automatically.
         sendAndLog(channel, content);
-        // here we access the outer scope variable -content-
+        // here we access the enclosing scope variable -content-
         // which was provided to sendPrivateMessage(User, String) as a parameter
     });
 }
