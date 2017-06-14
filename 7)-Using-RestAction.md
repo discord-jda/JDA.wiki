@@ -94,8 +94,8 @@ Since JDA requires you to use Java 1.8 we can use one of the new features: Lambd
 public void sendAndLog(MessageChannel channel, String message)
 {
     // Here we use a lambda expressions which names the callback parameter -response- and uses that as a reference
-    // in the callback body -System.out.printf("Sent Message %s", response)-
-    Consumer<Message> callback = (response) -> System.out.printf("Sent Message %s", response);
+    // in the callback body -System.out.printf("Sent Message %s\n", response)-
+    Consumer<Message> callback = (response) -> System.out.printf("Sent Message %s\n", response);
     channel.sendMessage(message).queue(callback); // ^ calls that
 }
 ```
