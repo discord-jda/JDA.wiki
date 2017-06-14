@@ -147,6 +147,15 @@ public void setTestingChannel(TextChannel channel)
         )
     );
 }
+
+public void setTestingChannelBlocking(TextChannel channel)
+{
+    channel.getManager().setName("testing-channel").complete();
+    Message m = channel.sendMessage("Update Channel").complete();
+    m.delete().completeAfter(30, TimeUnit.SECONDS);
+    logChannel.sendMessage("Deleted Response in %s", channel).queue();
+    // note how we used queue in the end because we don't need it sequenced anymore.
+}    
 ```
 > This is called a [callback hell](https://i.imgur.com/6cfYoU3.png)
 ```java
