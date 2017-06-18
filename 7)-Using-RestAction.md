@@ -26,9 +26,6 @@ __JavaDocs__: http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/
 Some operations return a special `RestAction` implementation called `AuditableRestAction`.
 <br>This extension allows to set a reason field for that action.
 
-The reasons provided to such an action only support characters of the `ISO-8859-1` Charset and
-will automatically be re-encoded otherwise.
-
 These reasons are only available for accounts with __AccountType.BOT__ but will silently be ignored
 for any non-bot accounts.
 <br>However any account can use reasons on kick/ban with the special overloads provided that allow setting a reason.
