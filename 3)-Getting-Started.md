@@ -5,44 +5,45 @@
 1. Go to https://discordapp.com/developers/applications/me
 2. Create an Application
 3. Give the application an awesome name (this will be used as the bots initial username)
-
-  ![name](http://i.imgur.com/HJemdq4.png)
+    
+    ![name](http://i.imgur.com/HJemdq4.png)
 
 4. Click **Create App**
 5. Once you are in your application review page, click **Create Bot User** (Confirm pop-up)
-
- ![create bot](http://i.imgur.com/XlIHCij.png)
+    
+    ![create bot](http://i.imgur.com/XlIHCij.png)
 
 6. `[OPTIONAL]` If you want your bot to be invited to servers by other discord users check **Public Bot** (DO NOT CHECK **Require OAuth2 Code Grant** unless you know what you're doing!)
 
 ## Add your Discord Bot to a Server
 
 1. Retrieve your application/client ID
-
-  ![client id](http://i.imgur.com/tz01kpH.png)
+    
+    ![client id](http://i.imgur.com/tz01kpH.png)
 
 2. Create an OAuth2 authorization URL (reference [docs](https://discordapp.com/developers/docs/topics/oauth2#adding-bots-to-guilds))
     **Example**: `https://discordapp.com/api/oauth2/authorize?client_id=287329057639497740&scope=bot`
 3. Open the authorization dialogue (click link from step 2)
 4. Select your Server (Requires permission to manage server)
 5. Click **Authorize**
-
-  ![authorize](http://i.imgur.com/BjpCVCo.png)
+    
+    ![authorize](http://i.imgur.com/BjpCVCo.png)
 
 ## Connecting to Discord with a Bot Account
 
 1. Retrieve your **Bot Token** from your application dashboard (https://discordapp.com/developers/applications/me)
-
-  ![get token](http://i.imgur.com/FUgeps1.png)
+    
+    ![get token](http://i.imgur.com/FUgeps1.png)
+    >Note that it is very important not to show this token to anyone, ever.
 
 2. **[[Setup JDA Project|2)-Setup]]**
-
+    
     [ ![Download](https://api.bintray.com/packages/dv8fromtheworld/maven/JDA/images/download.svg) ](https://bintray.com/dv8fromtheworld/maven/JDA/_latestVersion)
 
 3. Create [`JDABuilder`](/DV8FromTheWorld/JDA/tree/master/src/main/java/net/dv8tion/jda/core/JDABuilder.java) instance with token type `AccountType.BOT`
 4. Set your token
 5. Build JDA using either `JDABuilder.buildBlocking()` or `JDABuilder.buildAsync()` depending on your needs
-
+    
     ```java
     public static void main(String[] arguments) throws Exception
     {
