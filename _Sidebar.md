@@ -17,6 +17,7 @@
 - [[Using RestAction|7)-Using-RestAction]]
     - [[Asynchronous|7)-Using-RestAction#using-queue]]
     - [[Blocking|7)-Using-RestAction#using-complete]]
+    - [[Cancellable|7)-Using-RestAction#using-submit]]
     - [[Planning|7)-Using-RestAction#using-completeafter-submitafter-and-queueafter]]
 - [[Paginating Entities|7)-Paginating-Entities]]
 
