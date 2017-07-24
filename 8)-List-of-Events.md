@@ -152,6 +152,7 @@ Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
     - TextChannelUpdatePermissionsEvent
     - TextChannelUpdatePositionEvent
     - TextChannelUpdateTopicEvent
+    - TextChannelUpdateNSFWEvent
 
 #### Voice Channel Events
 
