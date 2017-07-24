@@ -112,7 +112,7 @@ public void sendPrivateMessage(User user, String content)
     {
         // value is a parameter for the `accept(T channel)` method of our callback.
         // here we implement the body of that method, which will be called later by JDA automatically.
-        sendAndLog(channel, content);
+        channel.sendMessage(content).queue();
         // here we access the enclosing scope variable -content-
         // which was provided to sendPrivateMessage(User, String) as a parameter
     });
@@ -122,7 +122,8 @@ Since this only calls a single method in the callback you can use the short form
 ```java
 public void sendPrivateMessage(User user, String content)
 {
-    user.openPrivateChannel().queue((channel) -> sendAndLog(channel, content));
+    // notice that we are not placing a semicolon (;) in the callback this time!
+    user.openPrivateChannel().queue( (channel) -> channel.sendMessage(content).queue() );
 }
 ```
 
