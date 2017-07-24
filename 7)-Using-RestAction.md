@@ -191,7 +191,7 @@ If you don't need to use the RequestFuture you may use `queue()` instead!
 public class RateLimitListener extends ListenerAdapter
 {
     private final long userId;
-    private final Queue<RequestFuture<Void>> tasks = new BlockingQueue<>();
+    private final Queue<RequestFuture<Void>> tasks = new LinkedBlockingQueue<>();
 
     public RateLimitListener(User user)
     {
@@ -213,8 +213,8 @@ public class RateLimitListener extends ListenerAdapter
         if (event.getUser().getIdLong() != userId)
             return; // ignore other users
         RequestFuture<Void> current = null;
-        while ( (current = queue.poll()) != null)
-            current.cancel(); // stop deleting messages for banned user
+        while ( (current = tasks.poll()) != null)
+            current.cancel(true); // stop deleting messages for banned user
     }
 }
 ```
