@@ -16,6 +16,8 @@ However this only works if you actually tell the `RestAction` to do _something_.
     <br>Only similar requests are internally executed in sequence such as sending messages in the same channel or adding reactions to the same message.
 - [[complete()|7)-Using-RestAction#using-complete]]
     <br>This operation will __block__ the current Thread until the request has been finished and will return the response type.
+- [[submit()|7)-Using-RestAction#using-submit]]
+    <br>Provides request future to cancel tasks later
 
 __Note__: We recommend using `queue()` when possible as blocking the current Thread can cause downtime and will use more resources.
 
@@ -173,6 +175,47 @@ public PermissionOverride getOverride(Channel channel, Member member)
         return channel.createPermissionOverride(member).complete();
     
     return override;
+}
+```
+
+## Using `submit()`
+
+Sometimes execution needs to be cancelled if it isn't required anymore. This can be challenging to do if you use `queue()` or `complete()`.
+<br>In `submit()` JDA will provide a `RequestFuture` which allows the cancellation of a request.
+
+If you don't need to use the RequestFuture you may use `queue()` instead!
+
+### Example
+
+```java
+public class RateLimitListener extends ListenerAdapter
+{
+    private final long userId;
+    private final Queue<RequestFuture<Void>> tasks = new BlockingQueue<>();
+
+    public RateLimitListener(User user)
+    {
+        userId = user.getIdLong();
+    }
+
+    @Override
+    public void onGuildMessageReceived(GuildMessageReceivedEvent event)
+    {
+        if (event.getAuthor().getIdLong() != userId)
+            return; // ignore other users
+        RequestFuture<Void> task = event.getMessage().delete().submit();
+        tasks.add(task); // add task for once user gets banned
+    }
+
+    @Override
+    public void onGuildBan(GuildBanEvent event)
+    {
+        if (event.getUser().getIdLong() != userId)
+            return; // ignore other users
+        RequestFuture<Void> current = null;
+        while ( (current = queue.poll()) != null)
+            current.cancel(); // stop deleting messages for banned user
+    }
 }
 ```
 
