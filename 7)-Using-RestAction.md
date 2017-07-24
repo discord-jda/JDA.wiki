@@ -190,12 +190,16 @@ If you don't need to use the RequestFuture you may use `queue()` instead!
 ```java
 public class RateLimitListener extends ListenerAdapter
 {
+    private final long guildId;
     private final long userId;
-    private final Queue<RequestFuture<Void>> tasks = new LinkedBlockingQueue<>();
+    private final Queue<RequestFuture<Void>> tasks = new LinkedList<>();
 
-    public RateLimitListener(User user)
+    public RateLimitListener(Guild guild, User user)
     {
+        guildId = guild.getIdLong();
         userId = user.getIdLong();
+        // only store IDs as JDA objects can be disposed by cache invalidation
+        //when disposed the entity is not usable anymore, since we only need the id this is good enough
     }
 
     @Override
@@ -203,8 +207,10 @@ public class RateLimitListener extends ListenerAdapter
     {
         if (event.getAuthor().getIdLong() != userId)
             return; // ignore other users
+        if (event.getGuild().getIdLong() != guildId)
+            return; // ignore other guilds
         RequestFuture<Void> task = event.getMessage().delete().submit();
-        tasks.add(task); // add task for once user gets banned
+        tasks.add(task); // add task to cancel queue in case user gets banned
     }
 
     @Override
@@ -212,9 +218,17 @@ public class RateLimitListener extends ListenerAdapter
     {
         if (event.getUser().getIdLong() != userId)
             return; // ignore other users
-        RequestFuture<Void> current = null;
+        if (event.getGuild().getIdLong() != guildId)
+            return; // ignore other guilds
+
+        // stop deleting messages for banned user
+        RequestFuture<Void> current;
         while ( (current = tasks.poll()) != null)
-            current.cancel(true); // stop deleting messages for banned user
+            current.cancel(true); 
+        tasks.clear();
+
+        // remove this as listener, our task has completed!
+        event.getJDA().removeEventListener(this);
     }
 }
 ```
