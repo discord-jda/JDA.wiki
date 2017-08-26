@@ -21,7 +21,7 @@ which allows to send messages to a single Webhook and automatically handles rate
 <br>Similar to the JDA setup you can use a [`WebhookClientBuilder`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/webhook/WebhookClientBuilder.html) to build a WebhookClient.
 These builders require either a `Webhook` instance or the id and token for a Webhook. We also allow getting a WebhookClientBuilder via [`webhook.newClient(): WebhookClientBuilder`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Webhook.html#newClient--).
 
-**_Remember that these clients have an internal pool that can be changed from the WebhookClientBuilder and can be closed with WebhookClient.close()_**
+**_Remember that these clients have an internal pool that can be changed from the WebhookClientBuilder and should be closed with WebhookClient.close()_**
 
 #### Example: Getting a Client
 ```java
@@ -43,7 +43,7 @@ WebhookMessageBuilder builder = new WebhookMessageBuilder();
 builder.setContent("This is a normal message content");
 MessageEmbed firstEmbed = new EmbedBuilder().setColor(Color.RED).setDescription("This is one embed").build();
 MessageEmbed secondEmbed = new EmbedBuilder().setColor(Color.GREEN).setDescription("This is another embed").build();
-builder.addEmbeds(firstEmbed, secondEmbed);
+builder.addEmbeds(firstEmbed, secondEmbed)
        .setUsername("Minn");
 WebhookMessage message = builder.build();
 client.send(message);
