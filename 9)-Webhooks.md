@@ -59,10 +59,11 @@ To send to multiple Webhooks at once you can create a [`WebhookCluster`](http://
 <br>The WebhookCluster can be used as central control unit for all Webhooks and allows setting default values for creating WebhookClients:
 ```java
 WebhookCluster cluster = new WebhookCluster();
-cluster.setDefaultHttpClientBuilder(new OkHttpClient.Builder().connectTimeout(5000));
+cluster.setDefaultDaemon(true); // make all builders daemon
 cluster.buildWebhook(webhookId, webhookToken); // automatically adds the built webhook
 cluster.addWebhooks(webhook);
 ```
+> [What's daemon?](https://stackoverflow.com/questions/2213340/what-is-daemon-thread-in-java)
 
 Due to the WebhookCluster being a central control unit it allows both **broadcasting** and **multicasting** messages to registered Webhooks.
 <br>Broadcasting will send a message to every Webhook and Multicasting will send a message to a filtered selection of Webhooks.
