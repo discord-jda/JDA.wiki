@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Using Events|1)-Events]]
 - [[List of Events|8)-List-of-Events]]
+- [[FAQ|10)-FAQ]]
 
 ### [[Setup|2)-Setup]]
 
