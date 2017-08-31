@@ -5,6 +5,7 @@
 - [[What is a Guild?|10)-FAQ#what-is-a-guild]]
 - [[How do I make a bot account and add it to my server?|10)-FAQ#how-do-i-make-a-bot-account-and-add-it-to-my-server]]
 - [[How do I connect my bot?|10)-FAQ#how-do-i-connect-my-bot]]
+- [[Why does method `XXX` not do anything? / What are RestActions?|10)-FAQ#why-does-method-xxx-not-do-anything--what-are-restactions]]
 - [[What is sharding?|10)-FAQ#what-is-sharding]]
 - [[How can I change the Playing...?|10)-FAQ#how-can-i-change-the-playing]]
 
@@ -31,6 +32,11 @@ public static void main(String[] args) throws Exception
     new JDABuilder(AccountType.BOT).setToken(THE_TOKEN).buildAsync();
 }
 ```
+
+### Why does method `XXX` not do anything? / What are RestActions?
+When you use one of JDA's methods that interacts with Discord (like sending a message or retrieving data) and the method
+seems to have no effect (and no errors), chances are that you didn't use a RestAction properly or not at all.
+<br>You can read about what a RestAction is and how to use it in the [[appropriate Wiki entry|7)-Using-RestAction]].
 
 ### What is sharding?
 When a bot reaches 2500 joined guilds discord will refuse to start a connection with it.
