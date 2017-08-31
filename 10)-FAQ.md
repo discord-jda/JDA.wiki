@@ -1,0 +1,37 @@
+# Frequently Asked Questions
+
+## Summary
+
+- [[What is a Guild?|19)-FAQ#what-is-a-guild]]
+- [[How do I make a bot account and add it to my server?|19)-FAQ#how-do-i-make-a-bot-account-and-add-it-to-my-server]]
+- [[How do I connect my bot?|19)-FAQ#how-do-i-connect-my-bot]]
+- [[What is sharding?|19)-FAQ#what-is-sharding]]
+
+-----------------------
+
+### What is a Guild?
+In discord api terminology a "Guild" is often used to refer to discord servers with channels/roles/users
+
+### How do I make a bot account and add it to my server?
+1. Create an application at: https://discordapp.com/developers/applications/me
+2. Create a bot account for that application
+3. Get the client id of your application
+4. Replace `CLIENT_ID` in this link: https://discordapp.com/api/oauth2/authorize?scope=bot&client_id=CLIENT_ID
+5. Open the link, select your server and authorize the bot
+
+### How do I connect my bot?
+1. Before you can connect you need to create a bot account: [[How to make a bot account|10)-FAQ#how-do-i-make-a-bot-account-and-add-it-to-my-server]]
+2. Get the **token** of your bot
+3. Create your main class in an already setup project with JDA
+4. Supply the token to your JDABuilder instance and build!
+```java
+public static void main(String[] args) throws Exception
+{
+    new JDABuilder(AccountType.BOT).setToken(THE_TOKEN).buildAsync();
+}
+```
+
+### What is sharding?
+When a bot reaches 2500 joined guilds discord will refuse to start a connection with it.
+<br>In order to connect bots of a size like that it has to **shard** the load. It is recommended to have 1000 guilds per shard.
+More information can be found in our README.
