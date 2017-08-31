@@ -2,10 +2,10 @@
 
 ## Summary
 
-- [[What is a Guild?|19)-FAQ#what-is-a-guild]]
-- [[How do I make a bot account and add it to my server?|19)-FAQ#how-do-i-make-a-bot-account-and-add-it-to-my-server]]
-- [[How do I connect my bot?|19)-FAQ#how-do-i-connect-my-bot]]
-- [[What is sharding?|19)-FAQ#what-is-sharding]]
+- [[What is a Guild?|10)-FAQ#what-is-a-guild]]
+- [[How do I make a bot account and add it to my server?|10)-FAQ#how-do-i-make-a-bot-account-and-add-it-to-my-server]]
+- [[How do I connect my bot?|10)-FAQ#how-do-i-connect-my-bot]]
+- [[What is sharding?|10)-FAQ#what-is-sharding]]
 
 -----------------------
 
