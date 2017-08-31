@@ -6,6 +6,7 @@
 - [[How do I make a bot account and add it to my server?|10)-FAQ#how-do-i-make-a-bot-account-and-add-it-to-my-server]]
 - [[How do I connect my bot?|10)-FAQ#how-do-i-connect-my-bot]]
 - [[What is sharding?|10)-FAQ#what-is-sharding]]
+- [[How can I change the Playing...?|10)-FAQ#how-can-i-change-the-playing]]
 
 -----------------------
 
@@ -35,3 +36,10 @@ public static void main(String[] args) throws Exception
 When a bot reaches 2500 joined guilds discord will refuse to start a connection with it.
 <br>In order to connect bots of a size like that it has to **shard** the load. It is recommended to have 1000 guilds per shard.
 More information can be found in our README.
+
+### How can I change the `Playing...`?
+This is called a `Presence`and can be modified either before building JDA or at runtime.
+<br>When building you can do `JDABuilder.setGame(Game.of("Thrones"))` and later change it using `JDA.getPresence().setGame(...)`.
+In addition you may change the online status using `setStatus(OnlineStatus.INVISIBLE)` at the aforementioned locations.
+
+This may only be updated **5 times per minute** and all other updates will be silently dropped by discord.
