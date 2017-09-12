@@ -149,6 +149,7 @@ Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
   - TextChannelDeleteEvent
   - GenericTextChannelUpdateEvent
     - TextChannelUpdateNameEvent
+    - TextChannelUpdateParentEvent
     - TextChannelUpdatePermissionsEvent
     - TextChannelUpdatePositionEvent
     - TextChannelUpdateTopicEvent
@@ -162,9 +163,20 @@ Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
   - GenericVoiceChannelUpdateEvent
     - VoiceChannelUpdateBitrateEvent
     - VoiceChannelUpdateNameEvent
+    - VoiceChannelUpdateParentEvent
     - VoiceChannelUpdatePermissionsEvent
     - VoiceChannelUpdatePositionEvent
     - VoiceChannelUpdateUserLimitEvent
+
+#### Category Events
+
+- GenericCategoryEvent
+  - CategoryCreateEvent
+  - CategoryDeleteEvent
+  - GenericCategoryUpdateEvent
+    - CategoryUpdateNameEvent
+    - CategoryUpdatePositionEvent
+    - CategoryUpdatePermissionsEvent
 
 #### Private Channel Events
 
