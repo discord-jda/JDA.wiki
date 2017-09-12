@@ -11,6 +11,7 @@
    - [Channel Events](#channel-events)
      - [TextChannel Events](#text-channel-events)
      - [VoiceChannel Events](#voice-channel-events)
+     - [Category Events](#category-events)
      - [PrivateChannel Events](#private-channel-events)
    - [Role Events](#role-events)
    - [Emote Events](#emote-events)
