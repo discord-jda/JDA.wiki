@@ -8,15 +8,15 @@ deal with their `Request`.
 
 However this only works if you actually tell the `RestAction` to do _something_. That is why we recommend checking out whether or not something in JDA returns a `RestAction`. If that is the case you **have** to execute it using one of the `RestAction` execution operations:
 
-- [[queue()|7)-Using-RestAction#using-queue]],
-  [[queue(Consumer)|7)-Using-RestAction#using-queue]], 
+- [queue()](#using-queue),
+  [queue(Consumer)](#using-queue), 
   [queue(Consumer, Consumer)](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/requests/RestAction.html#queue-java.util.function.Consumer-java.util.function.Consumer-)
     <br>These operations are __asynchronous__ and will not execute within the same Thread.
     <br>This means that you cannot use procedural logic when you use `queue()`, unless you use the callback Consumers.
     <br>Only similar requests are internally executed in sequence such as sending messages in the same channel or adding reactions to the same message.
-- [[complete()|7)-Using-RestAction#using-complete]]
+- [complete()](#using-complete)
     <br>This operation will __block__ the current Thread until the request has been finished and will return the response type.
-- [[submit()|7)-Using-RestAction#using-submit]]
+- [submit()](#using-submit)
     <br>Provides request future to cancel tasks later
 
 __Note__: We recommend using `queue()` when possible as blocking the current Thread can cause downtime and will use more resources.
