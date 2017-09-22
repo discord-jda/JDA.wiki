@@ -2,13 +2,13 @@
 
 ## Summary
 
-- [[What is a Guild?|10)-FAQ#what-is-a-guild]]
-- [[How do I make a bot account and add it to my server?|10)-FAQ#how-do-i-make-a-bot-account-and-add-it-to-my-server]]
-- [[How do I connect my bot?|10)-FAQ#how-do-i-connect-my-bot]]
-- [[Why does method `XXX` not do anything? / What are RestActions?|10)-FAQ#why-does-method-xxx-not-do-anything--what-are-restactions]]
-- [[What is sharding?|10)-FAQ#what-is-sharding]]
-- [[How can I change the Playing...?|10)-FAQ#how-can-i-change-the-playing]]
-- [[Why is there a warning from SLF4J when starting up?|10)-FAQ#why-is-there-a-warning-from-slf4j-when-starting-up]]
+- [What is a Guild?](#what-is-a-guild)
+- [How do I make a bot account and add it to my server?](#how-do-i-make-a-bot-account-and-add-it-to-my-server)
+- [How do I connect my bot?](#how-do-i-connect-my-bot)
+- [Why does method `XXX` not do anything? / What are RestActions?](#why-does-method-xxx-not-do-anything--what-are-restactions)
+- [What is sharding?](#what-is-sharding)
+- [How can I change the Playing...?](#how-can-i-change-the-playing)
+- [Why is there a warning from SLF4J when starting up?](##why-is-there-a-warning-from-slf4j-when-starting-up)
 
 -----------------------
 
