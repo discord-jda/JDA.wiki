@@ -8,6 +8,7 @@
 - [[Why does method `XXX` not do anything? / What are RestActions?|10)-FAQ#why-does-method-xxx-not-do-anything--what-are-restactions]]
 - [[What is sharding?|10)-FAQ#what-is-sharding]]
 - [[How can I change the Playing...?|10)-FAQ#how-can-i-change-the-playing]]
+- [[Why is there a warning from SLF4J when starting up?|10)-FAQ##why-is-there-a-warning-from-slf4j-when-starting-up]]
 
 -----------------------
 
@@ -49,3 +50,17 @@ This is called a `Presence`and can be modified either before building JDA or at 
 In addition you may change the online status using `setStatus(OnlineStatus.INVISIBLE)` at the aforementioned locations.
 
 This may only be updated **5 times per minute** and all other updates will be silently dropped by discord.
+
+### Why is there a warning from SLF4J when starting up?
+As of JDA 3.3.1, we use SLF4J for message logging. This means that you have to manually add any suitable SLF4J implementation library to your project.
+
+If your project does not have a SLF4J implementation library, following warning will be shown on startup:
+```
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+```
+
+We currently provide a fallback implementation to not lose logging completely in this case, but this is scheduled for removal very soon.
+
+Some very popular implementations are [Log4j 2](https://logging.apache.org/log4j/2.x/) and [Logback](https://logback.qos.ch/). You can just add them to your gradle/maven file as extra dependency.
