@@ -8,7 +8,7 @@
 - [Why does method `XXX` not do anything? / What are RestActions?](#why-does-method-xxx-not-do-anything--what-are-restactions)
 - [What is sharding?](#what-is-sharding)
 - [How can I change the Playing...?](#how-can-i-change-the-playing)
-- [Why is there a warning from SLF4J when starting up?](##why-is-there-a-warning-from-slf4j-when-starting-up)
+- [Why is there a warning from SLF4J when starting up?](#why-is-there-a-warning-from-slf4j-when-starting-up)
 
 -----------------------
 
