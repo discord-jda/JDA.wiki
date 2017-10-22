@@ -30,7 +30,7 @@ In this section we guide you through a logically ordered and structure class und
 
 ### Access Modifiers
 
-Access Modifies are the keywords such as `public`, `protected` and `private`. They restrict other members from
+Access Modifiers are the keywords such as `public`, `protected` and `private`. They restrict other members from
 accessing these fields, methods or classes from locations throughout the library.
 
 When trying to order your fields, methods or nested classes we recommend using this logical order:
