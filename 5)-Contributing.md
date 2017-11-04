@@ -74,7 +74,7 @@ Based on the current `upstream/master` changes!
     Writing objects: 100% (3/3), 313 bytes | 0 bytes/s, done.
     Total 3 (delta 2), reused 0 (delta 0)
     remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
-    To https://github.com/MinnDevelopment/JDA.git
+    To https://github.com/ExampleName/JDA.git
      * [new branch]      patch-1 -> patch-1
     ```
 
