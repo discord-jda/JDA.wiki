@@ -46,7 +46,7 @@ More information can be found in our README.
 
 ### How can I change the `Playing...`?
 This is called a `Presence`and can be modified either before building JDA or at runtime.
-<br>When building you can do `JDABuilder.setGame(Game.of("Thrones"))` and later change it using `JDA.getPresence().setGame(...)`.
+<br>When building you can do `JDABuilder.setGame(Game.playing("Thrones"))` and later change it using `JDA.getPresence().setGame(...)`.
 In addition you may change the online status using `setStatus(OnlineStatus.INVISIBLE)` at the aforementioned locations.
 
 This may only be updated **5 times per minute** and all other updates will be silently dropped by discord.
