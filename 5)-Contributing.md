@@ -24,10 +24,10 @@
      $ git remote add upstream https://github.com/DV8FromTheWorld/JDA.git
     ```
 
-5. Create branch based on `upstream/master`
+5. Create branch based on `upstream/development`
     ```bash
-    $ git checkout -b patch-1 upstream/master
-    Switched to a new branch 'upstream/master'
+    $ git checkout -b patch-1 upstream/development
+    Switched to a new branch 'upstream/development'
     ```
 
 ## Making Changes
@@ -36,7 +36,7 @@ Depending on your changes there are certain rules you have to follow if you expe
 your Pull Request to be merged.
 
 **Note**: It is recommended to create a new remote branch for each Pull Request. 
-Based on the current `upstream/master` changes!
+Based on the current `upstream/development` changes!
 
 1. Adding a new Method or Class
     - If your addition is not internal (e.g. an impl class or private method) you have to write documentation.
@@ -83,7 +83,7 @@ Based on the current `upstream/master` changes!
     ![open pull request](https://i.imgur.com/YpRISyh.png)
 
 4. Set base branch to 
-    `base fork: DV8FromTheWorld/JDA` `base: master`
+    `base fork: DV8FromTheWorld/JDA` `base: development`
 
 5. Allow edits from Maintainers
 
