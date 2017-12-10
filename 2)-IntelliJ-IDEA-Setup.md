@@ -51,6 +51,8 @@
 
 ![final](https://i.imgur.com/sTeHgZc.png)
 
+>Note: You have to use `JDABuilder.addEventListener(new Bot())` for events to work
+
 14. To build your finished project simply use the `shadowJar` task in your gradle tool window on right hand side of your editor.
     > You can also run your project with the `run` gradle task!
 15. Continue with [[Getting Started|3)-Getting-Started]]
