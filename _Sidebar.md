@@ -27,3 +27,4 @@
 
 - [[Contributing|5)-Contributing]]
 - [[Structure Guide|6)-JDA-Structure-Guide]]
+- [[Repository Structure|11)-Repository-Structure]]
