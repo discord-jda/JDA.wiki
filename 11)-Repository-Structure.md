@@ -5,7 +5,7 @@ The structure of the JDA repository is heavily inspired from [A Successful Git B
 
 - [master](#master-branch)
 - [release/x](#release-branch)
-- [hotfix](#hotifx-branch)
+- [hotfix](#hotfix-branch)
 - [development](#development-branch)
 - [feature/x](#feature-branch)
 - [experimental/x](#experimental-branch)
@@ -14,7 +14,7 @@ The structure of the JDA repository is heavily inspired from [A Successful Git B
 
 ### Master Branch
 
-This branch represents the latest stable release. If a bug is found that requires immediate handling, a [hotfix branch](#hotifx-branch) is to be based off of this branch
+This branch represents the latest stable release. If a bug is found that requires immediate handling, a [hotfix branch](#hotfix-branch) is to be based off of this branch
 and merged back into it.
 
 ### Release Branch
