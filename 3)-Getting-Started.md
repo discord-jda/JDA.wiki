@@ -65,7 +65,7 @@
             if (event.getAuthor().isBot()) return;
             // We don't want to respond to other bot accounts, including ourself
             Message message = event.getMessage();
-            String content = message.getRawContent(); 
+            String content = message.getContentRaw(); 
             // getRawContent() is an atomic getter
             // getContent() is a lazy getter which modifies the content for e.g. console view (strip discord formatting)
             if (content.equals("!ping"))
