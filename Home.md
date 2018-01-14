@@ -38,11 +38,11 @@ public class MessageListener extends ListenerAdapter
         if (event.isFromType(ChannelType.TEXT)
         {
             System.out.printf("[%s][%s] %#s: %s%n", event.getGuild().getName(),
-                event.getChannel().getName(), event.getAuthor(), event.getMessage().getContent());
+                event.getChannel().getName(), event.getAuthor(), event.getMessage().getContentDisplay());
         }
         else
         {
-            System.out.prinf("[PM] %#s: %s%n", event.getAuthor(), event.getMessage().getContent());
+            System.out.prinf("[PM] %#s: %s%n", event.getAuthor(), event.getMessage().getContentDisplay());
         }
     }
 }
