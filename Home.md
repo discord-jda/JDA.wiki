@@ -35,7 +35,7 @@ public class MessageListener extends ListenerAdapter
     @Override
     public void onMessageReceived(MessageReceivedEvent event)
     {
-        if (event.isFromType(ChannelType.TEXT)
+        if (event.isFromType(ChannelType.TEXT))
         {
             System.out.printf("[%s][%s] %#s: %s%n", event.getGuild().getName(),
                 event.getChannel().getName(), event.getAuthor(), event.getMessage().getContentDisplay());
