@@ -246,7 +246,7 @@ There are three possible ways to plan a RestAction execution
 - [[submitAfter(long, TimeUnit), submitAfter(long, TimeUnit, ScheduledExecutorService)|7)-Using-RestAction#example-submitafter]]
     <br>Creates a `ScheduledFuture<T>` which will hold the response type as its generic value. This means using `get()` on the returned Future will
     cause the current thread to block and await the execution of the RestAction and receive the response type.
-- [[queueAfter(long, TimeUnit), queueAfter(long, TimeUnit, Consumer<T>), queueAfter(long, TimeUnit, Consumer<T>, Consumer<Throwable>)|7)-Using-RestAction#example-queueafter]]
+- [[queueAfter(long, TimeUnit), queueAfter(long, TimeUnit, Consumer\<T>), queueAfter(long, TimeUnit, Consumer\<T>, Consumer\<Throwable>)|7)-Using-RestAction#example-queueafter]]
     <br>Schedules the RestAction execution to be started after the specified delay, this will not block the thread and handle the execution in the 
     background. You can optionally provide a ScheduledExecutorService to any of the `queueAfter` operations as the last argument.
 
