@@ -39,7 +39,7 @@ Use this to do things like banning/kicking or even updating nicknames of members
 The only exceptions we have are deletion and creation.
 All entities are deleted directly using its delete() method, for instance [Channel.delete()](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Channel.html#delete--).
 
-You can create copies of entities in the same fashion with a one twist. Some `createCopy()` methods allow you to modify the new copy before execution of the **RestAction**
+You can create copies of entities in the same fashion with one twist. Some `createCopy()` methods allow you to modify the new copy before execution of the **RestAction**
 
 ```java
 public void copyChannel(Channel channel, String newName) {
