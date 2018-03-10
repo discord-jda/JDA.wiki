@@ -34,7 +34,7 @@ Moderation didn't make much sense to exist in the same managers as you don't upd
 For this we added the [GuildController](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/managers/GuildController.html) which is responsible for moderation.
 Use this to do things like banning/kicking or even updating nicknames of members.
 
-## Exceptions to Pattern
+## Exceptions to SoC Pattern
 
 The only exceptions we have are deletion and creation.
 All entities are deleted directly using its delete() method, for instance [Channel.delete()](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Channel.html#delete--).
