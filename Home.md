@@ -70,16 +70,23 @@ A shortcut would be: http://home.dv8tion.net:8080/job/JDA/BUILD_NUMBER_GOES_HERE
 Example: Build 90's javadoc url would be http://home.dv8tion.net:8080/job/JDA/90/javadoc/
 
 ## Getting Help
-If you need help, or just want to talk with the JDA or other Discord Devs, you can join the [Unofficial Discord API](https://discord.gg/0SBTUU1wZTUydsWv) Guild.
+If you need help, or just want to talk with the JDA or other Devs, you can join the [Official JDA Discord Guild][discord-invite].
 
-Once you joined, you can find JDA-specific help in the `#java_jda` channel.<br>
-Or join the official development discord [here](https://discord.gg/0hMr4ce0tIk3pSjp)!
+Alternatively you can also join the [Unofficial Discord API Guild](https://discord.gg/discord-api).
+Once you joined, you can find JDA-specific help in the `#java_jda` channel.
+
+For guides and setup help you can also take a look at the [wiki](https://github.com/DV8FromTheWorld/JDA/wiki)
+<br>Especially interesting are the [Getting Started](https://github.com/DV8FromTheWorld/JDA/wiki/3\)-Getting-Started)
+and [Setup](https://github.com/DV8FromTheWorld/JDA/wiki/2\)-Setup) Pages.
 
 ## Contributing to JDA
-If you want to contribute to JDA, make sure to base your branch off of our development branch (or a feature-branch)
-and create your PR into that same branch. **We will be rejecting any PRs to master or between branches!**
+If you want to contribute to JDA, make sure to base your branch off of our **development** branch (or a feature-branch)
+and create your PR into that **same** branch. **We will be rejecting any PRs between branches or into release branches!**
 
-It is also highly recommended to get in touch with the Devs via the Discord API Guild (see section above).
+It is also highly recommended to get in touch with the Devs before opening Pull Requests (either through an issue or the Discord servers mentioned above).<br>
+It is very possible that your change might already be in development or you missed something.
+
+More information can be found at the wiki page [Contributing](https://github.com/DV8FromTheWorld/JDA/wiki/5\)-Contributing)
 
 ## Dependencies:
 This project requires **Java 8**.<br>
