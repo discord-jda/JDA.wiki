@@ -9,6 +9,7 @@
 - [What is sharding?](#what-is-sharding)
 - [How can I change the Playing...?](#how-can-i-change-the-playing)
 - [Why is there a warning from SLF4J when starting up?](#why-is-there-a-warning-from-slf4j-when-starting-up)
+- [How do I test other builds?](#how-do-i-test-other-builds)
 
 -----------------------
 
@@ -64,3 +65,45 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
 We currently provide a fallback implementation to not lose logging completely in this case. This fallback does not allow for a lot of configuration and we suggest using a proper implementation instead.
 
 Some very popular implementations are [Log4j 2](https://logging.apache.org/log4j/2.x/) and [Logback](https://logback.qos.ch/). You can just add them to your gradle/maven file as extra dependency.
+
+### How do I test other builds?
+Sometimes we are working experimental or feature branches which require testing. For this testing we use [jitpack](https://jitpack.io). If you are interested in testing one of those builds you have to use [gradle](https://gradle.org) or [maven](https://maven.apache.org).
+You require the repositories `https://jitpack.io` and `https://jcenter.bintray.com` as resolvers for these builds. The format used for the version is one of the following:
+
+- commit hash (7+ chars)
+- branch name (replaced `/` by `~` like `feature/thing` as `feature~thing-SNAPSHOT`)
+
+The `groupId` is always `com.github.DV8FromTheWorld` (the github repository owner).
+The `artifactId` is always `JDA`.
+
+
+**Gradle**
+
+```gradle
+ext.jdaVersion = 'VERSION'
+repositories {
+    jcenter()
+    maven { url 'https://jitpack.io' }
+}
+dependencies {
+    compile "com.github.DV8FromTheWorld:JDA:$jdaVersion"
+}
+```
+
+**Maven**
+
+```xml
+<repository>
+    <url>https://jcenter.bintray.com</url>
+</repository>
+<repository>
+    <url>https://jitpack.io</url>
+</repository>
+```
+```xml
+<dependency>
+    <groupId>com.github.DV8FromTheWorld</groupId>
+    <artifactId>JDA</artifactId>
+    <version>VERSION</version>
+</dependency>
+```
