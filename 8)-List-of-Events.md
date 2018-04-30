@@ -4,10 +4,7 @@
    - [Self Events](#self-events)
    - [User Events](#user-events)
    - [Message Events](#message-events)
-     - [Reaction Events](#reaction-events)
    - [Guild Events](#guild-events)
-     - [Guild Member Events](#guild-member-events)
-     - [Guild Voice Events](#guild-voice-events)
    - [Channel Events](#channel-events)
      - [TextChannel Events](#text-channel-events)
      - [VoiceChannel Events](#voice-channel-events)
@@ -28,186 +25,209 @@ Core Events
 
 ## JDA Events
 
-- DisconnectEvent
-- ExceptionEvent
-- ReadyEvent
-- ResumedEvent
-- ReconnectedEvent
-- ShutdownEvent
-- StatusChangeEvent
+```
+Event
+├── DisconnectEvent
+├── ExceptionEvent
+├── ReadyEvent
+├── ResumedEvent
+├── ReconnectedEvent
+├── ShutdownEvent
+├── StatusChangeEvent (*)
+└── UpdateEvent
+```
 
 ## Self Events
 
 Fires only in relation to the currently logged in account.
 
-- GenericSelfUpdateEvent
-  - SelfUpdateAvatarEvent
-  - SelfUpdateEmailEvent
-  - SelfUpdateMFAEvent
-  - SelfUpdateNameEvent
-  - SelfUpdateVerifiedEvent
+```
+GenericSelfUpdateEvent (*)
+├── SelfUpdateAvatarEvent
+├── SelfUpdateDiscriminatorEvent
+├── SelfUpdateEmailEvent
+├── SelfUpdateMFAEvent
+├── SelfUpdateMobileEvent
+├── SelfUpdateNameEvent
+├── SelfUpdateNitroEvent
+├── SelfUpdatePhoneNumberEvent
+└── SelfUpdateVerifiedEvent
+```
+
 
 ## User Events
 
-- GenericUserEvent
-  - UserAvatarUpdateEvent
-  - UserGameUpdateEvent
-  - UserNameUpdateEvent
-  - UserOnlineStatusUpdateEvent
-  - UserTypingEvent
+```
+GenericUserEvent
+├── GenericUserUpdateEvent
+│   ├── GenericUserPresenceEvent
+│   │   ├── UserUpdateGameEvent
+│   │   └── UserUpdateOnlineStatusEvent
+│   ├── UserUpdateAvatarEvent
+│   ├── UserUpdateDiscriminatorEvent
+│   └── UserUpdateNameEvent
+└── UserTypingEvent.java
+```
 
 ## Message Events
 
-- MessageBulkDeleteEvent
-- GenericMessageEvent
-  - MessageDeleteEvent
-  - MessageEmbedEvent
-  - MessageReceivedEvent
-  - MessageUpdateEvent
-  - GenericGuildMessageEvent
-    - GuildMessageEmbedEvent
-    - GuildMessageReceivedEvent
-    - GuildMessageUpdateEvent
-    - GuildMessageDeleteEvent
-  - GenericPrivateMessageEvent
-    - PrivateMessageEmbedEvent
-    - PrivateMessageReceivedEvent
-    - PrivateMessageUpdateEvent
-    - PrivateMessageDeleteEvent
+```
+GenericMessageEvent
+├── MessageDeleteEvent
+├── MessageEmbedEvent
+├── MessageReceivedEvent
+├── MessageUpdateEvent
+├── GenericGuildMessageEvent
+│   ├── GuildMessageDeleteEvent
+│   ├── GuildMessageEmbedEvent
+│   ├── GuildMessageReceivedEvent
+│   ├── GuildMessageUpdateEvent
+│   ├── GuildMessageReactionRemoveAllEvent
+│   └── GenericGuildMessageReactionEvent
+│       ├── GuildMessageReactionAddEvent
+│       └── GuildMessageReactionRemoveEvent
+├── GenericPrivateMessageEvent
+│   ├── PrivateMessageDeleteEvent
+│   ├── PrivateMessageEmbedEvent
+│   ├── PrivateMessageReceivedEvent
+│   ├── PrivateMessageUpdateEvent
+│   └── GenericPrivateMessageReactionEvent
+│       ├── PrivateMessageReactionAddEvent
+│       └── PrivateMessageReactionRemoveEvent
+└── GenericMessageReactionEvent
+    ├── MessageReactionAddEvent
+    ├── MessageReactionRemoveAllEvent
+    └── MessageReactionRemoveEvent
+```
 
-Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
-
-### Reaction Events
-
-These all inherit from `GenericMessageEvent`!
-
-- MessageReactionRemoveAllEvent
-- PrivateMessageReactionRemoveAllEvent
-- GuildMessageReactionRemoveAllEvent
-- GenericMessageReactionEvent
-  - MessageReactionAddEvent
-  - MessageReactionRemoveEvent
-  - GenericPrivateMessageReactionEvent
-    - PrivateMessageReactionAddEvent
-    - PrivateMessageReactionRemoveEvent
-  - GenericGuildMessageReactionEvent
-    - GuildMessageReactionAddEvent
-    - GuildMessageReactionRemoveEvent
-
-Continued with [[Group Message Events|8)-List-of-Events#group-message-events]]
+- **MessageBulkDeleteEvent** is a special event and does not extend `GenericMessageEvent`!
 
 ## Guild Events
 
-- UnavailableGuildJoinedEvent
-- GenericGuildEvent
-  - GuildAvailableEvent
-  - GuildUnavailableEvent
-  - GuildBanEvent
-  - GuildUnbanEvent
-  - GuildJoinEvent
-  - GuildLeaveEvent
-  - GenericGuildUpdateEvent
-    - GuildUpdateIconEvent
-    - GuildUpdateAfkChannelEvent
-    - GuildUpdateAfkTimeoutEvent
-    - GuildUpdateMFALevelEvent
-    - GuildUpdateNameEvent
-    - GuildUpdateNotificationLevelEvent
-    - GuildUpdateOwnerEvent
-    - GuildUpdateRegionEvent
-    - GuildUpdateSplashEvent
-    - GuildUpdateVerificationLevelEvent
+```
+GenericGuildEvent
+├── GuildAvailableEvent
+├── GuildBanEvent
+├── GuildJoinEvent
+├── GuildLeaveEvent
+├── GuildUnavailableEvent
+├── GuildUnbanEvent
+├── GenericGuildUpdateEvent (*)
+│   ├── GuildUpdateAfkChannelEvent
+│   ├── GuildUpdateAfkTimeoutEvent
+│   ├── GuildUpdateExplicitContentLevelEvent
+│   ├── GuildUpdateFeaturesEvent
+│   ├── GuildUpdateIconEvent
+│   ├── GuildUpdateMFALevelEvent
+│   ├── GuildUpdateNameEvent
+│   ├── GuildUpdateNotificationLevelEvent
+│   ├── GuildUpdateOwnerEvent
+│   ├── GuildUpdateRegionEvent
+│   ├── GuildUpdateSplashEvent
+│   ├── GuildUpdateSystemChannelEvent
+│   └── GuildUpdateVerificationLevelEvent
+├── GenericGuildMemberEvent
+│   ├── GuildMemberJoinEvent
+│   ├── GuildMemberLeaveEvent
+│   ├── GuildMemberNickChangeEvent
+│   ├── GuildMemberRoleAddEvent
+│   └── GuildMemberRoleRemoveEvent
+└── GenericGuildVoiceEvent
+    ├── GuildVoiceDeafenEvent
+    ├── GuildVoiceGuildDeafenEvent
+    ├── GuildVoiceGuildMuteEvent
+    ├── GuildVoiceJoinEvent
+    ├── GuildVoiceMuteEvent
+    ├── GuildVoiceSelfDeafenEvent
+    ├── GuildVoiceSelfMuteEvent
+    ├── GuildVoiceSuppressEvent
+    └── GuildVoiceUpdateEvent
+        ├── GuildVoiceLeaveEvent
+        └── GuildVoiceMoveEvent
+```
 
-#### Guild Member Events
-
-- GenericGuildMemberEvent
-  - GuildMemberJoinEvent
-  - GuildMemberLeaveEvent
-  - GuildMemberNickChangeEvent
-  - GuildMemberRoleAddEvent
-  - GuildMemberRoleRemoveEvent
-
-#### Guild Voice Events
-
-- GenericGuildVoiceEvent
-  - GuildVoiceDeafenEvent
-  - GuildVoiceMuteEvent
-  - GuildVoiceGuildDeafenEvent
-  - GuildVoiceGuildMuteEvent
-  - GuildVoiceSelfDeafenEvent
-  - GuildVoiceSelfMuteEvent
-  - GuildVoiceSuppressEvent
-  - GuildVoiceJoinEvent
-  - GuildVoiceLeaveEvent
-  - GuildVoiceMoveEvent
+- **UnavailableGuildJoinedEvent** is a special event and does not extend `GenericGuildEvent`!
 
 ## Channel Events
 
 #### Text Channel Events
 
-- GenericTextChannelEvent
-  - TextChannelCreateEvent
-  - TextChannelDeleteEvent
-  - GenericTextChannelUpdateEvent
-    - TextChannelUpdateNameEvent
-    - TextChannelUpdateParentEvent
-    - TextChannelUpdatePermissionsEvent
-    - TextChannelUpdatePositionEvent
-    - TextChannelUpdateTopicEvent
-    - TextChannelUpdateNSFWEvent
+```
+GenericTextChannelEvent
+├── TextChannelCreateEvent
+├── TextChannelDeleteEvent
+├── TextChannelUpdatePermissionsEvent
+└── GenericTextChannelUpdateEvent (*)
+    ├── TextChannelUpdateNameEvent
+    ├── TextChannelUpdateNSFWEvent
+    ├── TextChannelUpdateParentEvent
+    ├── TextChannelUpdatePositionEvent
+    └── TextChannelUpdateTopicEvent
+```
 
 #### Voice Channel Events
 
-- GenericVoiceChannelEvent
-  - VoiceChannelCreateEvent
-  - VoiceChannelDeleteEvent
-  - GenericVoiceChannelUpdateEvent
-    - VoiceChannelUpdateBitrateEvent
-    - VoiceChannelUpdateNameEvent
-    - VoiceChannelUpdateParentEvent
-    - VoiceChannelUpdatePermissionsEvent
-    - VoiceChannelUpdatePositionEvent
-    - VoiceChannelUpdateUserLimitEvent
+```
+GenericVoiceChannelEvent
+├── VoiceChannelCreateEvent
+├── VoiceChannelDeleteEvent
+├── VoiceChannelUpdatePermissionsEvent
+└── GenericVoiceChannelUpdateEvent (*)
+    ├── VoiceChannelUpdateBitrateEvent
+    ├── VoiceChannelUpdateNameEvent
+    ├── VoiceChannelUpdateParentEvent
+    ├── VoiceChannelUpdatePositionEvent
+    └── VoiceChannelUpdateUserLimitEvent
+
+```
 
 #### Category Events
 
-- GenericCategoryEvent
-  - CategoryCreateEvent
-  - CategoryDeleteEvent
-  - GenericCategoryUpdateEvent
-    - CategoryUpdateNameEvent
-    - CategoryUpdatePositionEvent
-    - CategoryUpdatePermissionsEvent
+```
+GenericCategoryEvent
+├── CategoryCreateEvent
+├── CategoryDeleteEvent
+├── CategoryUpdatePermissionsEvent
+└── GenericCategoryUpdateEvent
+    ├── CategoryUpdateNameEvent
+    └── CategoryUpdatePositionEvent
+```
+
 
 #### Private Channel Events
 
-- GenericPrivateChannelEvent
-  - PrivateChannelCreateEvent
-  - PrivateChannelDeleteEvent
-  - GenericPrivateChannelUpdateEvent
+Note: We don't use a generic event here because there are only 2 events.
+
+```
+PrivateChannelCreateEvent
+PrivateChannelDeleteEvent
+```
 
 ## Role Events
 
-- GenericRoleEvent
-  - RoleCreateEvent
-  - RoleDeleteEvent
-  - GenericRoleUpdateEvent
-    - RoleUpdateColorEvent
-    - RoleUpdateHoistedEvent
-    - RoleUpdateMentionableEvent
-    - RoleUpdateNameEvent
-    - RoleUpdatePermissionsEvent
-    - RoleUpdatePositionEvent
+```
+GenericRoleEvent
+├── RoleCreateEvent
+├── RoleDeleteEvent
+└── GenericRoleUpdateEvent (*)
+    ├── RoleUpdateColorEvent
+    ├── RoleUpdateHoistedEvent
+    ├── RoleUpdateMentionableEvent
+    ├── RoleUpdateNameEvent
+    ├── RoleUpdatePermissionsEvent
+    └── RoleUpdatePositionEvent
+```
 
 ## Emote Events
 
-- GenericEmoteEvent
-  - EmoteAddedEvent
-  - EmoteRemovedEvent
-  - GenericEmoteUpdateEvent
-    - EmoteUpdateNameEvent
-    - EmoteUpdateRolesEvent
-
+```
+GenericEmoteEvent
+├── EmoteAddedEvent
+├── EmoteRemovedEvent
+└── GenericEmoteUpdateEvent
+    ├── EmoteUpdateNameEvent
+    └── EmoteUpdateRolesEvent
+```
 
 
 Client Events
@@ -215,54 +235,64 @@ Client Events
 
 ## Relationship Events
 
-- GenericRelationshipEvent
-  - GenericRelationshipAddEvent
-    - FriendAddedEvent
-    - FriendRequestReceivedRequest
-    - FriendRequestSentRequest
-    - UserBlockedEvent
-  - GenericRelationshipRemoveEvent
-    - FriendRemovedEvent
-    - FriendRequestCanceledEvent
-    - FriendRequestIgnoredEvent
-    - UserUnblockedEvent
+```
+GenericRelationshipEvent
+├── GenericRelationshipAddEvent
+│   ├── FriendAddedEvent
+│   ├── FriendRequestSentEvent
+│   ├── FriendRequestReceivedEvent
+│   └── UserBlockedEvent
+└── GenericRelationshipRemoveEvent
+    ├── FriendRemovedEvent
+    ├── FriendRequestCanceledEvent
+    ├── FriendRequestIgnoredEvent
+    └── UserUnblockedEvent
+```
 
 ## Group Events
 
-- GenericGroupEvent
-  - GroupJoinEvent
-  - GroupLeaveEvent
-  - GroupUserJoinEvent
-  - GroupUserLeaveEvent
-  - GenericGroupUpdateEvent
-    - GroupUpdateIconEvent
-    - GroupUpdateNameEvent
-    - GroupUpdateOwnerEvent
+```
+GenericGroupEvent
+├── GroupJoinEvent
+├── GroupLeaveEvent
+├── GroupUserJoinEvent
+├── GroupUserLeaveEvent
+└── GenericGroupUpdateEvent
+    ├── GroupUpdateIconEvent
+    ├── GroupUpdateNameEvent
+    └── GroupUpdateOwnerEvent
+```
 
 ### Group Message Events
 
 These events inherit from the core event `GenericMessageEvent`
 
-- GenericGroupMessageEvent
-  - GroupMessageEmbedEvent
-  - GroupMessageReceivedEvent
-  - GroupMessageUpdateEvent
-  - GroupMessageDeleteEvent
-  - GroupMessageReactionRemoveAllEvent
-  - GenericGroupMessageReactionEvent
-    - GroupMessageReactionAddEvent
-    - GroupMessageReactionRemoveEvent
+```
+GenericGroupMessageEvent.java
+├── GroupMessageDeleteEvent
+├── GroupMessageEmbedEvent
+├── GroupMessageReceivedEvent
+├── GroupMessageUpdateEvent
+├── GroupMessageReactionRemoveAllEvent
+└── GenericGroupMessageReactionEvent
+    ├── GroupMessageReactionAddEvent
+    └── GroupMessageReactionRemoveEvent
+```
 
 ## Call Events
 
-- GenericCallEvent
-  - CallCreateEvent
-  - CallDeleteEvent
-  - GenericCallUpdateEvent
-    - CallUpdateRegionEvent
-    - CallUpdateRingingUsersEvent
-  - GenericCallVoiceEvents
-    - CallVoiceJoinEvent
-    - CallVoiceLeaveEvent
-    - CallVoiceDeafenEvent
-    - CallVoiceMuteEvent
+```
+GenericCallEvent
+├── CallCreateEvent
+├── CallDeleteEvent
+├── GenericCallUpdateEvent
+│   ├── CallUpdateRegionEvent
+│   └── CallUpdateRingingUsersEvent
+└── GenericCallVoiceEvent
+    ├── CallVoiceJoinEvent
+    ├── CallVoiceLeaveEvent
+    ├── CallVoiceSelfDeafenEvent
+    └── CallVoiceSelfMuteEvent
+```
+
+> (*) This extends UpdateEvent
