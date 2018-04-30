@@ -4,6 +4,7 @@
    - [Self Events](#self-events)
    - [User Events](#user-events)
    - [Message Events](#message-events)
+      - [Private Message Events](#private-message-events)
    - [Guild Events](#guild-events)
    - [Channel Events](#channel-events)
      - [TextChannel Events](#text-channel-events)
@@ -77,23 +78,6 @@ GenericMessageEvent
 ├── MessageEmbedEvent
 ├── MessageReceivedEvent
 ├── MessageUpdateEvent
-├── GenericGuildMessageEvent
-│   ├── GuildMessageDeleteEvent
-│   ├── GuildMessageEmbedEvent
-│   ├── GuildMessageReceivedEvent
-│   ├── GuildMessageUpdateEvent
-│   ├── GuildMessageReactionRemoveAllEvent
-│   └── GenericGuildMessageReactionEvent
-│       ├── GuildMessageReactionAddEvent
-│       └── GuildMessageReactionRemoveEvent
-├── GenericPrivateMessageEvent
-│   ├── PrivateMessageDeleteEvent
-│   ├── PrivateMessageEmbedEvent
-│   ├── PrivateMessageReceivedEvent
-│   ├── PrivateMessageUpdateEvent
-│   └── GenericPrivateMessageReactionEvent
-│       ├── PrivateMessageReactionAddEvent
-│       └── PrivateMessageReactionRemoveEvent
 └── GenericMessageReactionEvent
     ├── MessageReactionAddEvent
     ├── MessageReactionRemoveAllEvent
@@ -101,6 +85,19 @@ GenericMessageEvent
 ```
 
 - **MessageBulkDeleteEvent** is a special event and does not extend `GenericMessageEvent`!
+
+### Private Message Events
+
+```
+GenericPrivateMessageEvent
+├── PrivateMessageDeleteEvent
+├── PrivateMessageEmbedEvent
+├── PrivateMessageReceivedEvent
+├── PrivateMessageUpdateEvent
+└── GenericPrivateMessageReactionEvent
+    ├── PrivateMessageReactionAddEvent
+    └── PrivateMessageReactionRemoveEvent
+```
 
 ## Guild Events
 
@@ -112,6 +109,15 @@ GenericGuildEvent
 ├── GuildLeaveEvent
 ├── GuildUnavailableEvent
 ├── GuildUnbanEvent
+├── GenericGuildMessageEvent
+│   ├── GuildMessageDeleteEvent
+│   ├── GuildMessageEmbedEvent
+│   ├── GuildMessageReceivedEvent
+│   ├── GuildMessageUpdateEvent
+│   ├── GuildMessageReactionRemoveAllEvent
+│   └── GenericGuildMessageReactionEvent
+│       ├── GuildMessageReactionAddEvent
+│       └── GuildMessageReactionRemoveEvent
 ├── GenericGuildUpdateEvent (*)
 │   ├── GuildUpdateAfkChannelEvent
 │   ├── GuildUpdateAfkTimeoutEvent
@@ -265,10 +271,10 @@ GenericGroupEvent
 
 ### Group Message Events
 
-These events inherit from the core event `GenericMessageEvent`
+These events inherit from the core event `GenericGroupEvent`
 
 ```
-GenericGroupMessageEvent.java
+GenericGroupMessageEvent
 ├── GroupMessageDeleteEvent
 ├── GroupMessageEmbedEvent
 ├── GroupMessageReceivedEvent
