@@ -61,7 +61,7 @@ GenericSelfUpdateEvent (*)
 
 ```
 GenericUserEvent
-├── GenericUserUpdateEvent
+├── GenericUserUpdateEvent (*)
 │   ├── GenericUserPresenceEvent
 │   │   ├── UserUpdateGameEvent
 │   │   └── UserUpdateOnlineStatusEvent
