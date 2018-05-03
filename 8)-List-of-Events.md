@@ -195,7 +195,7 @@ GenericCategoryEvent
 ├── CategoryCreateEvent
 ├── CategoryDeleteEvent
 ├── CategoryUpdatePermissionsEvent
-└── GenericCategoryUpdateEvent
+└── GenericCategoryUpdateEvent (*)
     ├── CategoryUpdateNameEvent
     └── CategoryUpdatePositionEvent
 ```
@@ -231,7 +231,7 @@ GenericRoleEvent
 GenericEmoteEvent
 ├── EmoteAddedEvent
 ├── EmoteRemovedEvent
-└── GenericEmoteUpdateEvent
+└── GenericEmoteUpdateEvent (*)
     ├── EmoteUpdateNameEvent
     └── EmoteUpdateRolesEvent
 ```
