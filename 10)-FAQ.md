@@ -8,6 +8,7 @@
 - [Why does method `XXX` not do anything? / What are RestActions?](#why-does-method-xxx-not-do-anything--what-are-restactions)
 - [What is sharding?](#what-is-sharding)
 - [How can I change the Playing...?](#how-can-i-change-the-playing)
+- [What is an Emote/Emoji and what is the difference between addReaction(Emote) and addReaction(String)?](#what-is-an-emoteemoji-and-what-is-the-difference-between-addreactionemote-and-addreactionstring)
 - [Why is there a warning from SLF4J when starting up?](#why-is-there-a-warning-from-slf4j-when-starting-up)
 - [How do I test other builds?](#how-do-i-test-other-builds)
 
@@ -51,6 +52,19 @@ This is called a `Presence`and can be modified either before building JDA or at 
 In addition you may change the online status using `setStatus(OnlineStatus.INVISIBLE)` at the aforementioned locations.
 
 This may only be updated **5 times per minute** and all other updates will be silently dropped by discord.
+
+### What is an Emote/Emoji and what is the difference between `addReaction(Emote)` and `addReaction(String)`?
+While there are a lot of standardized emotes (defined through Unicode spec), Discord allows Guilds to add their own emotes to be available.
+Those emotes are not just a plain Unicode character, but rather their own entity with id, name, ...
+
+To make this distinction more clear, we refer to the standard (Unicode) emotes as "Emoji" and the Discord entities as "Emotes" in JDA.
+
+Methods like `addReaction()` also have different parameters depending on whether the reaction is an Emoji (`addReaction(String)`) or an Emote (`addReaction(Emote)`).
+
+To get the Unicode char(s) of some Emoji, you can either use a 3rd party library or just look them up online. 
+Note: Java uses UTF16, while some Emoji are in UTF32 (indicated by requiring more than 4 hexadecimals to indicate their charcode). These can be converted into a series of 2 UTF16 chars tho (there are online converters).
+
+Additionally, when being in a Discord server with the bot "Spectra", you can use the %emote command followed by the Emoji to get its Unicode chars. **Please use testing/spam channels for this**.
 
 ### Why is there a warning from SLF4J when starting up?
 As of JDA 3.3.1, we use SLF4J for message logging. This means that you have to manually add any suitable SLF4J implementation library to your project.
