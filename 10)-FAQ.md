@@ -80,7 +80,12 @@ We currently provide a fallback implementation to not lose logging completely in
 
 Some very popular implementations are [Log4j 2](https://logging.apache.org/log4j/2.x/) and [Logback](https://logback.qos.ch/). You can just add them to your gradle/maven file as extra dependency.
 
+### Why can I not use `closeAudioConnection()`?
+
+If you are using [Lavaplayer](https://github.com/sedmelluq/lavaplayer) and implemented an `AudioEventAdapter` you cannot close the audio connection within its event thread. Instead you will have to use an external thread to close it, I recommend using a queue of close requests and a worker thread.
+
 ### How do I test other builds?
+
 Sometimes we are working experimental or feature branches which require testing. For this testing we use [jitpack](https://jitpack.io). If you are interested in testing one of those builds you have to use [gradle](https://gradle.org) or [maven](https://maven.apache.org).
 You require the repositories `https://jitpack.io` and `https://jcenter.bintray.com` as resolvers for these builds. The format used for the version is one of the following:
 
