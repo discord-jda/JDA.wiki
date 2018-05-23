@@ -10,6 +10,7 @@
 - [How can I change the Playing...?](#how-can-i-change-the-playing)
 - [What is an Emote/Emoji and what is the difference between addReaction(Emote) and addReaction(String)?](#what-is-an-emoteemoji-and-what-is-the-difference-between-addreactionemote-and-addreactionstring)
 - [Why is there a warning from SLF4J when starting up?](#why-is-there-a-warning-from-slf4j-when-starting-up)
+- [Why can I not use closeAudioConnection()?](#why-can-i-not-use-closeaudioconnection)
 - [How do I test other builds?](#how-do-i-test-other-builds)
 
 -----------------------
