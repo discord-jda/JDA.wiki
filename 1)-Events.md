@@ -52,7 +52,7 @@ public class Test implements EventListener
     public void onEvent(Event event)
     {
         if(event instanceof MessageReceivedEvent)
-            System.out.println(event.getMessage().getContent());
+            System.out.println(event.getMessage().getContentDisplay());
     }
 }
 ```
@@ -63,7 +63,7 @@ public class Test extends ListenerAdapter
     @Override
     public void onMessageReceived(MessageReceivedEvent event)
     {
-        System.out.println(event.getMessage().getContent());
+        System.out.println(event.getMessage().getContentDisplay());
     }
 }
 ```
@@ -79,7 +79,7 @@ public class Test
     @SubscribeEvent
     public void ohHeyAMessage(MessageReceivedEvent event)
     {
-        System.out.println(event.getMessage().getContent());
+        System.out.println(event.getMessage().getContentDisplay());
     }
 }
 ```
