@@ -68,7 +68,7 @@ GenericUserEvent
 │   ├── UserUpdateAvatarEvent
 │   ├── UserUpdateDiscriminatorEvent
 │   └── UserUpdateNameEvent
-└── UserTypingEvent.java
+└── UserTypingEvent
 ```
 
 ## Message Events
