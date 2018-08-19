@@ -4,7 +4,7 @@ Whenever a new JDA instance is created or an active session needs to be restarte
 
 ## 0) Unavailable
 
-When a bot account first starts up it receives all guilds available (in the shard) with `unavailable: true`. Discord does this to prevent gigantic `READY` payloads, the guilds will be sent afterwards using `GUILD_CREATE` events.
+When a bot account first starts up it receives all connected guilds (in the shard) with `unavailable: true`. Discord does this to prevent gigantic `READY` payloads, the guilds will be sent afterwards using `GUILD_CREATE` events.
 
 ## 1) Initialize
 
