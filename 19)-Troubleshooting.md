@@ -7,7 +7,7 @@
 - [Hit the WebSocket RateLimit]()
 - [I can't get the previous message content from delete/update]()
 
-## Nothing happens when using X
+### Nothing happens when using X
 
 In JDA we make use of async rate-limit handling through the use of the common [RestAction]() class.
 <br>When you have code such as `channel.sendMessage("hello");` or `message.delete();` nothing actually happens.
@@ -16,13 +16,13 @@ This is because both `sendMessage(...)` as well as `delete()` return a `RestActi
 You might notice that `queue()` returns `void`. This is because its **async** and uses callbacks instead.
 [Read More]()
 
-## RestAction queue returned failure
+### RestAction queue returned failure
 
 When JDA encounters an issue while executing a `RestAction` it will emit an error through the **failure callback**. You can handle this by adding a second callback to `queue()`, for example: `message.delete().queue(v -> System.out.println("success"), error -> error.printStackTrace());`.
 
 To figure out which of the millions of `RestAction` calls in your queue caused an exception you can use `RestAction.setPassContext(true)`, however that means JDA will create a stack-trace for every `RestAction` which could possibly impact performance over time.
 
-## My event listener code is not executed
+### My event listener code is not executed
 
 There are many reasons why your event listener might not be executed but here are the most common issues:
 
@@ -35,7 +35,7 @@ There are many reasons why your event listener might not be executed but here ar
 
 If none of the above apply to you then you might have an issue in your listener's code, at that point you should use a debugger.
 
-## Cannot get reference as it has already been Garbage Collected
+### Cannot get reference as it has already been Garbage Collected
 
 Due to how we structure cache we sometimes have to invalidate our entire cache (that's just how discord works).
 When you store references to JDA entities for a long period of time such as a field you will suffer with the error `java.lang.IllegalStateException: Cannot get reference as it has already been Garbage Collected` once the entity was removed from the JDA cache. We highly recommend to store only the parts you actually need of the specific entity such as `id` and use something like `event.getJDA().getRoleById(id)`.
@@ -51,7 +51,7 @@ Entities that should not be stored for a long period of time include:
 
 Instead store IDs of the entities, or for messages simply the parts you need such as content.
 
-## Hit the WebSocket RateLimit
+### Hit the WebSocket RateLimit
 
 When you update your game or online status you emit a socket message to discord. If you do that often enough you hit a limit and JDA has to backoff for 60 seconds.
 
@@ -63,6 +63,6 @@ Things that contribute to the WebSocket RateLimit include:
 - `AudioManager.setSelfDeafened(...)`
 - Any setter method on `Presence`.
 
-## I can't get the previous message content from delete/update
+### I can't get the previous message content from delete/update
 
 When discord emits a `message_delete` or `message_update` they only provide the new content of the message. Since JDA does not keep a cache of messages it is unable to provide the previous content. Instead you will have to track content of messages yourself.
