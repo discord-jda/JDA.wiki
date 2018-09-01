@@ -23,6 +23,7 @@
 - [[Paginating Entities|7)-Paginating-Entities]]
 - [[Webhooks|9)-Webhooks]]
 - [[Managers and Moderation|12)-Separation-of-Concerns]]
+- [[Troubleshooting|19)-Troubleshooting]]
 
 ## Contributing
 
