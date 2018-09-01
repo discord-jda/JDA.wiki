@@ -27,11 +27,11 @@ To figure out which of the millions of `RestAction` calls in your queue caused a
 There are many reasons why your event listener might not be executed but here are the most common issues:
 
 1. You never registered your listener? 
-    Use `jda.addEventListener(new MyListener())` on either the `JDABuilder` or `JDA` instance
+    <br>Use `jda.addEventListener(new MyListener())` on either the `JDABuilder` or `JDA` instance
 2. You did not override the correct method?
-    Use `@Override` and see if it fails. Your method has to use the correct name and parameter list defined in `ListenerAdapter`
+    <br>Use `@Override` and see if it fails. Your method has to use the correct name and parameter list defined in `ListenerAdapter`
 3. You don't actually extend `EventListener` or `ListenerAdapter`.
-    Your class should **either** use `extends ListenerAdapter` or `implements EventListener`.
+    <br>Your class should **either** use `extends ListenerAdapter` or `implements EventListener`.
 
 If none of the above apply to you then you might have an issue in your listener's code, at that point you should use a debugger.
 
