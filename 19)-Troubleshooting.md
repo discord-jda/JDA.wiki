@@ -1,11 +1,15 @@
 # Troubleshooting
 
+## Table of Contents
+
 - [Nothing happens when using X](#nothing-happens-when-using-x)
 - [RestAction queue returned failure](#restaction-queue-returned-failure)
 - [My event listener code is not executed](#my-event-listener-code-is-not-executed)
 - [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
 - [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
+
+-----------------
 
 ### Nothing happens when using X
 
