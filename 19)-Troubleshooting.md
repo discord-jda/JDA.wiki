@@ -9,12 +9,12 @@
 
 ### Nothing happens when using X
 
-In JDA we make use of async rate-limit handling through the use of the common [RestAction]() class.
+In JDA we make use of async rate-limit handling through the use of the common [[RestAction|7)-Using-RestAction]] class.
 <br>When you have code such as `channel.sendMessage("hello");` or `message.delete();` nothing actually happens.
 This is because both `sendMessage(...)` as well as `delete()` return a `RestAction` instance. You are not done here since that class is only an intermediate step to executing your request. Here you can decide to use async `queue()` (recommended) or `submit()` or the blocking `complete()` (not recommended).
 
 You might notice that `queue()` returns `void`. This is because its **async** and uses callbacks instead.
-[Read More]()
+[[Read More|7)-Using-RestAction]]
 
 ### RestAction queue returned failure
 
