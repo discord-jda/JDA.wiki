@@ -102,10 +102,9 @@ GenericPrivateMessageEvent
 
 ## Guild Events
 
-GuildReadyEvent (Coming soon with [#706](https://github.com/DV8FromTheWorld/JDA/pull/706))
-
 ```
 GenericGuildEvent
+├── GuildReadyEvent
 ├── GuildAvailableEvent
 ├── GuildBanEvent
 ├── GuildJoinEvent
