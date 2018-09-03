@@ -42,12 +42,12 @@
 
 3. Create [`JDABuilder`](/DV8FromTheWorld/JDA/tree/master/src/main/java/net/dv8tion/jda/core/JDABuilder.java) instance with token type `AccountType.BOT`
 4. Set your token
-5. Build JDA using either `JDABuilder.buildBlocking()` or `JDABuilder.buildAsync()` depending on your needs
+5. Build JDA using `JDABuilder.build()`
     
     ```java
     public static void main(String[] arguments) throws Exception
     {
-        JDA api = new JDABuilder(AccountType.BOT).setToken("[REDACTED]").buildAsync();
+        JDA api = new JDABuilder(AccountType.BOT).setToken("[REDACTED]").build();
     }
     ```
 
