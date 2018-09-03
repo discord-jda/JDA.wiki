@@ -43,7 +43,7 @@ public class MusicBot extends ListenerAdapter
         new JDABuilder(AccountType.BOT)
             .setToken(args[0]) // Use token provided as JVM argument
             .addEventListener(new MusicBot()) // Register new MusicBot instance as EventListener
-            .buildAsync(); // Build JDA - connect to discord
+            .build(); // Build JDA - connect to discord
     }
 
     // Note that we are using GuildMessageReceivedEvent to only include messages from a Guild!
