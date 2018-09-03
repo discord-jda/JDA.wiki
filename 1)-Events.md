@@ -15,12 +15,12 @@ After that, you just need to call `JDABuilder#addEventListener(Object...)` or `J
 public class Launcher
 {
     public static void main(String[] arguments)
-    throws LoginException, RateLimitedException, InterruptedException
+    throws LoginException, InterruptedException
     {
         JDA api = new JDABuilder(AccountType.BOT)
                       .setToken(arguments[0])
                       .addEventListener(new PingPongBot())
-                      .buildBlocking();
+                      .build().awaitReady();
     }
 }
 ```
