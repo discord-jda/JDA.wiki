@@ -82,7 +82,7 @@ The following code will illustrate an issue where callbacks might cause a deadlo
 JDA jda = new JDABuilder(AccountType.BOT)
         .setToken(BOT_TOKEN)
         .setCallbackPool(new ForkJoinPool(1)) // (1)
-        .build();
+        .build().awaitReady();
 TextChannel channel = jda.getTextChannelById(CHANNEL_ID);
 channel.sendMessage("hello there").queue(msg -> { // (2)
      msg.editMessage("general kenobi").queue(); // fine
