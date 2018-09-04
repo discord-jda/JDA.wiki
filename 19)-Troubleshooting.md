@@ -10,6 +10,8 @@
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
 - [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
 
+Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
+
 -----------------
 
 ### Nothing happens when using X
