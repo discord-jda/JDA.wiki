@@ -8,6 +8,7 @@
 - [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
 - [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
+- [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
 
 -----------------
 
@@ -70,3 +71,24 @@ Things that contribute to the WebSocket RateLimit include:
 ### I can't get the previous message content from delete/update
 
 When discord emits a `message_delete` or `message_update` they only provide the new content of the message. Since JDA does not keep a cache of messages it is unable to provide the previous content. Instead you will have to track content of messages yourself.
+
+### Preventing use of complete() in callback threads
+
+The following code will illustrate an issue where callbacks might cause a deadlock
+
+```java
+JDA jda = new JDABuilder(AccountType.BOT)
+        .setToken(BOT_TOKEN)
+        .setCallbackPool(new ForkJoinPool(1)) // (1)
+        .build();
+TextChannel channel = jda.getTextChannelById(CHANNEL_ID);
+channel.sendMessage("hello there").queue(msg -> { // (2)
+     msg.editMessage("general kenobi").queue(); // fine
+     msg.delete().complete(); // deadlock (3)
+});
+```
+
+Since we decided to use a singe-thread pool (1) we only have one thread to execute callbacks.
+This thread is used by the first callback (2) and cannot be used for the second callback (3).
+
+Due to this reason we simply don't allow using `complete()` in any callback threads at all. If you use callbacks you should use `queue()`.
