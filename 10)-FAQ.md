@@ -36,7 +36,7 @@ In discord api terminology a "Guild" is often used to refer to discord servers w
 ```java
 public static void main(String[] args) throws Exception
 {
-    new JDABuilder(AccountType.BOT).setToken(THE_TOKEN).buildAsync();
+    new JDABuilder(THE_TOKEN).buildAsync();
 }
 ```
 
