@@ -17,8 +17,7 @@ public class Launcher
     public static void main(String[] arguments)
     throws LoginException, InterruptedException
     {
-        JDA api = new JDABuilder(AccountType.BOT)
-                      .setToken(arguments[0])
+        JDA api = new JDABuilder(arguments[0])
                       .addEventListener(new PingPongBot())
                       .build().awaitReady();
     }
