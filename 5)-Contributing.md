@@ -6,8 +6,9 @@
     ![Create Fork](https://i.imgur.com/DqDWls4.png)
 
 2. Clone Repository
-    ```bash
-     $ git clone https://github.com/ExampleName/JDA.git
+   
+    ```sh
+    $ git clone https://github.com/ExampleName/JDA.git
     Cloning into 'JDA'...
     remote: Counting objects: 15377, done.
     remote: Total 15377 (delta 0), reused 0 (delta 0), pack-reused 15377
@@ -18,14 +19,20 @@
 > Replace `ExampleName` with your GitHub username, mine for example is `MinnDevelopment`
 
 3. Move to your local repository (here `JDA`)
+    
+    ```sh
+    cd JDA
+    ```
 
 4. Configure upstream remote to keep your fork updated
-    ```bash
-     $ git remote add upstream https://github.com/DV8FromTheWorld/JDA.git
+    
+    ```sh
+    $ git remote add upstream https://github.com/DV8FromTheWorld/JDA.git
     ```
 
 5. Create branch based on `upstream/development`
-    ```bash
+    
+    ```sh
     $ git checkout -b patch-1 upstream/development
     Switched to a new branch 'upstream/development'
     ```
@@ -59,15 +66,17 @@ Based on the current `upstream/development` changes!
 ## Creating a Pull Request
 
 1. Commit your changes
-    ```bash
+    
+    ```sh
     $ git commit -m "Updated Copyright in build.gradle"
     [patch-1 340383d] Updated Copyright in build.gradle
     1 file changed, 1 insertion(+), 1 deletion(-)
     ```
 
 2. Push your commits
-    ```bash
-    $ git push origin patch-1:patch-1
+
+    ```sh
+    $ git push origin patch-1
     Counting objects: 3, done.
     Delta compression using up to 8 threads.
     Compressing objects: 100% (3/3), done.
