@@ -83,7 +83,7 @@ JDA api = new JDABuilder(BOT_TOKEN)
         .setCallbackPool(Executors.newSingleThreadScheduledExecutor()) // (1)
         .build().awaitReady();
 TextChannel channel = api.getTextChannelById(CHANNEL_ID);
-channel.sendMessage("hello there").queue((message) -> { (2)
+channel.sendMessage("hello there").queue((message) -> { // (2)
     System.out.println("Hello");
     message.editMessage("general kenobi").complete(); // (3) deadlock
     System.out.println("World!!!!"); // never printed
