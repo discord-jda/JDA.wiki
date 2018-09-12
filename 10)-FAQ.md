@@ -11,6 +11,7 @@
 - [What is an Emote/Emoji and what is the difference between addReaction(Emote) and addReaction(String)?](#what-is-an-emoteemoji-and-what-is-the-difference-between-addreactionemote-and-addreactionstring)
 - [Why is there a warning from SLF4J when starting up?](#why-is-there-a-warning-from-slf4j-when-starting-up)
 - [Why can I not use closeAudioConnection()?](#why-can-i-not-use-closeaudioconnection)
+- [How can I wait for a user response?](#how-can-i-wait-for-a-user-response)
 - [How can I find out which RestAction causes an ErrorResponseException?](#how-can-i-find-out-which-restaction-causes-an-errorresponseexception)
 - [How do I test other builds?](#how-do-i-test-other-builds)
 
@@ -87,6 +88,12 @@ Some very popular implementations are [Log4j 2](https://logging.apache.org/log4j
 ### Why can I not use `closeAudioConnection()`?
 
 If you are using [Lavaplayer](https://github.com/sedmelluq/lavaplayer) and implemented an `AudioEventAdapter` you cannot close the audio connection within its event thread. Instead you will have to use an external thread to close it, I recommend using a queue of close requests and a worker thread.
+
+### How can I wait for a user response?
+
+Since JDA is event based you can implement [finite state machine](https://en.wikipedia.org/wiki/Finite-state_machine).
+
+[Example Gist](https://gist.github.com/MinnDevelopment/83086d2086ed61debb5143a298fa3feb)
 
 ### How can I find out which RestAction causes an ErrorResponseException?
 
