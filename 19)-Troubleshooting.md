@@ -80,7 +80,7 @@ The following code will illustrate an issue where callbacks might cause a deadlo
 
 ```java
 JDA jda = new JDABuilder(BOT_TOKEN)
-        .setCallbackPool(new ForkJoinPool(1)) // (1)
+        .setCallbackPool(Executors.newSingleThreadScheduledExecutor()) // (1)
         .build().awaitReady();
 TextChannel channel = jda.getTextChannelById(CHANNEL_ID);
 channel.sendMessage("hello there").queue(msg -> { // (2)
@@ -89,7 +89,7 @@ channel.sendMessage("hello there").queue(msg -> { // (2)
 });
 ```
 
-Since we decided to use a singe-thread pool (1) we only have one thread to execute callbacks.
+Since we decided to use a single-thread pool (1) we only have one thread to execute callbacks.
 This thread is used by the first callback (2) and cannot be used for the second callback (3).
 
 Due to this reason we simply don't allow using `complete()` in any callback threads at all. If you use callbacks you should use `queue()`.
