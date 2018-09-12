@@ -79,8 +79,7 @@ When discord emits a `message_delete` or `message_update` they only provide the 
 The following code will illustrate an issue where callbacks might cause a deadlock
 
 ```java
-JDA jda = new JDABuilder(AccountType.BOT)
-        .setToken(BOT_TOKEN)
+JDA jda = new JDABuilder(BOT_TOKEN)
         .setCallbackPool(new ForkJoinPool(1)) // (1)
         .build().awaitReady();
 TextChannel channel = jda.getTextChannelById(CHANNEL_ID);
