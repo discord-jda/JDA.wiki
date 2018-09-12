@@ -89,6 +89,7 @@ channel.sendMessage("hello there").queue((message) -> { // (2)
     System.out.println("World!!!!"); // never printed
 });
 ```
+> You can test this yourself on **3.8.0** and see it fail.
 
 Since we decided to use a single-thread pool (1) we only have one thread to execute callbacks.
 This thread is used by the first callback (2) and cannot be used for the second callback (3).
