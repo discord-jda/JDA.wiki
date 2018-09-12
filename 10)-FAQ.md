@@ -91,7 +91,7 @@ If you are using [Lavaplayer](https://github.com/sedmelluq/lavaplayer) and imple
 
 ### How can I wait for a user response?
 
-Since JDA is event based you can implement [finite state machine](https://en.wikipedia.org/wiki/Finite-state_machine).
+Since JDA is event based you can implement a [finite state machine](https://en.wikipedia.org/wiki/Finite-state_machine).
 
 [Example Gist](https://gist.github.com/MinnDevelopment/83086d2086ed61debb5143a298fa3feb)
 
