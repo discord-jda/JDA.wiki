@@ -2,39 +2,49 @@
 
 ## Creating a Discord Bot
 
-1. Go to https://discordapp.com/developers/applications/me
+1. Go to https://discordapp.com/developers/applications/
 2. Create an Application
 3. Give the application an awesome name (this will be used as the bots initial username)
     
-    ![name](http://i.imgur.com/HJemdq4.png)
+    ![name](https://i.imgur.com/vBSQJeE.png)
 
-4. Click **Create App**
-5. Once you are in your application review page, click **Create Bot User** (Confirm pop-up)
+4. Click **Save Changes**
+5. Open the **Bot** tab
     
-    ![create bot](http://i.imgur.com/XlIHCij.png)
+    ![create bot](https://i.imgur.com/nmOR89M.png)
 
-6. `[OPTIONAL]` If you want your bot to be invited to servers by other discord users check **Public Bot** (DO NOT CHECK **Require OAuth2 Code Grant** unless you know what you're doing!)
+6. Click **Add Bot** and confirm
+
+7. Make sure to make your bot public, this allows others to invite your bot to your server.
+
+    ![public bot](https://i.imgur.com/la0JbJi.png)
+
+> You only want require code grant enabled if you plan to use an oauth2 flow, the general user will not need this.
 
 ## Add your Discord Bot to a Server
 
-1. Retrieve your application/client ID
+1. Retrieve your application/client ID from the **General Information** tab
     
-    ![client id](http://i.imgur.com/tz01kpH.png)
+    ![client id](https://i.imgur.com/lsygf0X.png)
 
-2. Create an OAuth2 authorization URL (reference [docs](https://discordapp.com/developers/docs/topics/oauth2#adding-bots-to-guilds))
-    **Example**: `https://discordapp.com/api/oauth2/authorize?client_id=287329057639497740&scope=bot`
+2. Create an OAuth2 authorization URL (reference [docs](https://discordapp.com/developers/docs/topics/oauth2#bot-authorization-flow))
+    **Example**: `https://discordapp.com/api/oauth2/authorize?client_id=492747769036013578&scope=bot`
+
+> Note: This can be done from the **Bot** tab at the very bottom. Here you can select the scope **bot** and some permissions required for your bots functionality (optional).
+
 3. Open the authorization dialogue (click link from step 2)
 4. Select your Server (Requires permission to manage server)
 5. Click **Authorize**
     
-    ![authorize](http://i.imgur.com/BjpCVCo.png)
+    ![authorize](https://i.imgur.com/BjpCVCo.png)
 
 ## Connecting to Discord with a Bot Account
 
-1. Retrieve your **Bot Token** from your application dashboard (https://discordapp.com/developers/applications/me)
+1. Retrieve your **Bot Token** from your application dashboard (https://discordapp.com/developers/applications)
     
-    ![get token](http://i.imgur.com/FUgeps1.png)
-    >Note that it is very important not to show this token to anyone, ever.
+    ![get token](https://i.imgur.com/sSIDHu8.png)
+    
+> Note that it is very important not to show this token to anyone, ever.
 
 2. **[[Setup JDA Project|2)-Setup]]**
     
