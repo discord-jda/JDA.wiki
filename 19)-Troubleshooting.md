@@ -79,15 +79,19 @@ When discord emits a `message_delete` or `message_update` they only provide the 
 The following code will illustrate an issue where callbacks might cause a deadlock
 
 ```java
-JDA api = new JDABuilder(BOT_TOKEN)
-        .setCallbackPool(Executors.newSingleThreadScheduledExecutor()) // (1)
-        .build().awaitReady();
-TextChannel channel = api.getTextChannelById(CHANNEL_ID);
-channel.sendMessage("hello there").queue((message) -> { // (2)
-    System.out.println("Hello");
-    message.editMessage("general kenobi").complete(); // (3) deadlock
-    System.out.println("World!!!!"); // never printed
-});
+class Main {
+    public static main(String[] args) {
+        JDA api = new JDABuilder(BOT_TOKEN)
+                .setCallbackPool(Executors.newSingleThreadScheduledExecutor()) // (1)
+                .build().awaitReady();
+        TextChannel channel = api.getTextChannelById(CHANNEL_ID);
+        channel.sendMessage("hello there").queue((message) -> { // (2)
+            System.out.println("Hello");
+            message.editMessage("general kenobi").complete(); // (3) deadlock
+            System.out.println("World!!!!"); // never printed
+        });
+   }
+}
 ```
 > You can test this yourself on **3.8.0** and see it fail.
 
