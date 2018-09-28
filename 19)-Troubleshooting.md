@@ -6,7 +6,6 @@
 - [RestAction queue returned failure](#restaction-queue-returned-failure)
 - [My event listener code is not executed](#my-event-listener-code-is-not-executed)
 - [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
-- [Why can I not use closeAudioConnection()?](#why-can-i-not-use-closeaudioconnection)
 - [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
 - [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
@@ -58,10 +57,6 @@ Entities that should not be stored for a long period of time include:
 - Message
 
 Instead store IDs of the entities, or for messages simply the parts you need such as content.
-
-### Why can I not use `closeAudioConnection()`?
-
-If you are using [Lavaplayer](https://github.com/sedmelluq/lavaplayer) and implemented an `AudioEventAdapter` you cannot close the audio connection within its event thread. Instead you will have to use an external thread to close it, I recommend using a queue of close requests and a worker thread.
 
 ### Hit the WebSocket RateLimit
 
