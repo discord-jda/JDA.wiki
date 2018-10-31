@@ -1,3 +1,5 @@
+# Webhook Support is moving to [discord-webhooks](https://github.com/MinnDevelopment/discord-webhooks)
+
 # Webhooks
 
 In this section we break down how JDA allows to look at and send to webhooks.
