@@ -55,19 +55,19 @@ We provide a small set of Examples in the [Example Directory](https://github.com
 You can get the latest released builds here:
 [Promoted Downloads](https://github.com/DV8FromTheWorld/JDA/releases)
 
-If you want the most up-to-date builds, you can get them here: [Latest Build Downloads](http://home.dv8tion.net:8080/job/JDA/)
+If you want the most up-to-date builds, you can get them here: [Latest Build Downloads](https://ci.dv8tion.net/job/JDA/)
 
 ## Docs
 Javadocs are available in both jar format and web format.<br>
 The jar format is available on the [Promoted Downloads](https://github.com/DV8FromTheWorld/JDA/releases) page or on any of the
-build pages of the [Downloads](http://home.dv8tion.net:8080/job/JDA/).<br>
+build pages of the [Downloads](https://ci.dv8tion.net/job/JDA/).<br>
 <br>
-The web format allows for viewing of the [Latest Docs](http://home.dv8tion.net:8080/job/JDA/javadoc/)
+The web format allows for viewing of the [Latest Docs](https://ci.dv8tion.net/job/JDA/javadoc/)
 and also viewing of each individual build's javadoc. To view the javadoc for a specific build, you will need to go to that build's page
-on [the build server](http://home.dv8tion.net:8080/job/JDA/) and click the javadoc button on the left side of the build page.<br>
-A shortcut would be: http://home.dv8tion.net:8080/job/JDA/BUILD_NUMBER_GOES_HERE/javadoc/, you just need to replace the 
+on [the build server](https://ci.dv8tion.net/job/JDA/) and download the javadoc jar for the specific build.<br>
+A shortcut would be: https://ci.dv8tion.net/job/JDA/BUILD_NUMBER_GOES_HERE, you just need to replace the 
 "BUILD_NUMBER_GOES_HERE" with the build you want.<br>
-Example: Build 90's javadoc url would be http://home.dv8tion.net:8080/job/JDA/90/javadoc/
+Once you have the jar extract the files with the zip tool of your preference (winrar or 7zip, etc.) and open the `index.html` file with your internet browser.
 
 ## Getting Help
 If you need help, or just want to talk with the JDA or other Devs, you can join the [Official JDA Discord Guild](https://discord.gg/0hMr4ce0tIl3SLv5).
