@@ -9,7 +9,7 @@ To start developing with Netbeans, follow one of the guides below:
 ### Jar Setup
 
 1. **Download the latest (binary) version of JDA (with dependencies), as well as the javadocs**<br>
-    http://home.dv8tion.net:8080/job/JDA/
+    https://ci.dv8tion.net/job/JDA/
     <br>![Downloads](http://i.imgur.com/fNN4vOf.png)
 2. **Make a new Java Application**
     
@@ -60,6 +60,6 @@ To start developing with Netbeans, follow one of the guides below:
     </dependencies>
     ```
 >Note: Use the latest version, which can be found at the top of this page.<br>
->Note: These can go anywhere within the `<project></project>` tags. Your final POM might look like this: https://hastebin.com/zidalejahu.xml
+>Note: These can go anywhere within the `<project></project>` tags.
 
 5. **Start developing!**
