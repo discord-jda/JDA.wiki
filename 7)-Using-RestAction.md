@@ -10,7 +10,7 @@ However this only works if you actually tell the `RestAction` to do _something_.
 
 - [queue()](#using-queue),
   [queue(Consumer)](#using-queue), 
-  [queue(Consumer, Consumer)](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/requests/RestAction.html#queue-java.util.function.Consumer-java.util.function.Consumer-)
+  [queue(Consumer, Consumer)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/requests/RestAction.html#queue-java.util.function.Consumer-java.util.function.Consumer-)
     <br>These operations are __asynchronous__ and will not execute within the same Thread.
     <br>This means that you cannot use procedural logic when you use `queue()`, unless you use the callback Consumers.
     <br>Only similar requests are internally executed in sequence such as sending messages in the same channel or adding reactions to the same message.
@@ -21,7 +21,7 @@ However this only works if you actually tell the `RestAction` to do _something_.
 
 __Note__: We recommend using `queue()` when possible as blocking the current Thread can cause downtime and will use more resources.
 
-__JavaDocs__: http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/requests/RestAction.html
+__JavaDocs__: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/requests/RestAction.html
 
 ### AuditLog Reasons
 
