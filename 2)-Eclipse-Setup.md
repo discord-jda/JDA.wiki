@@ -15,7 +15,7 @@ To start developing with Eclipse, follow one of the guides below:
 
 1. Download the latest (Binary) version of JDA (with Dependencies):
   - (Recommended) <https://github.com/DV8FromTheWorld/JDA/releases/>
-  - (Latest/Dev) <http://home.dv8tion.net:8080/job/JDA/>
+  - (Latest/Dev) <https://ci.dv8tion.net/job/JDA/>
 2. Create a new Java Project
 3. Fill out the bot name, and set it to Java 8 (if available).
 
@@ -42,7 +42,7 @@ To start developing with Eclipse, follow one of the guides below:
 
 10. Here, add your **JDA-x.x.x_xxx-javadoc.jar** and click on **OK**
 
-You Are Done! You can start by taking a look at the examples [Here](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) or **Reading** the docs [Here](http://home.dv8tion.net:8080/job/JDA/lastCompletedBuild/javadoc/).
+You Are Done! You can start by taking a look at the examples [Here](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) or **Reading** the docs [Here](https://ci.dv8tion.net/job/JDA/javadoc/).
 
 ***
 #### Gradle Setup
@@ -123,7 +123,7 @@ Prerequisites: Maven-Plugin and local Maven installation
   </repositories>
   ```
 
-4. Now, add the dependency, make sure you change `X.X.X_XXX` to the latest version number (Check out at http://home.dv8tion.net:8080/job/JDA/)
+4. Now, add the dependency, make sure you change `X.X.X_XXX` to the latest version number (Check out at https://ci.dv8tion.net/job/JDA/)
   ```xml
   <dependencies>
     <dependency>
@@ -174,4 +174,4 @@ Prerequisites: Maven-Plugin and local Maven installation
   </build>
   ```
 
-6. You are done! Now you can head to the [Javadocs](http://home.dv8tion.net:8080/job/JDA/lastCompletedBuild/javadoc/) or see examples at the [Examples](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) page.
+6. You are done! Now you can head to the [Javadocs](https://ci.dv8tion.net/job/JDA/javadoc/) or see examples at the [Examples](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) page.
