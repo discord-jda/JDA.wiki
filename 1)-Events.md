@@ -75,6 +75,14 @@ When using the annotated system, all listener methods have to have the `@Subscri
 ```java
 public class Test
 {
+    public static void main(String[] args)
+    {
+        new JDABuilder(TOKEN)
+            .setEventManager(new AnnotatedEventManager())
+            .addEventListener(new Test())
+            .build();
+    }
+
     @SubscribeEvent
     public void ohHeyAMessage(MessageReceivedEvent event)
     {
