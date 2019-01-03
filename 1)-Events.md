@@ -76,6 +76,7 @@ When using the annotated system, all listener methods have to have the `@Subscri
 public class Test
 {
     public static void main(String[] args)
+    throws LoginException, InterruptedException
     {
         new JDABuilder(TOKEN)
             .setEventManager(new AnnotatedEventManager())
