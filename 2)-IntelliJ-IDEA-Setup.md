@@ -19,17 +19,16 @@
 9. Populate the build file with the following
     ```gradle
     plugins {
-        id'java'
         id'application'
-        id'com.github.johnrengelman.shadow' version '2.0.1'
+        id'com.github.johnrengelman.shadow' version '4.0.4'
     }
     
     mainClassName = 'com.example.jda.Bot'
     
     version '1.0'
-    def jdaVersion = '3.3.1_308'
+    def jdaVersion = '3.8.1_456'
     
-    sourceCompatibility = 1.8
+    sourceCompatibility = targetCompatibility = 1.8
     
     repositories {
         jcenter()
