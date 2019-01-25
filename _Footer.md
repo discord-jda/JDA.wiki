@@ -1,1 +1,1 @@
-_Copyright 2015-2019 Austin Keener, Michael Ritter, Florian Spieß, and the JDA contributors_
+_Copyright 2015-2019 Austin Keener, Michael Ritter, Florian Spieß_
