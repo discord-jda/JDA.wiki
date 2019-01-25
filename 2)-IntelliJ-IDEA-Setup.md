@@ -40,9 +40,9 @@
     
     compileJava.options.encoding = 'UTF-8'
     ```
-> Note: Replace the `jdaVersion` with the one mentioned here: 
-[ ![Download](https://api.bintray.com/packages/dv8fromtheworld/maven/JDA/images/download.svg) ](https://bintray.com/dv8fromtheworld/maven/JDA/_latestVersion)<br>
+> Note: Replace the `jdaVersion` with the one mentioned [here](https://github.com/DV8FromTheWorld/JDA/releases/latest)<br>
 > Replace the `mainClassName` value with the path to your main class later on! 
+
 10. Setup a source folder as `src/main/java`
 11. Create your group package. Example: `me.name.bot`
 12. Make your main class. Example: `Bot.java`
