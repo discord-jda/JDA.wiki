@@ -1,7 +1,7 @@
 # Separation of Concerns
 
 In JDA we follow the pattern of [Separation of Concerns](https://en.wikipedia.org/wiki/Separation_of_concerns) (SoC) for our entities.
-This means that updating and moderating all happen in dedicated classes rather than on the entities themself (with a few exceptions like deletion)
+This means that updates and moderation all happens in dedicated classes rather than on the entities themself (with a few exceptions like deletion)
 
 Each entity that can be updated directly has a [Manager](#managers) instance which can be used to update one or more of the entity properties such as its name.
 
