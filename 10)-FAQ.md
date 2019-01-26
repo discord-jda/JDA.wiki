@@ -10,7 +10,7 @@
 - [How can I change the Playing...?](#how-can-i-change-the-playing)
 - [What is an Emote/Emoji and what is the difference between addReaction(Emote) and addReaction(String)?](#what-is-an-emoteemoji-and-what-is-the-difference-between-addreactionemote-and-addreactionstring)
 - [Why is there a warning from SLF4J when starting up?](#why-is-there-a-warning-from-slf4j-when-starting-up)
-- [How can I send a message to a specific channel without an event?](TODO)
+- [How can I send a message to a specific channel without an event?](#how-can-i-send-a-message-to-a-specific-channel-without-an-event)
 - [How can I wait for a user response?](#how-can-i-wait-for-a-user-response)
 - [How can I find out which RestAction causes an ErrorResponseException?](#how-can-i-find-out-which-restaction-causes-an-errorresponseexception)
 - [How do I test other builds?](#how-do-i-test-other-builds)
@@ -23,6 +23,7 @@ Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4c
 In discord api terminology a "Guild" is often used to refer to discord servers with channels/roles/users
 
 ### How do I make a bot account and add it to my server?
+
 1. Create an application at: https://discordapp.com/developers/applications/me
 2. Create a bot account for that application
 3. Get the client id of your application
@@ -30,6 +31,7 @@ In discord api terminology a "Guild" is often used to refer to discord servers w
 5. Open the link, select your server and authorize the bot
 
 ### How do I connect my bot?
+
 1. Before you can connect you need to create a bot account: [[How to make a bot account|10)-FAQ#how-do-i-make-a-bot-account-and-add-it-to-my-server]]
 2. Get the **token** of your bot
 3. Create your main class in an already setup project with JDA
@@ -42,16 +44,19 @@ public static void main(String[] args) throws Exception
 ```
 
 ### Why does method `XXX` not do anything? / What are RestActions?
+
 When you use one of JDA's methods that interacts with Discord (like sending a message or retrieving data) and the method
 seems to have no effect (and no errors), chances are that you didn't use a RestAction properly or not at all.
 <br>You can read about what a RestAction is and how to use it in the [[appropriate Wiki entry|7)-Using-RestAction]].
 
 ### What is sharding?
+
 When a bot reaches 2500 joined guilds discord will refuse to start a connection with it.
 <br>In order to connect bots of a size like that it has to **shard** the load. It is recommended to have 1000 guilds per shard.
 More information can be found in our README.
 
 ### How can I change the `Playing...`?
+
 This is called a `Presence`and can be modified either before building JDA or at runtime.
 <br>When building you can do `JDABuilder.setGame(Game.playing("Thrones"))` and later change it using `JDA.getPresence().setGame(...)`.
 In addition you may change the online status using `setStatus(OnlineStatus.INVISIBLE)` at the aforementioned locations.
@@ -59,6 +64,7 @@ In addition you may change the online status using `setStatus(OnlineStatus.INVIS
 This may only be updated **once every 15 seconds** and all other updates will be silently dropped by discord.
 
 ### What is an Emote/Emoji and what is the difference between `addReaction(Emote)` and `addReaction(String)`?
+
 While there are a lot of standardized emotes (defined through Unicode spec), Discord allows Guilds to add their own emotes to be available.
 Those emotes are not just a plain Unicode character, but rather their own entity with id, name, ...
 
@@ -72,6 +78,7 @@ Note: Java uses UTF16, while some Emoji are in UTF32 (indicated by requiring mor
 Additionally, when being in a Discord server with the bot "Spectra", you can use the %emote command followed by the Emoji to get its Unicode chars. **Please use testing/spam channels for this**.
 
 ### Why is there a warning from SLF4J when starting up?
+
 As of JDA 3.3.1, we use SLF4J for message logging. This means that you have to manually add any suitable SLF4J implementation library to your project.
 
 If your project does not have a SLF4J implementation library, following warning will be shown on startup:
@@ -87,7 +94,7 @@ Some very popular implementations are [Log4j 2](https://logging.apache.org/log4j
 
 ### How can I send a message to a specific channel without an event?
 
-Since you decided that you want to send a message to a specific channel you should already have either an **ID** or the **NAME and optionally GUILD (ID/NAME)** to locate this channel. Now all you need is access to the JDA instance of your bot session. This can easily be accomplished by passing the JDA instance as a parameter to the constructor of your class ([Example](#example-handling-the-jda-instance)).
+Since you decided that you want to send a message to a specific channel you should already have either an **ID** or the **NAME and optionally GUILD (ID/NAME)** to locate this channel. Now all you need is access to the JDA instance of your bot session. This can easily be accomplished by passing the JDA instance as a parameter to the constructor of your class ([Example](#example---handling-the-jda-instance)).
 
 With the JDA instance you can easily acquire the specific channel through your means. One example is the [getTextChannelById(id) method](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getTextChannelById-long-) and the other is the [getTextChannelsByName(name, true) method](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getTextChannelsByName-java.lang.String-boolean-). Note that names might not be unique to one channel (example "general") so the `getTextChannelsByName(...)` method returns a `List<TextChannel>` containing **all** matches for that specific name. If you desire a specific guild you can filter by first getting the guild via either [getGuildById(guildId)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getGuildById-long-) or [getGuildsByName(guildName, true)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getGuildsByName-java.lang.String-boolean-) and calling the same methods on the guilds rather than the JDA instance. It is not recommended to keep a reference to a Guild stored for long as the JDA cache might stop updating the specific instance in favor of a new one later on (for example when reconnecting).
 
