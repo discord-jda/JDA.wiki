@@ -10,6 +10,7 @@
 - [How can I change the Playing...?](#how-can-i-change-the-playing)
 - [What is an Emote/Emoji and what is the difference between addReaction(Emote) and addReaction(String)?](#what-is-an-emoteemoji-and-what-is-the-difference-between-addreactionemote-and-addreactionstring)
 - [Why is there a warning from SLF4J when starting up?](#why-is-there-a-warning-from-slf4j-when-starting-up)
+- [How can I send a message to a specific channel without an event?](TODO)
 - [How can I wait for a user response?](#how-can-i-wait-for-a-user-response)
 - [How can I find out which RestAction causes an ErrorResponseException?](#how-can-i-find-out-which-restaction-causes-an-errorresponseexception)
 - [How do I test other builds?](#how-do-i-test-other-builds)
@@ -83,6 +84,53 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
 We currently provide a fallback implementation to not lose logging completely in this case. This fallback does not allow for a lot of configuration and we suggest using a proper implementation instead.
 
 Some very popular implementations are [Log4j 2](https://logging.apache.org/log4j/2.x/) and [Logback](https://logback.qos.ch/). You can just add them to your gradle/maven file as extra dependency.
+
+### How can I send a message to a specific channel without an event?
+
+Since you decided that you want to send a message to a specific channel you should already have either an **ID** or the **NAME and optionally GUILD (ID/NAME)** to locate this channel. Now all you need is access to the JDA instance of your bot session. This can easily be accomplished by passing the JDA instance as a parameter to the constructor of your class ([Example](#example-handling-the-jda-instance)).
+
+With the JDA instance you can easily acquire the specific channel through your means. One example is the [getTextChannelById(id) method](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getTextChannelById-long-) and the other is the [getTextChannelsByName(name, true) method](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getTextChannelsByName-java.lang.String-boolean-). Note that names might not be unique to one channel (example "general") so the `getTextChannelsByName(...)` method returns a `List<TextChannel>` containing **all** matches for that specific name. If you desire a specific guild you can filter by first getting the guild via either [getGuildById(guildId)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getGuildById-long-) or [getGuildsByName(guildName, true)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getGuildsByName-java.lang.String-boolean-) and calling the same methods on the guilds rather than the JDA instance. It is not recommended to keep a reference to a Guild stored for long as the JDA cache might stop updating the specific instance in favor of a new one later on (for example when reconnecting).
+
+#### Example - Handling the JDA instance
+
+```java
+public class EventChannel {
+    private final JDA api;
+
+    public EventChannel(JDA api) {
+        this.api = api;
+    }
+
+    public void start() { ... }
+}
+```
+
+Once you have this structure you have two choices of passing the JDA instance:
+
+**Ready Event (recommended)**
+
+```java
+public static void main(String[] args) {
+    new JDABuilder(TOKEN)
+        .addEventListener(listener) // some other listeners/settings
+        .addEventListener(new ListenerAdapter() {
+            @Override public void onReady(ReadyEvent event) {
+                new EventChannel(event.getJDA()).start(); // starts your channel with the ready event
+            }
+        }).build();
+}
+```
+
+**Awaiting Ready**
+
+```java
+public static void main(String[] args) {
+    JDA api = new JDABuilder(TOKEN)
+        .addEventListener(listener) // some other listeners/settings
+        .build();
+    new EventChannel(api.awaitReady()).start();
+}
+```
 
 ### How can I wait for a user response?
 
