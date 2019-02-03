@@ -26,12 +26,14 @@
     mainClassName = 'com.example.jda.Bot'
     
     version '1.0'
-    def jdaVersion = '3.8.1_456'
+    def jdaVersion = '3.8.2_459'
     
     sourceCompatibility = targetCompatibility = 1.8
     
     repositories {
         jcenter()
+        // Required for OkHTTP 3.13.0-SNAPSHOT
+        maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
     }
     
     dependencies {
