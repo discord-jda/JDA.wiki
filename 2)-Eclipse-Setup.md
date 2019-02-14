@@ -79,8 +79,6 @@ You Are Done! You can start by taking a look at the examples [Here](https://gith
   
   repositories {
     jcenter()
-    // Required for OkHTTP 3.13.0-SNAPSHOT
-    maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
   }
   
   dependencies {
