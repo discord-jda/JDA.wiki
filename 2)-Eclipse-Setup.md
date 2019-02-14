@@ -68,12 +68,12 @@ You Are Done! You can start by taking a look at the examples [Here](https://gith
   plugins {
     id 'java'
     id 'application'
-    id 'com.github.johnrengelman.shadow' version '1.2.4'
+    id 'com.github.johnrengelman.shadow' version '4.0.4'
   }
   
   mainClassName = 'com.example.jda.Bot'
   
-  version '1.0'
+  version = '1.0'
   
   sourceCompatibility = 1.8
   
