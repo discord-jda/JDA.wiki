@@ -46,11 +46,6 @@ To start developing with Netbeans, follow one of the guides below:
             <name>bintray</name>
             <url>http://jcenter.bintray.com</url>
         </repository>
-        <repository> <!-- Required for OkHTTP 3.13.0-SNAPSHOT -->
-            <id>sonatype</id>
-            <name>sonatype-snapshots</name>
-            <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
-        </repository>
     </repositories>
     ```
 
