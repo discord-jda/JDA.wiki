@@ -55,11 +55,10 @@ To start developing with Netbeans, follow one of the guides below:
         <dependency>
             <groupId>net.dv8tion</groupId>
             <artifactId>JDA</artifactId>
-            <version>VERSION</version>
+            <version>3.8.3_462</version>
         </dependency>
     </dependencies>
     ```
->Note: Use the latest version, which can be found at the top of this page.<br>
 >Note: These can go anywhere within the `<project></project>` tags.
 
 5. **Start developing!**
