@@ -15,11 +15,10 @@ In JDA we allow iterating such endpoints with the [Iterable](https://docs.oracle
 public void get1000(MessageChannel channel, Consumer<List<Message>> callback)
 {
     List<Message> messages = new ArrayList<>(1000);
-    AtomicInteger i = new AtomicInteger(1000);
     channel.getIterableHistory().cache(false).forEachAsync((message) ->
     {
         messages.add(message);
-        return --i > 0;
+        return messages.size() < 1000;
     }).thenRun(() -> callback.accept(messages));
 }
 
