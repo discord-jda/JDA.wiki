@@ -10,18 +10,20 @@ In JDA we allow iterating such endpoints with the [Iterable](https://docs.oracle
 ```java
 /**
  * Retrieves up to 1000 messages from the provided MessageChannel
+ * and then provides them to the callback.
  */
-public List<Message> get1000(MessageChannel channel)
+public void get1000(MessageChannel channel, Consumer<List<Message>> callback)
 {
     List<Message> messages = new ArrayList<>(1000);
-    int i = 1000;
-    for (Message message : channel.getIterableHistory().cache(false))
+    AtomicInteger i = new AtomicInteger(1000);
+    channel.getIterableHistory().cache(false).forEachAsync((message) ->
     {
         messages.add(message);
-        if (--i <= 0) break;
-    }
-    return messages;
+        return --i > 0;
+    }).thenRun(() -> callback.accept(messages));
 }
+
+get1000(channel, (messages) -> channel.purgeMessages(messages));
 ```
 
 ## Entity Cache
@@ -39,18 +41,26 @@ By default the PaginationAction will retrieve the maximum amount of entities per
 <br>It is advised to lower this limit if only a small number of entities is required. (See `limit(int)`).
 
 > Note: PaginationActions support the Stream api which was introduced in Java 1.8
+> <br>Stream requires blocking operations and can take long to finish.
 
 ## Usage Examples
 
 ```java
 public class PaginationUtil
 {
-    public static boolean hasReacted(MessageReaction reaction, User user)
+    // Calls the callback if the user has reacted
+    public static void ifReacted(MessageReaction reaction, User user, Runnable callback)
     {
-        return reaction.getUsers().cache(false).stream()
-                .anyMatch(it -> it.equals(user));
+        reaction.getUsers().cache(false).forEachAsync(u -> {
+            if (u.equals(user)) {
+                callback.run(); // user has reacted -> call the callback
+                return false; // end iteration
+            }
+            return true; // continue iteration
+        });
     }
 
+    // Blocking iteration using the Iterable interface (not recommended)
     public static List<Message> forEachMessage(int limit, MessageChannel channel, Consumer<Message> action)
     {
         MessagePaginationAction paginator = channel.getIterableHistory();
