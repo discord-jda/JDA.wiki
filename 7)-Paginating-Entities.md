@@ -4,6 +4,7 @@ In some scenarios the Discord API allows to _paginate_ endpoints to retrieve ent
 <br>Such an endpoint is especially often used for retrieving past messages in the client by scrolling up.
 
 In JDA we allow iterating such endpoints with the [Iterable](https://docs.oracle.com/javase/8/docs/api/java/lang/Iterable.html) `PaginationAction` implementations.
+Using it inside an [enhanced for-loop](https://blogs.oracle.com/corejavatechtips/using-enhanced-for-loops-with-your-classes) is a blocking and expensive operation so it is recommended to use the async methods instead.
 
 ### Example Messages
 
