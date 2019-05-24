@@ -155,7 +155,7 @@ public void setTestingChannelBlocking(TextChannel channel)
     m.delete().completeAfter(30, TimeUnit.SECONDS);
     logChannel.sendMessage("Deleted Response in %s", channel).queue();
     // note how we used queue in the end because we don't need it sequenced anymore.
-}    
+}
 ```
 > This is called a [callback hell](https://i.imgur.com/6cfYoU3.png)
 ```java
@@ -186,6 +186,29 @@ Sometimes execution needs to be cancelled if it isn't required anymore. This can
 If you don't need to use the RequestFuture you may use `queue()` instead!
 
 ### Example
+
+```java
+public void setTestingChannel(TextChannel channel)
+{
+    channel.getManager().setName("testing-channel").queue( (v) ->
+        channel.sendMessage("Update Channel").queue( (m) ->
+            m.delete().queueAfter(30, TimeUnit.SECONDS, (t) ->
+                logChannel.sendMessage("Deleted Response in %s", channel).queue()
+            )
+        )
+    );
+}
+
+// turns into
+public void setTestingChannel(TextChannel channel)
+{
+    channel.getManager().setName("testing-channel").submit()                   // CompletableFuture<Void>
+           .thenCompose((v) -> channel.sendMessage("Update Channel").submit()) // CompletableFuture<Message>
+           .thenCompose((m) -> m.delete().submitAfter(30, TimeUnit.SECONDS))   // CompletableFuture<Void>
+           .thenRun(() -> logChannel.sendMessage("Deleted Response in %s", channel).queue());
+}
+```
+> Note: submitAfter() only returns CompletableFuture as of JDA v4
 
 ```java
 public class RateLimitListener extends ListenerAdapter
