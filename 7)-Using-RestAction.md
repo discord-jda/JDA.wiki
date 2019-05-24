@@ -211,6 +211,7 @@ public class RateLimitListener extends ListenerAdapter
             return; // ignore other guilds
         RequestFuture<Void> task = event.getMessage().delete().submit();
         tasks.add(task); // add task to cancel queue in case user gets banned
+        task.thenRun(() -> tasks.remove(task)); // remove once completed
     }
 
     @Override
@@ -223,7 +224,7 @@ public class RateLimitListener extends ListenerAdapter
 
         // stop deleting messages for banned user
         RequestFuture<Void> current;
-        while ( (current = tasks.poll()) != null)
+        while ((current = tasks.poll()) != null)
             current.cancel(true); 
         tasks.clear();
 
