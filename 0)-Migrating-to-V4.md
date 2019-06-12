@@ -32,7 +32,7 @@ Both `getWebSocketTrace` and `getCloudflareRays` have been removed without repla
 Some classes have been renamed to better represent their meaning.
 
 - `Channel` -> `GuildChannel`
-- `Game` -> `Activity`
+- `Game` -> `Activity` (also `CacheFlag.GAME` -> `CacheFlag.ACTIVITY`)
 - `GuildMemberNickChangeEvent` -> `GuildMemberUpdateNicknameEvent`
 
 ## Renamed Methods
