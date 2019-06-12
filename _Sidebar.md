@@ -4,6 +4,7 @@
 - [[Using Events|1)-Events]]
 - [[List of Events|8)-List-of-Events]]
 - [[FAQ|10)-FAQ]]
+- [[Migration V3 -> V4|0)-Migrating-to-V4]]
 
 ### [[Setup|2)-Setup]]
 
