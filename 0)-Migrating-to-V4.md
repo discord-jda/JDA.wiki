@@ -21,7 +21,7 @@ The flag to disable the audio system with `setAudioEnabled(false)` has been remo
 
 The entire `net.dv8tion.jda.webhook` package has been moved to a dedicated library at https://github.com/MinnDevelopment/discord-webhooks
 
-The methods `buildBlocking` and `buildAsync` have been removed as they were already deprecated. To replace `buildBlocking` you should use `awaitReady()` on the `JDA` instance returned by `block()`.
+The methods `buildBlocking` and `buildAsync` have been removed as they were already deprecated. To replace `buildBlocking` you should use `awaitReady()` on the `JDA` instance returned by `build()`.
 
 The overloads for `sendFile` that accepted a `Message` as their last parameter have been removed in favor of `MessageAction.addFile`. For example `sendFile(file, message)` becomes `sendMessage(message).addFile(file)`.
 
