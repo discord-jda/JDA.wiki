@@ -40,6 +40,7 @@ Some classes have been renamed to better represent their meaning.
 A few methods were renamed for better consistency and clarity.
 
 - `JDABuilder.addEventListener` -> `JDABuilder.addEventListeners`
+- `JDABuilder.setGame` -> `JDABuilder.setActivity` (same for `Presence` and `DefaultShardManagerBuilder`)
 - `Invite.getURL` -> `Invite.getUrl`
 - `JDA.getPing` -> `JDA.getGatewayPing`
 - `JDA.getWebhookById` -> `JDA.retrieveWebhookById`
