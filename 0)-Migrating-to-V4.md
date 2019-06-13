@@ -2,6 +2,17 @@
 
 This version includes a number of breaking changes.
 
+## Extensions That Support 4.X
+
+Here is a list of known extensions that support 4.X.
+The ones that are not checked do not support it yet.
+
+- [x] [jda-reactor](https://github.com/MinnDevelopment/jda-reactor)
+- [x] [LavaPlayer](https://github.com/sedmelluq/lavaplayer)
+- [ ] [JDA-Utilities](https://github.com/JDA-Applications/JDA-Utilities)
+- [ ] [jda-nas](https://github.com/sedmelluq/jda-nas)
+- [ ] [JDAction](https://github.com/sedmelluq/jdaction)
+
 ## Package layout changes
 
 Since we removed the client-only features from JDA the package didn't make much sense anymore.
