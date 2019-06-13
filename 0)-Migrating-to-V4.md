@@ -9,7 +9,7 @@ The ones that are not checked do not support it yet. You should check that every
 
 - [x] [jda-reactor](https://github.com/MinnDevelopment/jda-reactor)
 - [x] [LavaPlayer](https://github.com/sedmelluq/lavaplayer)
-- [ ] [Lavalink Client](https://github.com/FredBoat/Lavalink-Client)
+- [ ] [Lavalink Client](https://github.com/FredBoat/Lavalink-Client) (See [#5](https://github.com/FredBoat/Lavalink-Client/pull/5))
 - [ ] [JDA-Utilities](https://github.com/JDA-Applications/JDA-Utilities)
 - [ ] [jda-nas](https://github.com/sedmelluq/jda-nas)
 - [ ] [JDAction](https://github.com/sedmelluq/jdaction)
