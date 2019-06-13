@@ -5,7 +5,7 @@ This version includes a number of breaking changes.
 ## Extensions That Support 4.X
 
 Here is a list of known extensions that support 4.X.
-The ones that are not checked do not support it yet.
+The ones that are not checked do not support it yet. You should check that everything used in your project supports 4.X before starting migration.
 
 - [x] [jda-reactor](https://github.com/MinnDevelopment/jda-reactor)
 - [x] [LavaPlayer](https://github.com/sedmelluq/lavaplayer)
