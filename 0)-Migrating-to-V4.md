@@ -58,9 +58,10 @@ A few methods were renamed for better consistency and clarity.
 - `JDA.getWebhookById` -> `JDA.retrieveWebhookById`
 - `Guild.getWebhooks` -> `Guild.retrieveWebhooks` (same for `TextChannel`)
 - `Guild.getInvites` -> `Guild.retrieveInvites` (same for `GuildChannel`)
-- `MessageChannel.getMessageById` -> `MessageChannel.retrieveMessageById`
 - `Guild.getAuditLogs` -> `Guild.retrieveAuditLogs`
 - `Guild.getBan[ById|List]` -> `Guild.retrieveBan[ById|List]`
+- `Guild.getVanityUrl` -> `Guild.retrieveVanityUrl`
+- `MessageChannel.getMessageById` -> `MessageChannel.retrieveMessageById`
 - `JDA.getApplicationInfo` -> `JDA.retrieveApplicationInfo`
 - `AudioManager.getReceiveHandler` -> `AudioManager.getReceivingHandler`
 - `GuildController.addSingleRoleToMember` -> `Guild.addRoleToMember` (same for `removeSingleRoleFromMember`)
