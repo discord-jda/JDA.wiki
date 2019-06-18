@@ -83,6 +83,6 @@ public class MusicBot extends ListenerAdapter
 
 
 ### More example implementations can be found in existing bots like:
-- Yui by @DV8FromTheWorld [GitHub](/DV8FromTheWorld/Yui) -> [relevant package](/DV8FromTheWorld/Yui/tree/master/src/main/java/net/dv8tion/discord/music)
+- AudioEchoExample [Source](https://github.com/DV8FromTheWorld/JDA/blob/development/src/examples/java/AudioEchoExample.java)
 - Clarity by @jagrosh [GitHub](/jagrosh/MusicBot) [Wiki](/jagrosh/MusicBot/wiki) 
 - FredBoat by @Frederikam [GitHub](/Frederikam/FredBoat) -> [relevant package](/Frederikam/FredBoat/tree/master/FredBoat/src/main/java/fredboat/audio)
