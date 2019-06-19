@@ -129,6 +129,8 @@ public void sendPrivateMessage(User user, String content)
 }
 ```
 
+> Use `submit()` to avoid callback hell.
+
 ## Using `complete()`
 
 The `complete()` operation is simply for your convenience. It will **block** the Thread that you call it on which means it will not be
