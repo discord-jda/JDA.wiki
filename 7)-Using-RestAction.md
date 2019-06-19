@@ -19,7 +19,7 @@ However this only works if you actually tell the `RestAction` to do _something_.
 - [submit()](#using-submit)
     <br>Provides request future to cancel tasks later and avoid callback hell.
 
-__Note__: We recommend using `queue()` when possible as blocking the current Thread can cause downtime and will use more resources.
+__Note__: We recommend using `queue()` or `submit()` when possible as blocking the current Thread can cause downtime and will use more resources.
 
 __JavaDocs__: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/requests/RestAction.html
 
