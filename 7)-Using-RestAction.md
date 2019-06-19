@@ -129,57 +129,6 @@ public void sendPrivateMessage(User user, String content)
 }
 ```
 
-> Use `submit()` to avoid callback hell.
-
-## Using `complete()`
-
-The `complete()` operation is simply for your convenience. It will **block** the Thread that you call it on which means it will not be
-able to continue with other tasks in the meantime.
-<br>If you don't use the return value or don't need the request to be completed before continuing with other operations it is recommended to use `queue()` instead!
-
-### Examples
-```java
-public void setTestingChannel(TextChannel channel)
-{
-    channel.getManager().setName("testing-channel").queue( (v) ->
-        channel.sendMessage("Update Channel").queue( (m) ->
-            m.delete().queueAfter(30, TimeUnit.SECONDS, (t) ->
-                logChannel.sendMessage("Deleted Response in %s", channel).queue()
-            )
-        )
-    );
-}
-
-public void setTestingChannelBlocking(TextChannel channel)
-{
-    channel.getManager().setName("testing-channel").complete();
-    Message m = channel.sendMessage("Update Channel").complete();
-    m.delete().completeAfter(30, TimeUnit.SECONDS);
-    logChannel.sendMessage("Deleted Response in %s", channel).queue();
-    // note how we used queue in the end because we don't need it sequenced anymore.
-}
-```
-> This is called a [callback hell](https://i.imgur.com/6cfYoU3.png)
-```java
-public Message sendAndLog(MessageChannel channel, String message)
-{
-    Message response = channel.sendMessage(message).complete();
-    System.out.printf("Sent Message %s\n", response);
-    return response;
-}
-```
-```java
-public PermissionOverride getOverride(Channel channel, Member member)
-{
-    final PermissionOverride override = channel.getPermissionOverride(member);
-    
-    if (override == null)
-        return channel.createPermissionOverride(member).complete();
-    
-    return override;
-}
-```
-
 ## Using `submit()`
 
 Sometimes execution needs to be cancelled if it isn't required anymore. This can be challenging to do if you use `queue()` or `complete()`.
@@ -256,6 +205,55 @@ public class RateLimitListener extends ListenerAdapter
         // remove this as listener, our task has completed!
         event.getJDA().removeEventListener(this);
     }
+}
+```
+
+## Using `complete()`
+
+The `complete()` operation is simply for your convenience. It will **block** the Thread that you call it on which means it will not be
+able to continue with other tasks in the meantime.
+<br>If you don't use the return value or don't need the request to be completed before continuing with other operations it is recommended to use `queue()` instead!
+
+### Examples
+```java
+public void setTestingChannel(TextChannel channel)
+{
+    channel.getManager().setName("testing-channel").queue( (v) ->
+        channel.sendMessage("Update Channel").queue( (m) ->
+            m.delete().queueAfter(30, TimeUnit.SECONDS, (t) ->
+                logChannel.sendMessage("Deleted Response in %s", channel).queue()
+            )
+        )
+    );
+}
+
+public void setTestingChannelBlocking(TextChannel channel)
+{
+    channel.getManager().setName("testing-channel").complete();
+    Message m = channel.sendMessage("Update Channel").complete();
+    m.delete().completeAfter(30, TimeUnit.SECONDS);
+    logChannel.sendMessage("Deleted Response in %s", channel).queue();
+    // note how we used queue in the end because we don't need it sequenced anymore.
+}
+```
+> This is called a [callback hell](https://i.imgur.com/6cfYoU3.png)
+```java
+public Message sendAndLog(MessageChannel channel, String message)
+{
+    Message response = channel.sendMessage(message).complete();
+    System.out.printf("Sent Message %s\n", response);
+    return response;
+}
+```
+```java
+public PermissionOverride getOverride(Channel channel, Member member)
+{
+    final PermissionOverride override = channel.getPermissionOverride(member);
+    
+    if (override == null)
+        return channel.createPermissionOverride(member).complete();
+    
+    return override;
 }
 ```
 
