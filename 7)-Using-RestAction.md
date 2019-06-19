@@ -14,10 +14,10 @@ However this only works if you actually tell the `RestAction` to do _something_.
     <br>These operations are __asynchronous__ and will not execute within the same Thread.
     <br>This means that you cannot use procedural logic when you use `queue()`, unless you use the callback Consumers.
     <br>Only similar requests are internally executed in sequence such as sending messages in the same channel or adding reactions to the same message.
-- [complete()](#using-complete)
-    <br>This operation will __block__ the current Thread until the request has been finished and will return the response type.
 - [submit()](#using-submit)
     <br>Provides request future to cancel tasks later and avoid callback hell.
+- [complete()](#using-complete)
+    <br>This operation will __block__ the current Thread until the request has been finished and will return the response type.
 
 __Note__: We recommend using `queue()` or `submit()` when possible as blocking the current Thread can cause downtime and will use more resources.
 
