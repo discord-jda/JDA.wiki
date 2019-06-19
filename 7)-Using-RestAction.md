@@ -17,7 +17,7 @@ However this only works if you actually tell the `RestAction` to do _something_.
 - [complete()](#using-complete)
     <br>This operation will __block__ the current Thread until the request has been finished and will return the response type.
 - [submit()](#using-submit)
-    <br>Provides request future to cancel tasks later
+    <br>Provides request future to cancel tasks later and avoid callback hell.
 
 __Note__: We recommend using `queue()` when possible as blocking the current Thread can cause downtime and will use more resources.
 
