@@ -26,7 +26,7 @@
     mainClassName = 'com.example.jda.Bot'
     
     version '1.0'
-    def jdaVersion = '3.8.3_463'
+    def jdaVersion = '3.8.3_464'
     
     sourceCompatibility = targetCompatibility = 1.8
     
