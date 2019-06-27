@@ -55,7 +55,7 @@ To start developing with Netbeans, follow one of the guides below:
         <dependency>
             <groupId>net.dv8tion</groupId>
             <artifactId>JDA</artifactId>
-            <version>3.8.3_462</version>
+            <version>3.8.3_464</version>
         </dependency>
     </dependencies>
     ```
