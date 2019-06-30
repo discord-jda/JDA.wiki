@@ -50,7 +50,7 @@ public class MusicBot extends ListenerAdapter
     public void onGuildMessageReceived(GuildMessageReceivedEvent event) 
     {
         // This makes sure we only execute our code when someone sends a message with "!play"
-        if (!event.getMessage().getRawContent().startsWith("!play")) return;
+        if (!event.getMessage().getContentRaw().startsWith("!play")) return;
         // Now we want to exclude messages from bots since we want to avoid command loops in chat!
         // this will include own messages as well for bot accounts
         // if this is not a bot make sure to check if this message is sent by yourself!
