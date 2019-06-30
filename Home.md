@@ -42,7 +42,7 @@ public class MessageListener extends ListenerAdapter
         }
         else
         {
-            System.out.prinf("[PM] %#s: %s%n", event.getAuthor(), event.getMessage().getContentDisplay());
+            System.out.printf("[PM] %#s: %s%n", event.getAuthor(), event.getMessage().getContentDisplay());
         }
     }
 }
