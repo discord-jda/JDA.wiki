@@ -10,8 +10,8 @@ The ones that are not checked do not support it yet. You should check that every
 - [x] [jda-reactor](https://github.com/MinnDevelopment/jda-reactor)
 - [x] [LavaPlayer](https://github.com/sedmelluq/lavaplayer)
 - [x] [jda-nas](https://github.com/sedmelluq/jda-nas) (since [1.1.0](https://bintray.com/sedmelluq/com.sedmelluq/jda-nas/1.1.0))
+- [x] [JDA-Utilities](https://github.com/JDA-Applications/JDA-Utilities) (since [3.0.1](https://bintray.com/jagrosh/maven/JDA-Utilities/3.0.1))
 - [ ] [Lavalink Client](https://github.com/FredBoat/Lavalink-Client) (See [#5](https://github.com/FredBoat/Lavalink-Client/pull/5))
-- [ ] [JDA-Utilities](https://github.com/JDA-Applications/JDA-Utilities) (See [#87](https://github.com/JDA-Applications/JDA-Utilities/pull/87))
 - [ ] [JDAction](https://github.com/sedmelluq/jdaction)
 
 ## Package layout changes
