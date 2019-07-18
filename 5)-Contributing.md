@@ -68,7 +68,7 @@ Based on the current `upstream/development` changes!
 1. Commit your changes
     
     ```sh
-    $ git commit -m "Updated Copyright in build.gradle"
+    $ git commit -am "Updated Copyright in build.gradle"
     [patch-1 340383d] Updated Copyright in build.gradle
     1 file changed, 1 insertion(+), 1 deletion(-)
     ```
