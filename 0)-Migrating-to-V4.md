@@ -22,7 +22,7 @@ Instead we have merged `core`, `bot`, and `client` into `api`. The new package p
 If you used internal classes they will not be available under this prefix but instead use `net.dv8tion.jda.internal`.
 Something like `net.dv8tion.jda.core.entities.impl` has been moved to `net.dv8tion.jda.internal.entities` since the internal packages only contain implementations anyway.
 
-In the case that `PermissionUtil.checkPermissions` was used in your code, this should be changed to `member.hasPermission(...)`.
+In the case that `PermissionUtil.checkPermissions` was used in your code, this should be changed to `member.hasPermission(...)` or `role.hasPermission(...)`.
 
 ## Removed Features
 
