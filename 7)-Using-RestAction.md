@@ -156,7 +156,13 @@ public void setTestingChannel(TextChannel channel)
     channel.getManager().setName("testing-channel").submit()                   // CompletableFuture<Void>
            .thenCompose((v) -> channel.sendMessage("Update Channel").submit()) // CompletableFuture<Message>
            .thenCompose((m) -> m.delete().submitAfter(30, TimeUnit.SECONDS))   // CompletableFuture<Void>
-           .thenRun(() -> logChannel.sendMessage("Deleted Response in %s", channel).queue());
+           .thenCompose((v) -> logChannel.sendMessage("Deleted Response in %s", channel).submit())
+           .whenComplete((s, error) -> {
+               // this will be called for every termination (success/failure)
+               // if the result is successful the error will be null
+               // otherwise you should handle the error here to prevent it from being eaten and never printed
+               if (error != null) error.printStackTrace();
+           });
 }
 ```
 > Note: submitAfter() only returns CompletableFuture as of JDA v4
