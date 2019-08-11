@@ -1,4 +1,7 @@
 # List of Events
+
+> This list is currently outdated for v4 since some events were changed and I haven't had the time to update it
+
  - [Core Events](#core-events)
    - [JDA Events](#jda-events)
    - [Self Events](#self-events)
