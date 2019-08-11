@@ -132,9 +132,9 @@ public void sendPrivateMessage(User user, String content)
 ## Using `submit()`
 
 Sometimes execution needs to be cancelled if it isn't required anymore. This can be challenging to do if you use `queue()` or `complete()`.
-<br>In `submit()` JDA will provide a `RequestFuture` which allows the cancellation of a request.
+<br>In `submit()` JDA will provide a `CompletableFuture` (aka promise) which allows the cancellation of a request.
 
-If you don't need to use the RequestFuture you may use `queue()` instead!
+If you don't need to use the `CompletableFuture` you may use `queue()` instead!
 
 ### Example
 
@@ -221,6 +221,7 @@ able to continue with other tasks in the meantime.
 <br>If you don't use the return value or don't need the request to be completed before continuing with other operations it is recommended to use `queue()` instead!
 
 ### Examples
+
 ```java
 public void setTestingChannel(TextChannel channel)
 {
@@ -274,7 +275,7 @@ There are three possible ways to plan a RestAction execution
     <br>Blocks and executes on the current Thread, similar to `complete()`!
     Similar to using `Thread.join()` this will block until the action has completed.
 - [[submitAfter(long, TimeUnit), submitAfter(long, TimeUnit, ScheduledExecutorService)|7)-Using-RestAction#example-submitafter]]
-    <br>Creates a `ScheduledFuture<T>` which will hold the response type as its generic value. This means using `get()` on the returned Future will
+    <br>Creates a `DelayedCompletableFuture<T>` which will hold the response type as its generic value. This means using `get()` on the returned Future will
     cause the current thread to block and await the execution of the RestAction and receive the response type.
 - [[queueAfter(long, TimeUnit), queueAfter(long, TimeUnit, Consumer\<T>), queueAfter(long, TimeUnit, Consumer\<T>, Consumer\<Throwable>)|7)-Using-RestAction#example-queueafter]]
     <br>Schedules the RestAction execution to be started after the specified delay, this will not block the thread and handle the execution in the 
@@ -313,11 +314,11 @@ public void remindAlternate(User user, String reminder, long delay, TimeUnit uni
 ### Example `submitAfter`
 
 ```java
-private Map<String, ScheduledFuture<Message>> tasks = new HashMap<>();
+private Map<String, DelayedCompletableFuture<Message>> tasks = new HashMap<>();
 
 public ScheduledFuture<Message> sendWithTask(MessageChannel channel, String message)
 {
-    ScheduledFuture<Message> task = channel.sendMessage(message).submitAfter(5, TimeUnit.SECONDS);
+    DelayedCompletable<Message> task = channel.sendMessage(message).submitAfter(5, TimeUnit.SECONDS);
     return task;
 }
 
@@ -325,8 +326,9 @@ public void doSomething(MessageChannel channel, String message)
 throws Exception
 {
     tasks.add(channel.getId(), sendWithTask(channel, message));
-    for (ScheduledFuture<Message> task : tasks.values())
+    for (DelayedCompletable<Message> task : tasks.values())
     {
+        // non-blocking alternative is `thenAccept`
         System.out.printf("Task completed: %s\n", task.get());
     }
 }
