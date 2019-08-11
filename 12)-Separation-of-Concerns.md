@@ -11,7 +11,7 @@ The managers in JDA are useful to update entities without much complications, yo
 
 ### Updating an Entity
 
-We will make a small example here on how to update the name and the topic of a [TextChannel](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/entities/TextChannel.html).
+We will make a small example here on how to update the name and the topic of a [TextChannel](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/TextChannel.html).
 
 ```java
 public void updateChannel(TextChannel channel) {
@@ -28,16 +28,10 @@ Every manager in JDA is cached for re-use and can be updated for an interval and
 
 [Example-State-Machine](https://gist.github.com/MinnDevelopment/190b79109b17c3bb446eea13be57c43c)
 
-## Moderation
-
-Moderation didn't make much sense to exist in the same managers as you don't update properties but moderate a server/guild.
-For this we added the [GuildController](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/managers/GuildController.html) which is responsible for moderation.
-Use this to do things like banning/kicking or even updating nicknames of members.
-
 ## Exceptions to SoC Pattern
 
 The only exceptions we have are deletion and creation.
-All entities are deleted directly using its delete() method, for instance [Channel.delete()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/entities/Channel.html#delete--).
+All entities are deleted directly using its delete() method, for instance [Channel.delete()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Channel.html#delete()).
 
 You can create copies of entities in the same fashion with one twist. Some `createCopy()` methods allow you to modify the new copy before execution of the **RestAction**
 
