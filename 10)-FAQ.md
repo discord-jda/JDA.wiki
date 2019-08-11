@@ -58,7 +58,7 @@ More information can be found in our README.
 ### How can I change the `Playing...`?
 
 This is called a `Presence`and can be modified either before building JDA or at runtime.
-<br>When building you can do `JDABuilder.setGame(Game.playing("Thrones"))` and later change it using `JDA.getPresence().setGame(...)`.
+<br>When building you can do `JDABuilder.setActivity(Activity.playing("Thrones"))` and later change it using `JDA.getPresence().setActivity(...)`.
 In addition you may change the online status using `setStatus(OnlineStatus.INVISIBLE)` at the aforementioned locations.
 
 This may only be updated **once every 15 seconds** and all other updates will be silently dropped by discord.
@@ -96,7 +96,7 @@ Some very popular implementations are [Log4j 2](https://logging.apache.org/log4j
 
 Since you decided that you want to send a message to a specific channel you should already have either an **ID** or the **NAME and optionally GUILD (ID/NAME)** to locate this channel. Now all you need is access to the JDA instance of your bot session. This can easily be accomplished by passing the JDA instance as a parameter to the constructor of your class ([Example](#example---handling-the-jda-instance)).
 
-With the JDA instance you can easily acquire the specific channel through your means. One example is the [getTextChannelById(id) method](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getTextChannelById-long-) and the other is the [getTextChannelsByName(name, true) method](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getTextChannelsByName-java.lang.String-boolean-). Note that names might not be unique to one channel (example "general") so the `getTextChannelsByName(...)` method returns a `List<TextChannel>` containing **all** matches for that specific name. If you desire a specific guild you can filter by first getting the guild via either [getGuildById(guildId)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getGuildById-long-) or [getGuildsByName(guildName, true)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getGuildsByName-java.lang.String-boolean-) and calling the same methods on the guilds rather than the JDA instance. It is not recommended to keep a reference to a Guild stored for long as the JDA cache might stop updating the specific instance in favor of a new one later on (for example when reconnecting).
+With the JDA instance you can easily acquire the specific channel through your means. One example is the [getTextChannelById(id) method](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/core/JDA.html#getTextChannelById-long-) and the other is the [getTextChannelsByName(name, true) method](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDA.html#getTextChannelsByName(java.lang.String-boolean)). Note that names might not be unique to one channel (example "general") so the `getTextChannelsByName(...)` method returns a `List<TextChannel>` containing **all** matches for that specific name. If you desire a specific guild you can filter by first getting the guild via either [getGuildById(guildId)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDA.html#getGuildById(long)) or [getGuildsByName(guildName, true)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDA.html#getGuildsByName(java.lang.String-boolean)) and calling the same methods on the guilds rather than the JDA instance. It is not recommended to keep a reference to a Guild stored for long as the JDA cache might stop updating the specific instance in favor of a new one later on (for example when reconnecting).
 
 #### Example - Handling the JDA instance
 
@@ -143,7 +143,7 @@ public static void main(String[] args) {
 
 Since JDA is event based you can implement a [finite state machine](https://en.wikipedia.org/wiki/Finite-state_machine).
 
-[Example Gist](https://gist.github.com/MinnDevelopment/83086d2086ed61debb5143a298fa3feb)
+[See my stackoverflow anser](https://stackoverflow.com/questions/54491660/how-to-make-a-discord-bot-wait-for-a-specific-user-to-send-a-message-with-jda/54492973#54492973)
 
 ### How can I find out which RestAction causes an ErrorResponseException?
 
