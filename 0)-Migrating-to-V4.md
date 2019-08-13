@@ -11,7 +11,7 @@ The ones that are not checked do not support it yet. You should check that every
 - [x] [LavaPlayer](https://github.com/sedmelluq/lavaplayer)
 - [x] [jda-nas](https://github.com/sedmelluq/jda-nas) (since [1.1.0](https://bintray.com/sedmelluq/com.sedmelluq/jda-nas/1.1.0))
 - [x] [JDA-Utilities](https://github.com/JDA-Applications/JDA-Utilities) (since [3.0.1](https://bintray.com/jagrosh/maven/JDA-Utilities/3.0.1))
-- [ ] [Lavalink Client](https://github.com/FredBoat/Lavalink-Client) (Since [4.0](https://github.com/FredBoat/Lavalink-Client/tree/4.0))
+- [x] [Lavalink Client](https://github.com/FredBoat/Lavalink-Client) (Since [4.0](https://github.com/FredBoat/Lavalink-Client/tree/4.0))
 - [ ] [JDAction](https://github.com/sedmelluq/jdaction)
 
 ## Package layout changes
