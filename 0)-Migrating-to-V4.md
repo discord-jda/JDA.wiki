@@ -67,6 +67,7 @@ A few methods were renamed for better consistency and clarity.
 - `GuildController.addSingleRoleToMember` -> `Guild.addRoleToMember` (same for `removeSingleRoleFromMember`)
 - `GuildMemberNickChangeEvent.getPrevNick` -> `GuildMemberUpdateNicknameEvent.getOldNickname`
 - `GuildMemberNickChangeEvent.getNewNick` -> `GuildMemberUpdateNicknameEvent.getNewNickname`
+- `ISnowflake.getCreationTime` -> `ISnowflake.getTimeCreated`
 
 ## Changed Functionality
 
