@@ -70,7 +70,7 @@ Those emotes are not just a plain Unicode character, but rather their own entity
 
 To make this distinction more clear, we refer to the standard (Unicode) emotes as "Emoji" and the Discord entities as "Emotes" in JDA.
 
-Methods like `addReaction()` also have different parameters depending on whether the reaction is an Emoji ([`addReaction(String)`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#addReaction%28java.lang.String%29) or an Emote ([`addReaction(Emote)`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#addReaction(net.dv8tion.jda.api.entities.Emote)).
+Methods like `addReaction()` also have different parameters depending on whether the reaction is an Emoji ( [`addReaction(String)`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#addReaction%28java.lang.String%29) ) or an Emote ( [`addReaction(Emote)`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#addReaction(net.dv8tion.jda.api.entities.Emote)) ).
 
 To get the Unicode char(s) of some Emoji, you can either use a 3rd party library or just look them up online.
 You can add reactions with 3 different formats:
