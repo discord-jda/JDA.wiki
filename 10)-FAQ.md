@@ -85,8 +85,8 @@ message.addReaction("U+1F602").queue();
 ```
 
 - Custom Emote (`name:id`)
-- Unicode escape as UTF16 characters (`\uXXXX\uXXXX`)
-- Codepoint Notation as UTF32 characters (`U+XXXXXXXXU+XXXXXXXX`)
+- Unicode escape as UTF-16 characters (`\uXXXX\uXXXX`)
+- Codepoint Notation as UTF-32 characters (`U+XXXXXXXXU+XXXXXXXX`)
 
 ### Why is there a warning from SLF4J when starting up?
 
