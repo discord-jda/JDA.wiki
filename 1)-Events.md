@@ -48,7 +48,7 @@ For convenience, we also included the class _ListenerAdapter_, which comes with 
 public class Test implements EventListener
 {
     @Override
-    public void onEvent(Event event)
+    public void onEvent(GenericEvent event)
     {
         if(event instanceof MessageReceivedEvent)
             System.out.println(event.getMessage().getContentDisplay());
