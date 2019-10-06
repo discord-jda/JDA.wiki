@@ -50,7 +50,7 @@
     
     [ ![Download](https://api.bintray.com/packages/dv8fromtheworld/maven/JDA/images/download.svg) ](https://bintray.com/dv8fromtheworld/maven/JDA/_latestVersion)
 
-3. Create [`JDABuilder`](/DV8FromTheWorld/JDA/tree/master/src/main/java/net/dv8tion/jda/core/JDABuilder.java) instance with token
+3. Create [`JDABuilder`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html) instance with token
 4. Build JDA using `JDABuilder.build()`
     
     ```java
