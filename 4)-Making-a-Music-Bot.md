@@ -41,7 +41,7 @@ public class MusicBot extends ListenerAdapter
     throws IllegalArgumentException, LoginException, RateLimitedException
     {
         new JDABuilder(args[0]) // Use token provided as JVM argument
-            .addEventListener(new MusicBot()) // Register new MusicBot instance as EventListener
+            .addEventListeners(new MusicBot()) // Register new MusicBot instance as EventListener
             .build(); // Build JDA - connect to discord
     }
 
