@@ -130,8 +130,8 @@ Once you have this structure you have two choices of passing the JDA instance:
 ```java
 public static void main(String[] args) {
     new JDABuilder(TOKEN)
-        .addEventListener(listener) // some other listeners/settings
-        .addEventListener(new ListenerAdapter() {
+        .addEventListeners(listener) // some other listeners/settings
+        .addEventListeners(new ListenerAdapter() {
             @Override public void onReady(ReadyEvent event) {
                 new EventChannel(event.getJDA()).start(); // starts your channel with the ready event
             }
@@ -144,7 +144,7 @@ public static void main(String[] args) {
 ```java
 public static void main(String[] args) {
     JDA api = new JDABuilder(TOKEN)
-        .addEventListener(listener) // some other listeners/settings
+        .addEventListeners(listener) // some other listeners/settings
         .build();
     new EventChannel(api.awaitReady()).start();
 }
