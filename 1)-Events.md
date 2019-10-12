@@ -6,7 +6,7 @@ To register your listener, we currently have 2 Systems. Annotated Listeners _(An
 
 To switch between them, you can either use `JDABuilder#setEventManager(new AnnotatedEventManager())`, or `JDA#setEventManager(new MyEventManager())`.
 
-After that, you just need to call `JDABuilder#addEventListener(Object...)` or `JDA#addEventListener(Object...)` with your Listener implementation.
+After that, you just need to call `JDABuilder#addEventListeners(Object...)` or `JDA#addEventListeners(Object...)` with your Listener implementation.
 
 ### Using JDABuilder
 
@@ -18,7 +18,7 @@ public class Launcher
     throws LoginException, InterruptedException
     {
         JDA api = new JDABuilder(arguments[0])
-                      .addEventListener(new PingPongBot())
+                      .addEventListeners(new PingPongBot())
                       .build().awaitReady();
     }
 }
@@ -32,7 +32,7 @@ public class MyListeners
 {
     public static void registerPingPongListener(JDA api)
     {
-        api.addEventListener(new PingPongBot());
+        api.addEventListeners(new PingPongBot());
     }
 }
 ```
@@ -80,7 +80,7 @@ public class Test
     {
         new JDABuilder(TOKEN)
             .setEventManager(new AnnotatedEventManager())
-            .addEventListener(new Test())
+            .addEventListeners(new Test())
             .build();
     }
 
