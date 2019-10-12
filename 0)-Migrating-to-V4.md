@@ -65,6 +65,7 @@ A few methods were renamed for better consistency and clarity.
 - `JDA.getApplicationInfo` -> `JDA.retrieveApplicationInfo`
 - `AudioManager.getReceiveHandler` -> `AudioManager.getReceivingHandler`
 - `GuildController.addSingleRoleToMember` -> `Guild.addRoleToMember` (same for `removeSingleRoleFromMember`)
+- `GuildController.setNickname` -> `Guild.modifyNickname`
 - `GuildMemberNickChangeEvent.getPrevNick` -> `GuildMemberUpdateNicknameEvent.getOldNickname`
 - `GuildMemberNickChangeEvent.getNewNick` -> `GuildMemberUpdateNicknameEvent.getNewNickname`
 - `ISnowflake.getCreationTime` -> `ISnowflake.getTimeCreated`
