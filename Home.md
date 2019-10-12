@@ -10,7 +10,7 @@ public class ReadyListener implements EventListener
     throws LoginException
     {
         JDA jda = new JDABuilder(args[0])
-            .addEventListener(new ReadyListener()).build();
+            .addEventListeners(new ReadyListener()).build();
     }
 
     @Override
@@ -29,7 +29,7 @@ public class MessageListener extends ListenerAdapter
     throws LoginException
     {
         JDA jda = new JDABuilder(args[0]).build();
-        jda.addEventListener(new MessageListener());
+        jda.addEventListeners(new MessageListener());
     }
 
     @Override
