@@ -50,7 +50,7 @@
 
 ![final](https://i.imgur.com/sTeHgZc.png)
 
->Note: You have to use `JDABuilder.addEventListener(new Bot())` for events to work<br>
+>Note: You have to use `JDABuilder.addEventListeners(new Bot())` for events to work<br>
 >Note: Instead of `buildAsync()` you should now use `build()`
 
 14. To build your finished project simply use the `shadowJar` task in your gradle tool window on right hand side of your editor.
