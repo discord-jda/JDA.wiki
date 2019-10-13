@@ -14,6 +14,7 @@
 - [How can I wait for a user response?](#how-can-i-wait-for-a-user-response)
 - [How can I find out which RestAction causes an ErrorResponseException?](#how-can-i-find-out-which-restaction-causes-an-errorresponseexception)
 - [How do I test other builds?](#how-do-i-test-other-builds)
+- [How can I reduce the jar size of my bot?](#how-can-i-reduce-the-jar-size-of-my-bot)
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
 
@@ -207,3 +208,20 @@ dependencies {
     <version>VERSION</version>
 </dependency>
 ```
+
+### How can I reduce the jar size of my bot?
+
+To reduce the jar size of your bot you can either use maven or gradle. Here I will explain how to do it with gradle, the maven process is very similar.
+
+1. Exclude OPUS natives if you don't need encoding/decoding of audio (With LavaPlayer you don't need these natives)
+    ```gradle
+    compile("net.dv8tion:JDA:$VERSION") {
+        exclude module: "opus-java"
+    }
+    ```
+    > For kotlin-dsl use `exclude(module="opus-java")`
+
+2. Minimize your Jar with the Shadow Plugin
+    ```gradle
+    shadowJar { minimize() }
+    ```
