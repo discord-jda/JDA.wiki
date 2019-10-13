@@ -8,7 +8,7 @@
 - [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
 - [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
-- [Can't get emoji from message](#cant-get-emoji-from-message]
+- [Can't get emoji from message](#cant-get-emoji-from-message)
 - [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
