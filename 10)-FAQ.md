@@ -211,7 +211,7 @@ dependencies {
 
 ### How can I reduce the jar size of my bot?
 
-To reduce the jar size of your bot you can either use maven or gradle. Alternatively use the minimized jar from the download server with the name `JDA-%VERSION$-withDependencies-min.jar`
+To reduce the jar size of your bot you can either use maven or gradle. Alternatively use the minimized jar from the download server with the name `JDA-%VERSION%-withDependencies-min.jar`
 
 #### Using Gradle
 
