@@ -211,7 +211,9 @@ dependencies {
 
 ### How can I reduce the jar size of my bot?
 
-To reduce the jar size of your bot you can either use maven or gradle. Here I will explain how to do it with gradle, the maven process is very similar.
+To reduce the jar size of your bot you can either use maven or gradle. Alternatively use the minimized jar from the download server with the name `JDA-%VERSION$-withDependencies-min.jar`
+
+#### Using Gradle
 
 1. Exclude OPUS natives if you don't need encoding/decoding of audio (With LavaPlayer you don't need these natives)
     ```gradle
@@ -224,4 +226,41 @@ To reduce the jar size of your bot you can either use maven or gradle. Here I wi
 2. Minimize your Jar with the Shadow Plugin
     ```gradle
     shadowJar { minimize() }
+    ```
+
+#### Using Maven
+
+1. Exclude OPUS natives if you don't need encoding/decoding of audio (With LavaPlayer you don't need these natives)
+    ```xml
+    <dependency>
+        <groupId>net.dv8tion</groupId>
+        <artifactId>JDA</artifactId>
+        <version>$VERSION</version>
+        <exclusions>
+            <exclusion>
+                <groupId>club.minnced</groupId>
+                <artifactId>opus-java</artifactId>
+            </exclusion>
+        </exclusions>
+    </dependency>
+    ```
+
+2. Minimize your Jar using the shade plugin
+    ```xml
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.2.1</version>
+        <configuration>
+            <minimizeJar>true</minimizeJar>
+        </configuration>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+          </execution>
+        </executions>
+    </plugin>
     ```
