@@ -8,6 +8,7 @@
 - [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
 - [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
+- [Can't get emoji from message](#cant-get-emoji-from-message]
 - [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
@@ -73,6 +74,12 @@ Things that contribute to the WebSocket RateLimit include:
 ### I can't get the previous message content from delete/update
 
 When discord emits a `message_delete` or `message_update` they only provide the new content of the message. Since JDA does not keep a cache of messages it is unable to provide the previous content. Instead you will have to track content of messages yourself.
+
+### Can't get emoji from message
+
+Methods such as [`Message.getEmotes()`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#getEmotes()) and [`Message.getEmotesBag()`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#getEmotesBag()) only include custom emoji which have to be uploaded to a guild by a moderator. Unicode emoji such as 👍 are not included and require using a 3rd party library to be located in a string. You can use [emoji-java](https://github.com/vdurmont/emoji-java) to extract unicode emoji from a message.
+
+An example use-case including a code sample can be found in my answer to a related question on StackOverflow: https://stackoverflow.com/a/58353912/10630900
 
 ### Preventing use of complete() in callback threads
 
