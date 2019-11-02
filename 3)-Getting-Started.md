@@ -56,7 +56,7 @@
     ```java
     public static void main(String[] arguments) throws Exception
     {
-        JDA api = new JDABuilder("[REDACTED]").build();
+        JDA api = new JDABuilder(BOT_TOKEN).build();
     }
     ```
 
