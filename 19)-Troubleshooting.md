@@ -2,6 +2,7 @@
 
 ## Table of Contents
 
+- [Shutdown but the process doesn't exit](#shutdown-but-the-process-doesnt-exit)
 - [Nothing happens when using X](#nothing-happens-when-using-x)
 - [RestAction queue returned failure](#restaction-queue-returned-failure)
 - [My event listener code is not executed](#my-event-listener-code-is-not-executed)
@@ -14,6 +15,16 @@
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
 
 -----------------
+
+### Shutdown but the process doesn't exit
+
+When you call `JDA.shutdown()` or `JDA.shutdownNow()` the JDA instance will stop all of its threads. However, if HTTP/2 was used by the `OkHttpClient` instance it will keep the JVM running due to a timeout thread for http connections. This can be terminated by shutting it down manually:
+
+```java
+OkHttpClient client = jda.getHttpClient();
+client.connectionPool().evictAll();
+client.dispatcher().executorService().shutdown();
+```
 
 ### Nothing happens when using X
 
