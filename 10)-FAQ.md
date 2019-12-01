@@ -264,3 +264,17 @@ To reduce the jar size of your bot you can either use maven or gradle. Alternati
         </executions>
     </plugin>
     ```
+
+<!--
+
+### How can I reduce the memory footprint of my bot?
+
+1. Disable cache flags with `JDABuilder#setDisabledCacheFlags(EnumSet)`
+    This will disable certain cached entities such as presences of users.
+
+2. Enable lazy loading with `JDABuilder#setChunkingFilter(ChunkingFilter)`
+    This will only load members who actively participate in servers and not wait for users to load on startup.
+
+3. Disable Guild Subscriptions `JDABuilder#setGuildSubscriptionsEnabled(false)`
+    This will disable the user cache altogether and disable events related to the user cache.
+-->
