@@ -271,10 +271,10 @@ To reduce the jar size of your bot you can either use maven or gradle. Alternati
 The default behavior of JDA is to cache everything except for messages. However, the library user can choose to disable some parts of the cache to decrease the memory impact of the bot process in exchange for less context and possibly more garbage accumulation:
 
 1. Disable cache flags with `JDABuilder#setDisabledCacheFlags(EnumSet)`
-    This will disable certain cached entities such as the presences (activities) of users.
+    <br>This will disable certain cached entities such as the presences (activities) of users.
 
 2. Enable lazy loading with `JDABuilder#setChunkingFilter(ChunkingFilter)`
-    This will only load members who actively participate in servers and not wait for users to load on startup.
+    <br>This will only load members who actively participate in servers and not wait for users to load on startup.
 
 3. Disable Guild Subscriptions `JDABuilder#setGuildSubscriptionsEnabled(false)`
-    This will disable the user cache altogether and disable events related to the user cache.
+    <br>This will disable the user cache altogether and disable events related to the user cache.
