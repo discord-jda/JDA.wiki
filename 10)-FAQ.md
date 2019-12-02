@@ -268,6 +268,8 @@ To reduce the jar size of your bot you can either use maven or gradle. Alternati
 
 ### How can I reduce the memory footprint of my bot?
 
+The default behavior of JDA is to cache everything except for messages. However, the library user can choose to disable some parts of the cache to decrease the memory impact of the bot process in exchange for less context and possibly more garbage accumulation:
+
 1. Disable cache flags with `JDABuilder#setDisabledCacheFlags(EnumSet)`
     This will disable certain cached entities such as the presences (activities) of users.
 
