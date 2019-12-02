@@ -278,3 +278,8 @@ The default behavior of JDA is to cache everything except for messages. However,
 
 3. Disable Guild Subscriptions `JDABuilder#setGuildSubscriptionsEnabled(false)`
     <br>This will disable the user cache altogether and disable events related to the user cache.
+
+4. Change the threading configuration with the pool setters:
+    1. `JDABuilder#setCallbackPool(ExecutorService)`
+    2. `JDABuilder#setGatewayPool(ScheduledExecutorService)`
+    3. `JDABuilder#setRateLimitPool(ScheduledExecutorService)`
