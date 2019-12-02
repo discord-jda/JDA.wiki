@@ -15,6 +15,7 @@
 - [How can I find out which RestAction causes an ErrorResponseException?](#how-can-i-find-out-which-restaction-causes-an-errorresponseexception)
 - [How do I test other builds?](#how-do-i-test-other-builds)
 - [How can I reduce the jar size of my bot?](#how-can-i-reduce-the-jar-size-of-my-bot)
+- [How can I reduce the memory footprint of my bot?](#how-can-i-reduce-the-memory-footprint-of-my-bot)
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
 
