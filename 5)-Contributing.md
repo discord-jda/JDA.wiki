@@ -33,6 +33,11 @@
 5. Create branch based on `upstream/development`
     
     ```sh
+    $ git fetch upstream development
+    From https://github.com/DV8FromTheWorld/JDA
+     * branch              development -> FETCH_HEAD
+     * [new branch]        development -> upstream/development
+
     $ git checkout -b patch-1 upstream/development
     Switched to a new branch 'upstream/development'
     ```
