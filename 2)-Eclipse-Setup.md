@@ -57,7 +57,7 @@ To start developing with Eclipse, follow one of the guides below:
 9. Adjust the version of JDA you want to use (see dependencies-section of file) and fill in your Main-Class as soon as you have one (the one containing your `public static void main(String[] args)` method)
 10. Save the file and do the following: *Right click your project > Gradle > Refresh All*
 11. Once all of the dependencies have been downloaded, create your desired packages/classes in `src/main/java` and start coding!
-12. To build your project you can run `gradlew shadowJar` in a terminal of your project root and it will produce a jar filled with your compiled code and JDA included in a single jar file!
+12. To build your project you can run `gradlew shadowJar` in a terminal of your project root and it will produce a jar filled with your compiled code and JDA included in a single jar file! The jar can be found in `build/libs`
 
 ***
 #### Maven Setup
