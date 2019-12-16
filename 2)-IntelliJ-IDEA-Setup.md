@@ -1,5 +1,11 @@
 # IntelliJ IDEA Setup
 
+## Older versions of IntelliJ IDEA
+
+This describes the changes for older versions of IntelliJ IDEA
+<details>
+  <summary>Click to expand</summary>
+
 1. Open the Project view
 2. Create a new Project
 
@@ -14,9 +20,28 @@
 6. Check `Use auto-import` and click `Next` > `Finish`
 
     ![settings](https://i.imgur.com/ANSIjtw.png)
-7. Let intellij index your project.
-8. Open `build.gradle`
-9. Populate the build file with the following
+7. Continue with step 5 of the tutorial for newer IntelliJ IDEA versions
+</details>
+
+## For newer versions of IntelliJ IDEA
+
+1. Navigate to "New Project" from any view
+2. Select Gradle -> Java as the type of Project and make sure the correct JDK is selected (Java8 or higher)
+
+    ![new_project](https://i.imgur.com/cEOAzz2.png)
+3. Provide a title for your project and define your GroupId and optionally the ArtifactId and initial Version in the "Artifact Coordinates" subsection
+
+    ![artifact_setup](https://i.imgur.com/Vn1Ocm1.png)
+4. Optionally enable Auto-Importing of the gradle file in the Gradle Settings
+
+    ![gradle_settings](https://i.imgur.com/a99Nj1G.png)
+    ![auto_import](https://i.imgur.com/sT6sZof.png)
+
+> Note: this is also the place where you could switch the runner for your project (By default, Gradle is used to run your application and tests)
+
+5. Let intellij index your project.
+6. Open `build.gradle`
+7. Populate the build file with the following
     ```gradle
     plugins {
         id'application'
@@ -43,16 +68,16 @@
 > Note: Replace the `jdaVersion` with the one mentioned [here](https://github.com/DV8FromTheWorld/JDA/releases/latest)<br>
 > Replace the `mainClassName` value with the path to your main class later on! 
 
-10. Setup a source folder as `src/main/java`
-11. Create your group package. Example: `me.name.bot`
-12. Make your main class. Example: `Bot.java`
-13. Configure the `mainClassName` value in the `build.gradle` to your class. Example: `me.name.bot.Bot`
+8. Setup a source folder as `src/main/java`
+9. Create your group package. Example: `me.name.bot`
+10. Make your main class. Example: `Bot.java`
+11. Configure the `mainClassName` value in the `build.gradle` to your class. Example: `me.name.bot.Bot`
 
 ![final](https://i.imgur.com/sTeHgZc.png)
 
 >Note: You have to use `JDABuilder.addEventListeners(new Bot())` for events to work<br>
 >Note: Instead of `buildAsync()` you should now use `build()`
 
-14. To build your finished project simply use the `shadowJar` task in your gradle tool window on right hand side of your editor.
+12. To build your finished project simply use the `shadowJar` task in your gradle tool window on right hand side of your editor.
     > You can also run your project with the `run` gradle task!
-15. Continue with [[Getting Started|3)-Getting-Started]]
+13. Continue with [[Getting Started|3)-Getting-Started]]
