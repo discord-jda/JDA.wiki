@@ -51,7 +51,7 @@ This describes the changes for older versions of IntelliJ IDEA
     mainClassName = 'com.example.jda.Bot'
     
     version '1.0'
-    def jdaVersion = '3.8.3_464'
+    def jdaVersion = 'JDA_VERSION_HERE'
     
     sourceCompatibility = targetCompatibility = 1.8
     
@@ -65,7 +65,7 @@ This describes the changes for older versions of IntelliJ IDEA
     
     compileJava.options.encoding = 'UTF-8'
     ```
-> Note: Replace the `jdaVersion` with the one mentioned [here](https://github.com/DV8FromTheWorld/JDA/releases/latest)<br>
+> Note: Replace the `JDA_VERSION_HERE` with the one mentioned [here (release)](https://github.com/DV8FromTheWorld/JDA/releases/latest) or with the latest build [here](https://ci.dv8tion.net/job/JDA/lastSuccessfulBuild/)<br>
 > Replace the `mainClassName` value with the path to your main class later on! 
 
 8. Setup a source folder as `src/main/java`
@@ -73,10 +73,9 @@ This describes the changes for older versions of IntelliJ IDEA
 10. Make your main class. Example: `Bot.java`
 11. Configure the `mainClassName` value in the `build.gradle` to your class. Example: `me.name.bot.Bot`
 
-![final](https://i.imgur.com/sTeHgZc.png)
+![final](https://i.imgur.com/syl7UxL.png)
 
->Note: You have to use `JDABuilder.addEventListeners(new Bot())` for events to work<br>
->Note: Instead of `buildAsync()` you should now use `build()`
+>Note: You have to use `JDABuilder#addEventListeners(new Bot())` for events to work
 
 12. To build your finished project simply use the `shadowJar` task in your gradle tool window on right hand side of your editor.
     > You can also run your project with the `run` gradle task!
