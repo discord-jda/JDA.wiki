@@ -68,7 +68,7 @@ This describes the changes for older versions of IntelliJ IDEA
 > Note: Replace the `JDA_VERSION_HERE` with the one mentioned [here (release)](https://github.com/DV8FromTheWorld/JDA/releases/latest) or with the latest build [here](https://ci.dv8tion.net/job/JDA/lastSuccessfulBuild/)<br>
 > Replace the `mainClassName` value with the path to your main class later on! 
 
-8. Setup a source folder as `src/main/java`
+8. If IntelliJ IDEA didn't already do so automatically, set up a source folder as `src/main/java`
 9. Create your group package. Example: `me.name.bot`
 10. Make your main class. Example: `Bot.java`
 11. Configure the `mainClassName` value in the `build.gradle` to your class. Example: `me.name.bot.Bot`
