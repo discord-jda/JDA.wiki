@@ -39,7 +39,7 @@ public class MyListeners
 
 ## Using the Interfaced System (default)
 
-When using the interfaced system (default), your Listener(s) have to implement the Interface _EventListener_, which only has a single function to implement: `public void onEvent(Event event)`.
+When using the interfaced system (default), your Listener(s) have to implement the Interface _EventListener_, which only has a single function to implement: `public void onEvent(GenericEvent event)`.
 
 For convenience, we also included the class _ListenerAdapter_, which comes with a wide set of predefined functions targeted at specific event-types.
 
