@@ -165,7 +165,7 @@ public void setTestingChannel(TextChannel channel)
            });
 }
 ```
-> Note: submitAfter() only returns CompletableFuture as of JDA v4
+> Note: You can do the same with [`RestAction#flatMap`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/RestAction.html#flatMap(java.util.function.Function)) in 4.1.1
 
 ```java
 public class RateLimitListener extends ListenerAdapter
