@@ -21,6 +21,15 @@ However this only works if you actually tell the `RestAction` to do _something_.
 
 __Note__: We recommend using `queue()` or `submit()` when possible as blocking the current Thread can cause downtime and will use more resources.
 
+Since **4.1.1** you can use a few RestAction operators to avoid callback hell with queue:
+
+- [`map`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/RestAction.html#map%28java.util.function.Function%29)
+    Convert the result of the `RestAction` to a different value
+- [`flatMap`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/RestAction.html#flatMap%28java.util.function.Function%29)
+    Chain another `RestAction` on the result
+- [`delay`](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/RestAction.html#delay%28java.time.Duration%29)
+    Delay the element of the previous step
+
 __JavaDocs__: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/RestAction.html
 
 ### AuditLog Reasons
