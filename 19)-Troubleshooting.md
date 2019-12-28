@@ -11,7 +11,7 @@
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
 - [Can't get emoji from message](#cant-get-emoji-from-message)
 - [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
-- [NoClassDefFoundError or ClassNotFoundException on startup]()
+- [NoClassDefFoundError or ClassNotFoundException on startup](#noclassdeffounderror-or-classnotfoundexception-on-startup)
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
 
