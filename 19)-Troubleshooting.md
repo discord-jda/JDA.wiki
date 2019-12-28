@@ -11,6 +11,7 @@
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
 - [Can't get emoji from message](#cant-get-emoji-from-message)
 - [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
+- [NoClassDefFoundError or ClassNotFoundException on startup]()
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
 
@@ -117,3 +118,16 @@ Since we decided to use a single-thread pool (1) we only have one thread to exec
 This thread is used by the first callback (2) and cannot be used for the second callback (3).
 
 Due to this reason we simply don't allow using `complete()` in any callback threads at all. If you use callbacks you should use `queue()`.
+
+### NoClassDefFoundError or ClassNotFoundException on startup
+
+An error like `java.lang.NoClassDefFoundError: net/dv8tion/jda/api/JDABuilder` or similar means you are not including your dependencies or transitive dependencies in the archive.
+
+1. Gradle
+    With gradle this can be fixed by using the [shadow plugin](https://github.com/johnrengelman/shadow) and building your jar with `shadowJar` instead. The jar will then be present in the `build/libs` directory with a name like `example-1.0-all.jar`
+
+2. Maven
+    With maven you need the [shade plugin](https://maven.apache.org/plugins/maven-shade-plugin/) in your pom to add dependencies to your package task. You can see the shade plugin being applied in this [example pom.xml](https://gist.github.com/MinnDevelopment/5d8c5965043bbe5315d47b690cd7a4d9)
+
+3. Jar
+    You need to use the `-withDependencies.jar` rather than the normal one.
