@@ -156,7 +156,9 @@ public static void main(String[] args) {
 
 Since JDA is event based you can implement a [finite state machine](https://en.wikipedia.org/wiki/Finite-state_machine).
 
-See my stackoverflow answers: [1](https://stackoverflow.com/questions/54491660/how-to-make-a-discord-bot-wait-for-a-specific-user-to-send-a-message-with-jda/54492973#54492973) [2](https://stackoverflow.com/questions/56692854/repetitive-consumer-for-loop)
+See my stackoverflow answers: 
+- [How to make a Discord Bot wait for a specific user to send a message with JDA?](https://stackoverflow.com/questions/54491660/how-to-make-a-discord-bot-wait-for-a-specific-user-to-send-a-message-with-jda/54492973#54492973)
+- [Repetitive Consumer For Loop](https://stackoverflow.com/questions/56692854/repetitive-consumer-for-loop)
 
 ### How can I find out which RestAction causes an ErrorResponseException?
 
