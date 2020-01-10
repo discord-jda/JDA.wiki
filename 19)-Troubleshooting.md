@@ -12,6 +12,7 @@
 - [Can't get emoji from message](#cant-get-emoji-from-message)
 - [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
 - [NoClassDefFoundError or ClassNotFoundException on startup](#noclassdeffounderror-or-classnotfoundexception-on-startup)
+- [Encountered 429 or Encountered global rate limit]()
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
 
@@ -131,3 +132,9 @@ An error like `java.lang.NoClassDefFoundError: net/dv8tion/jda/api/JDABuilder` o
 
 3. Jar
     <br>You need to use the `-withDependencies.jar` rather than the normal one.
+
+### Encountered 429 or Encountered global rate limit
+
+When the internal jda rate-limiter fails to predict a rate limit bucket the HTTP response is `429: TOO MANY REQUESTS`. This means the request has to be retried. If you see this a lot (many times per minute), then JDA might have an issue with the rate limit handling of that route. If you use `setRelativeRateLimit(false)` it could also mean that your clock is not properly synchronizing with NTP.
+
+Encountering the global rate-limit is something JDA cannot predict or prevent. This rate-limit implies you sent too many requests in total across all routes. Discord limits how much HTTP traffic a client is allowed to do and will tell us to limit all requests for a specified time interval. You should avoid hitting this too often.
