@@ -39,6 +39,7 @@ GenericEvent
 ├── PrivateChannelCreateEvent
 ├── PrivateChannelDeleteEvent
 ├── UnavailableGuildJoinedEvent
+├── UnavailableGuildLeaveEvent
 └── UpdateEvent
 </pre>
 
@@ -166,7 +167,7 @@ GenericGuildEvent
         └── GuildVoiceMoveEvent
 </pre>
 
-- **UnavailableGuildJoinedEvent** is a special event and does not extend `GenericGuildEvent`!
+- **UnavailableGuildJoinedEvent** and **UnavailableGuildLeaveEvent** are special events and do not extend `GenericGuildEvent`!
 
 ## Channel Events
 
