@@ -115,6 +115,9 @@ GenericGuildEvent
 ├── GuildLeaveEvent
 ├── GuildBanEvent
 ├── GuildUnbanEvent
+├── GenericGuildInviteEvent
+│   ├── GuildInviteCreateEvent
+│   └── GuildInviteDeleteEvent
 ├── GenericGuildMessageEvent
 │   ├── GuildMessageDeleteEvent
 │   ├── GuildMessageEmbedEvent
