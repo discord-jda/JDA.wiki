@@ -41,7 +41,7 @@ In discord api terminology a "Guild" is often used to refer to discord servers w
 ```java
 public static void main(String[] args) throws Exception
 {
-    new JDABuilder(THE_TOKEN).build();
+    JDABuilder.createDefault(THE_TOKEN).build();
 }
 ```
 
@@ -131,7 +131,7 @@ Once you have this structure you have two choices of passing the JDA instance:
 
 ```java
 public static void main(String[] args) {
-    new JDABuilder(TOKEN)
+    JDABuilder.createDefault(TOKEN)
         .addEventListeners(listener) // some other listeners/settings
         .addEventListeners(new ListenerAdapter() {
             @Override public void onReady(ReadyEvent event) {
@@ -145,7 +145,7 @@ public static void main(String[] args) {
 
 ```java
 public static void main(String[] args) {
-    JDA api = new JDABuilder(TOKEN)
+    JDA api = JDABuilder.createDefault(TOKEN)
         .addEventListeners(listener) // some other listeners/settings
         .build();
     new EventChannel(api.awaitReady()).start();
