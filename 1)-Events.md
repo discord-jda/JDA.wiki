@@ -17,7 +17,7 @@ public class Launcher
     public static void main(String[] arguments)
     throws LoginException, InterruptedException
     {
-        JDA api = new JDABuilder(arguments[0])
+        JDA api = JDABuilder.createDefault(arguments[0])
                       .addEventListeners(new PingPongBot())
                       .build().awaitReady();
     }
@@ -78,7 +78,7 @@ public class Test
     public static void main(String[] args)
     throws LoginException
     {
-        new JDABuilder(TOKEN)
+        JDABuilder.createDefault(TOKEN)
             .setEventManager(new AnnotatedEventManager())
             .addEventListeners(new Test())
             .build();
