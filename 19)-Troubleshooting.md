@@ -101,7 +101,7 @@ The following code will illustrate an issue where callbacks might cause a deadlo
 ```java
 class Main {
     public static main(String[] args) {
-        JDA api = new JDABuilder(BOT_TOKEN)
+        JDA api = JDABuilder.createDefault(BOT_TOKEN)
                 .setCallbackPool(Executors.newSingleThreadScheduledExecutor()) // (1)
                 .build().awaitReady();
         TextChannel channel = api.getTextChannelById(CHANNEL_ID);
