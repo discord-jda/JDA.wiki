@@ -270,18 +270,29 @@ To reduce the jar size of your bot you can either use maven or gradle. Alternati
 
 ### How can I reduce the memory footprint of my bot?
 
-The default behavior of JDA is to cache everything except for messages. However, the library user can choose to disable some parts of the cache to decrease the memory impact of the bot process in exchange for less context and possibly more garbage accumulation:
+The default behavior of JDA is to cache everything except for messages. However, the library user can choose to disable some parts of the cache to decrease the memory impact of the bot process in exchange for less context and possibly more garbage accumulation.
+
+As of JDA 4.2.0 we use 3 factory methods to build JDA instances.
+
+- `createDefault` - Enables cache for users who are active in voice channels and all cache flags
+- `createLight` - Disables all user cache and cache flags
+- `create` - Enables member chunking, caches all users, and enables all cache flags
+
+You can do more configuration manually though:
 
 1. Disable cache flags with `JDABuilder#setDisabledCacheFlags(EnumSet)`
-    <br>This will disable certain cached entities such as the presences (activities) of users.
+    <br>This will disable certain cached entities such as the presences (activities) of users or channel permission overrides for members.
 
 2. Enable lazy loading with `JDABuilder#setChunkingFilter(ChunkingFilter)`
     <br>This will only load members who actively participate in servers and not wait for users to load on startup.
 
-3. Disable Guild Subscriptions `JDABuilder#setGuildSubscriptionsEnabled(false)`
-    <br>This will disable the user cache altogether and disable events related to the user cache.
+3. Disable Gateway Intents `JDABuilder#setDisabledIntents(EnumSet)`
+    <br>This will disable unused events from being received such as GUILD_MESSAGES_TYPING or similar.
 
-4. Change the threading configuration with the pool setters:
+4. Disable Member Cache `JDABuilder#setMemberCachePolicy(MemberCachePolicy)`
+    <br>This will be used by JDA to decide whether to cache a member/user. You can use `NONE` to cache no users.
+
+5. Change the threading configuration with the pool setters:
     1. `JDABuilder#setCallbackPool(ExecutorService)`
     2. `JDABuilder#setGatewayPool(ScheduledExecutorService)`
     3. `JDABuilder#setRateLimitPool(ScheduledExecutorService)`
