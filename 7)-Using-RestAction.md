@@ -52,7 +52,7 @@ public class ModerationUtil
 
     public static void ban(Guild guild, User user, String reason)
     {
-        guild.getController().ban(user, 7, reason).queue();
+        guild.ban(user, 7, reason).queue();
     }
 }
 ```
@@ -271,6 +271,21 @@ public PermissionOverride getOverride(Channel channel, Member member)
     
     return override;
 }
+```
+You can do this asynchronously by using a `CompletableFuture`:
+
+```java
+public CompletableFuture<PermissionOverride> getOverride(Channel channel, Member member)
+{
+    final PermissionOverride override = channel.getPermissionOverride(member);
+    
+    if (override == null)
+        return channel.createPermissionOverride(member).submit();
+    
+    return CompletableFuture.completedFuture(override);
+}
+
+getOverride(channel, member).thenAccept(override -> ...);
 ```
 
 ## Using `completeAfter`, `submitAfter` and `queueAfter`
