@@ -41,7 +41,15 @@ You might notice that `queue()` returns `void`. This is because its **async** an
 
 When JDA encounters an issue while executing a `RestAction` it will emit an error through the **failure callback**. You can handle this by adding a second callback to `queue()`, for example: `message.delete().queue(v -> System.out.println("success"), ContextException.herePrintingTrace​());`.
 
-To figure out which of the millions of `RestAction` calls in your queue caused an exception you can use `RestAction.setPassContext(true)`, however that means JDA will create a stack-trace for every `RestAction` which could possibly impact performance over time.
+Example:
+
+```java
+public void deleteMessage(Message message) {
+    message.delete().queue(null, (exception) -> {
+        message.getChannel().sendMessage("There was an error " + exception).queue();
+    );
+}
+```
 
 ### My event listener code is not executed
 
