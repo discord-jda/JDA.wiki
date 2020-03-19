@@ -47,7 +47,7 @@ Example:
 public void deleteMessage(Message message) {
     message.delete().queue(null, (exception) -> {
         message.getChannel().sendMessage("There was an error " + exception).queue();
-    );
+    });
 }
 ```
 
