@@ -280,13 +280,13 @@ As of JDA 4.2.0 we use 3 factory methods to build JDA instances.
 
 You can do more configuration manually though:
 
-1. Disable cache flags with `JDABuilder#setDisabledCacheFlags(EnumSet)`
+1. Disable cache flags with `JDABuilder#disabledCache(CacheFlag...)`
     <br>This will disable certain cached entities such as the presences (activities) of users or channel permission overrides for members.
 
 2. Enable lazy loading with `JDABuilder#setChunkingFilter(ChunkingFilter)`
     <br>This will only load members who actively participate in servers and not wait for users to load on startup.
 
-3. Disable Gateway Intents `JDABuilder#setDisabledIntents(EnumSet)`
+3. Disable Gateway Intents `JDABuilder#disabledIntents(EnumSet)`
     <br>This will disable unused events from being received such as GUILD_MESSAGES_TYPING or similar.
 
 4. Disable Member Cache `JDABuilder#setMemberCachePolicy(MemberCachePolicy)`
