@@ -155,6 +155,6 @@ This means you tried to use `GatewayIntent.GUILD_MEMBERS` or `GatewayIntent.GUIL
 1. Open the [application dashboard](https://discordapp.com/developers/applications)
 2. Select your bot application
 3. Open the **Bot** tab
-4. Under the **Privileged Gateway Intents** tab enable either **SERVER MEMBERS INTENT** or **PRESENCE INTENT** depending on your needs.
+4. Under the **Privileged Gateway Intents** section, enable either **SERVER MEMBERS INTENT** or **PRESENCE INTENT** depending on your needs.
 
 If you use these intents you might be limited to 100 guilds on your bot. After joining 100 guilds the API *might* not allow the bot to join any additional guilds. This limitation has not been implemented yet and will most likely involve direct contact with the discord support, in order to be disabled once it is implemented.
