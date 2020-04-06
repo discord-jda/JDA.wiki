@@ -163,6 +163,7 @@ GenericGuildEvent
     ├── GuildVoiceMuteEvent
     ├── GuildVoiceSelfDeafenEvent
     ├── GuildVoiceSelfMuteEvent
+    ├── GuildVoiceStreamEvent
     ├── GuildVoiceSuppressEvent
     └── GuildVoiceUpdateEvent <sup>(1)</sup>
         ├── GuildVoiceJoinEvent
