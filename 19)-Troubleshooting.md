@@ -13,6 +13,7 @@
 - [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
 - [NoClassDefFoundError or ClassNotFoundException on startup](#noclassdeffounderror-or-classnotfoundexception-on-startup)
 - [Encountered 429 or Encountered global rate limit](#encountered-429-or-encountered-global-rate-limit)
+- [I'm getting CloseCode(4014 / Disallowed intents...)](#im-getting-closecode4014--disallowed-intents)
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
 
