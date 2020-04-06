@@ -1,1 +1,1 @@
-_Copyright 2015-2019 Austin Keener, Michael Ritter, Florian Spieß_
+_Copyright 2015-2020 Austin Keener, Michael Ritter, Florian Spieß_
