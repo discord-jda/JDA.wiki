@@ -146,3 +146,14 @@ An error like `java.lang.NoClassDefFoundError: net/dv8tion/jda/api/JDABuilder` o
 When the internal jda rate-limiter fails to predict a rate limit bucket the HTTP response is `429: TOO MANY REQUESTS`. This means the request has to be retried. If you see this a lot (many times per minute), then JDA might have an issue with the rate limit handling of that route. If you use `setRelativeRateLimit(false)` it could also mean that your clock is not properly synchronizing with NTP.
 
 Encountering the global rate-limit is something JDA cannot predict or prevent. This rate-limit implies you sent too many requests in total across all routes. Discord limits how much HTTP traffic a client is allowed to do and will tell us to limit all requests for a specified time interval. You should avoid hitting this too often.
+
+### I'm getting CloseCode(4014 / Disallowed intents...)
+
+This means you tried to use `GatewayIntent.GUILD_MEMBERS` or `GatewayIntent.GUILD_PRESENCES` without enabling it in your application dashboard. To use these privileged intents you first have to enable them.
+
+1. Open the [application dashboard](https://discordapp.com/developers/applications)
+2. Select your bot application
+3. Open the **Bot** tab
+4. Under the **Privileged Gateway Intents** tab enable either **SERVER MEMBERS INTENT** or **PRESENCE INTENT** depending on your needs.
+
+If you use these intents you might be limited to 100 guilds on your bot. After joining 100 guilds the API *might* not allow the bot to join any additional guilds. This limitation has not been implemented yet and will most likely involve direct contact with the discord support, in order to be disabled once it is implemented.
