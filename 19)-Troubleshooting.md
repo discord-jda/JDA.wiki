@@ -93,6 +93,13 @@ Things that contribute to the WebSocket RateLimit include:
 - `AudioManager.setSelfDeafened(...)`
 - Any setter method on `Presence`.
 
+### Users/Members not in cache
+
+The default behavior in `createDefault` is to only cache members connected to voice channels.
+If you need members to be in cached, for example to lookup users by name, then you have to enable this explicitly.
+
+I explained this in [this stackoverflow answer](https://stackoverflow.com/a/61229594/10630900)
+
 ### I can't get the previous message content from delete/update
 
 When discord emits a `message_delete` or `message_update` they only provide the new content of the message. Since JDA does not keep a cache of messages it is unable to provide the previous content. Instead you will have to track content of messages yourself.
