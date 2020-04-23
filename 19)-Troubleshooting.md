@@ -63,6 +63,7 @@ There are many reasons why your event listener might not be executed but here ar
     <br>Use `@Override` and see if it fails. Your method has to use the correct name and parameter list defined in `ListenerAdapter`
 3. You don't actually extend `EventListener` or `ListenerAdapter`.
     <br>Your class should **either** use `extends ListenerAdapter` or `implements EventListener`.
+4. You are missing a required `GatewayIntent` for this event. Make sure that you `enableIntents(...)` on the `JDABuilder` to allow the events to be received.
 
 If none of the above apply to you then you might have an issue in your listener's code, at that point you should use a debugger.
 
