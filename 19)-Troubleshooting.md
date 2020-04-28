@@ -36,8 +36,10 @@ In JDA we make use of async rate-limit handling through the use of the common [[
 <br>When you have code such as `channel.sendMessage("hello");` or `message.delete();` nothing actually happens.
 This is because both `sendMessage(...)` as well as `delete()` return a `RestAction` instance. You are not done here since that class is only an intermediate step to executing your request. Here you can decide to use async `queue()` (recommended) or `submit()` or the blocking `complete()` (not recommended).
 
-You might notice that `queue()` returns `void`. This is because its **async** and uses callbacks instead.
+You might notice that `queue()` returns `void`. This is because it's **async** and uses callbacks instead.
 [[Read More|7)-Using-RestAction]]
+
+If you *do* have a `queue()` then maybe your code doesn't even run? Try putting a `System.out.println("debug")` right before and after your code and see if it prints. If not, then read this [My event listener code is not executed](#my-event-listener-code-is-not-executed).
 
 ### RestAction queue returned failure
 
