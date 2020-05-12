@@ -104,6 +104,18 @@ Things that contribute to the WebSocket RateLimit include:
 - `AudioManager.setSelfDeafened(...)`
 - Any setter method on `Presence`.
 
+It is also possible that you get spammed by this warning if you use `ChunkingFilter.ALL` (this is done when using `create(token, intents)`. If your bot is in more than 120 guilds then this warning is unavoidable when using member chunking. It is recommended to use `setChunkingFilter(ChunkingFilter.NONE)` to reduce the startup time and get rid of this warning. If chunking on startup is absolutely necessary, you have to accept this warning.
+
+There are many ways to retrieve members without chunking such as:
+
+- [Guild.retrieveMembersByPrefix(String, int)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembersByPrefix(java.lang.String,int))
+- [Guild.retrieveOwner()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveOwner())
+- [Guild.retrieveMemberById(long|String)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMemberById(long))
+- [Guild.retrieveMembersByIds(long...|String..)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembersByIds(long...))
+- [Guild.retrieveMembers(User...)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembers(net.dv8tion.jda.api.entities.Member...))
+- [Message.getMember()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#getMember()) (from events)
+
+You can also dynamically load the entire member list by using [Guild.retrieveMembers()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembers()) at any point.
 ### Users/Members not in cache
 
 The default behavior in `createDefault` is to only cache members connected to voice channels.
