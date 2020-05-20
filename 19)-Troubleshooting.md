@@ -116,12 +116,15 @@ There are many ways to retrieve members without chunking such as:
 - [Message.getMember()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#getMember()) (from events)
 
 You can also dynamically load the entire member list by using [Guild.retrieveMembers()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembers()) at any point.
+
 ### Users/Members not in cache
 
 The default behavior in `createDefault` is to only cache members connected to voice channels.
-If you need members to be in cached, for example to lookup users by name, then you have to enable this explicitly.
+If you need members to be cached, for example to lookup users by roles, then you have to enable this explicitly.
 
 I explained this in [this stackoverflow answer](https://stackoverflow.com/a/61229594/10630900)
+
+There are many ways you can retrieve members dynamically: [see above](#hit-the-websocket-ratelimit)
 
 ### I can't get the previous message content from delete/update
 
