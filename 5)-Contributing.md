@@ -39,7 +39,7 @@
      * [new branch]        development -> upstream/development
 
     $ git checkout -b patch-1 upstream/development
-    Switched to a new branch 'upstream/development'
+    Switched to a new branch 'patch-1'
     ```
 
 ## Making Changes
