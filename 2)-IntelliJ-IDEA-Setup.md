@@ -72,11 +72,6 @@ This describes the changes for older versions of IntelliJ IDEA
 9. Create your group package. Example: `me.name.bot`
 10. Make your main class. Example: `Bot.java`
 11. Configure the `mainClassName` value in the `build.gradle` to your class. Example: `me.name.bot.Bot`
-
-![final](https://i.imgur.com/syl7UxL.png)
-
->Note: You have to use `JDABuilder#addEventListeners(new Bot())` for events to work
-
 12. To build your finished project simply use the `shadowJar` task in your gradle tool window on right hand side of your editor.
     > You can also run your project with the `run` gradle task!
 13. Continue with [[Getting Started|3)-Getting-Started]]
