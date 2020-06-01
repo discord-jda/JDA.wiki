@@ -185,7 +185,7 @@ Encountering the global rate-limit is something JDA cannot predict or prevent. T
 
 This means you tried to use `GatewayIntent.GUILD_MEMBERS` or `GatewayIntent.GUILD_PRESENCES` without enabling it in your application dashboard. To use these privileged intents you first have to enable them.
 
-1. Open the [application dashboard](https://discordapp.com/developers/applications)
+1. Open the [application dashboard](https://discord.com/developers/applications)
 2. Select your bot application
 3. Open the **Bot** tab
 4. Under the **Privileged Gateway Intents** section, enable either **SERVER MEMBERS INTENT** or **PRESENCE INTENT** depending on your needs.
