@@ -26,10 +26,10 @@ In discord api terminology a "Guild" is often used to refer to discord servers w
 
 ### How do I make a bot account and add it to my server?
 
-1. Create an application at: https://discordapp.com/developers/applications/me
+1. Create an application at: https://discord.com/developers/applications/me
 2. Create a bot account for that application
 3. Get the client id of your application
-4. Replace `CLIENT_ID` in this link: https://discordapp.com/api/oauth2/authorize?scope=bot&client_id=CLIENT_ID
+4. Replace `CLIENT_ID` in this link: https://discord.com/api/oauth2/authorize?scope=bot&client_id=CLIENT_ID
 5. Open the link, select your server and authorize the bot
 
 ### How do I connect my bot?
