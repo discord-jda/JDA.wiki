@@ -2,7 +2,7 @@
 
 ## Creating a Discord Bot
 
-1. Go to https://discordapp.com/developers/applications/
+1. Go to https://discord.com/developers/applications/
 2. Create an Application
 3. Give the application an awesome name (this will be used as the bots initial username)
     
@@ -27,8 +27,8 @@
     
     ![client id](https://i.imgur.com/lsygf0X.png)
 
-2. Create an OAuth2 authorization URL (reference [docs](https://discordapp.com/developers/docs/topics/oauth2#bot-authorization-flow))
-    **Example**: `https://discordapp.com/api/oauth2/authorize?client_id=492747769036013578&scope=bot`
+2. Create an OAuth2 authorization URL (reference [docs](https://discord.com/developers/docs/topics/oauth2#bot-authorization-flow))
+    **Example**: `https://discord.com/api/oauth2/authorize?client_id=492747769036013578&scope=bot`
 
 > Note: This can be done from the **Bot** tab at the very bottom. Here you can select the scope **bot** and some permissions required for your bots functionality (optional).
 
@@ -40,7 +40,7 @@
 
 ## Connecting to Discord with a Bot Account
 
-1. Retrieve your **Bot Token** from your application dashboard (https://discordapp.com/developers/applications)
+1. Retrieve your **Bot Token** from your application dashboard (https://discord.com/developers/applications)
     
     ![get token](https://i.imgur.com/sSIDHu8.png)
     
