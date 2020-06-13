@@ -35,7 +35,6 @@ Doing so is recommended if the cache is not needed.
 To retrieve all cached entities use `PaginationAction.getCached()`. This returns
 an immutable List representing all cached entities (thread-safe but expanding).
 <br>You may also get the first/last entity with `getLast()` and `getFirst()` for convenience.
-The `getLast()` method will always work even if cache is not enabled.
 
 By default the PaginationAction will retrieve the maximum amount of entities per request (complete/queue).
 <br>It is advised to lower this limit if only a small number of entities is required. (See `limit(int)`).
