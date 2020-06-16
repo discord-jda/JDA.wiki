@@ -36,7 +36,7 @@ public static void main(String[] args) {
 }
 ```
 
-Due to `GUILD_MEMBERS` being a **privileged** intent you must also enable in your developer dashboard:
+Due to `GUILD_MEMBERS` being a **privileged** intent you must also enable it in your developer dashboard:
 
 1. Open the [application dashboard](https://discord.com/developers/applications)
 1. Select your bot application
