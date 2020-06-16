@@ -45,6 +45,11 @@ Due to `GUILD_MEMBERS` being a **privileged** intent you must also enable it in 
 
 If you use these intents you are limited to 100 guilds on your bot. To allow the bot to join more guilds while using this intent you have to [verify your bot](https://blog.discord.com/the-future-of-bots-on-discord-4e6e050ab52e). This will be available in your application dashboard when the bot joins at least 75 guilds.
 
+### Troubleshooting
+
+- [I'm getting CloseCode(4014 / Disallowed intents...)](https://github.com/DV8FromTheWorld/JDA/wiki/19\)-Troubleshooting#im-getting-closecode4014--disallowed-intents)
+- [My event listener code is not executed](https://github.com/DV8FromTheWorld/JDA/wiki/19\)-Troubleshooting#my-event-listener-code-is-not-executed)
+
 ## CacheFlags
 
 TODO
