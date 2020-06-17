@@ -1,27 +1,31 @@
 # THIS IS WORK IN PROGRESS
 
-[1]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/GatewayIntent.html
-[2]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#createDefault(java.lang.String)
-[3]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#createLight(java.lang.String)
-[4]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#create(java.lang.String,net.dv8tion.jda.api.requests.GatewayIntent,net.dv8tion.jda.api.requests.GatewayIntent...)
-[5]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/utils/cache/CacheFlag.html
+[GatewayIntent]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/GatewayIntent.html
+[createDefault]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#createDefault(java.lang.String)
+[createLight]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#createLight(java.lang.String)
+[create]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#create(java.lang.String,net.dv8tion.jda.api.requests.GatewayIntent,net.dv8tion.jda.api.requests.GatewayIntent...)
+[CacheFlag]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/utils/cache/CacheFlag.html
+[GatewayIntent.DEFAULT]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/GatewayIntent.html#DEFAULT
+[enableCache]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#enableCache(net.dv8tion.jda.api.utils.cache.CacheFlag,net.dv8tion.jda.api.utils.cache.CacheFlag...)
+[disableCache]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#disableCache(net.dv8tion.jda.api.utils.cache.CacheFlag,net.dv8tion.jda.api.utils.cache.CacheFlag...)
+[enableIntents]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#enableIntents(net.dv8tion.jda.api.requests.GatewayIntent,net.dv8tion.jda.api.requests.GatewayIntent...)
 
 # Gateway Intents
 
-In version **4.2.0** we have introduced the [`GatewayIntent`][1] enum. This marks a change in the way bots will work in the future.
+In version **4.2.0** we have introduced the [`GatewayIntent`][GatewayIntent] enum. This marks a change in the way bots will work in the future.
 
 Discord now expects the bot to explicitly state which events the bot *intents* to use for its session. We have deprecated the old `JDABuilder` constructors to prompt the user directly with this new opt-in style of using specific features. Instead, we have introduced a number for factory methods which will apply some default settings for you:
 
-- [`createDefault`][2]
-- [`createLight`][3]
-- [`create`][4]
+- [`createDefault`][createDefault]
+- [`createLight`][createLight]
+- [`create`][create]
 
 ## What Intents do I need?
 
 The necessary intents directly correlate with the features you *intent* to deploy.
-Each [`GatewayIntent`][1] documents which events are enabled by it. Some caches in JDA also depend on these intents so take a close look at the documentation for [`CacheFlag`][5] as well.
+Each [`GatewayIntent`][GatewayIntent] documents which events are enabled by it. Some caches in JDA also depend on these intents so take a close look at the documentation for [`CacheFlag`][CacheFlag] as well.
 
-For instance, a bot that only responds to messages and sends welcome messages will only need `GUILD_MESSAGES` and `GUILD_MEMBERS`. A bot like this doesn't rely on any members being cached, so the right solution is using `createLight` which will disable all [`CacheFlags`][5] and member caching.
+For instance, a bot that only responds to messages and sends welcome messages will only need `GUILD_MESSAGES` and `GUILD_MEMBERS`. A bot like this doesn't rely on any members being cached, so the right solution is using [`createLight`][createLight] which will disable all [`CacheFlags`][CacheFlags] and member caching.
 
 ```java
 public static void main(String[] args) {
@@ -45,6 +49,16 @@ Due to `GUILD_MEMBERS` being a **privileged** intent you must also enable it in 
 
 If you use these intents you are limited to 100 guilds on your bot. To allow the bot to join more guilds while using this intent you have to [verify your bot](https://blog.discord.com/the-future-of-bots-on-discord-4e6e050ab52e). This will be available in your application dashboard when the bot joins at least 75 guilds.
 
+You can also choose to just use [`createLight`][createLight] or [`createDefault`][createDefault] without specifying the intents you need. In that case, JDA will just use [GatewayIntent.DEFAULT][GatewayIntent.DEFAULT]. If you want to use the default but also include some additional intents like `GUILD_MEMBERS` then you can use [`enableIntents`][enableIntents]:
+
+```java
+JDABuilder.createDefault(token) // enable all default intents
+          .enableIntents(GatewayIntent.GUILD_MEMBERS) // also enable privileged intent
+          .addEventListeners(new JoinListener())
+          .addEventListeners(new CommandHandler())
+          .build();
+```
+
 ### Troubleshooting
 
 - [I'm getting CloseCode(4014 / Disallowed intents...)](https://github.com/DV8FromTheWorld/JDA/wiki/19\)-Troubleshooting#im-getting-closecode4014--disallowed-intents)
@@ -52,7 +66,20 @@ If you use these intents you are limited to 100 guilds on your bot. To allow the
 
 ## CacheFlags
 
-TODO
+JDA provides a number of different optional caches you can enable or disable.
+Most of these caches are configured using the [`CacheFlag`][CacheFlag] enum.
+
+You can manually enable or disable these caches by using [`enableCache`][enableCache] and [`disableCache`][disableCache] respectively.
+
+Each `createX` factory method on the JDABuilder also configures a set of enabled flags automatically, based on your choice of intents. The [`CacheFlag`][CacheFlag] enum documents which intents are required to use it and JDA will automatically be disable them if the required intent is missing.
+
+If a flag is automatically disabled due to a missing intent, we print a warning telling you it was disabled and which intent was missing. To remove this warning you have to explicitly disable the [`CacheFlag`][CacheFlag] by using [`disableCache`][disableCache] or, if you need the cache, enable the intent using [`enableIntents`][enableIntents].
+
+The individual factory methods document which defaults will be used:
+
+1. [`createDefault`][createDefault]
+1. [`createLight`][createLight]
+1. [`create`][create]
 
 ## MemberCachePolicy
 
