@@ -71,7 +71,7 @@ Most of these caches are configured using the [`CacheFlag`][CacheFlag] enum.
 
 You can manually enable or disable these caches by using [`enableCache`][enableCache] and [`disableCache`][disableCache] respectively.
 
-Each `createX` factory method on the JDABuilder also configures a set of enabled flags automatically, based on your choice of intents. The [`CacheFlag`][CacheFlag] enum documents which intents are required to use it and JDA will automatically be disable them if the required intent is missing.
+Each `createX` factory method on the JDABuilder also configures a set of enabled flags automatically, based on your choice of intents. The [`CacheFlag`][CacheFlag] enum documents which intents are required to use it and JDA will automatically disable them if the required intent is missing.
 
 If a flag is automatically disabled due to a missing intent, we print a warning telling you it was disabled and which intent was missing. To remove this warning you have to explicitly disable the [`CacheFlag`][CacheFlag] by using [`disableCache`][disableCache] or, if you need the cache, enable the intent using [`enableIntents`][enableIntents].
 
