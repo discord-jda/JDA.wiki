@@ -9,6 +9,9 @@
 [enableCache]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#enableCache(net.dv8tion.jda.api.utils.cache.CacheFlag,net.dv8tion.jda.api.utils.cache.CacheFlag...)
 [disableCache]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#disableCache(net.dv8tion.jda.api.utils.cache.CacheFlag,net.dv8tion.jda.api.utils.cache.CacheFlag...)
 [enableIntents]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#enableIntents(net.dv8tion.jda.api.requests.GatewayIntent,net.dv8tion.jda.api.requests.GatewayIntent...)
+[MemberCachePolicy]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/utils/MemberCachePolicy.html
+[setMemberCachePolicy]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#setMemberCachePolicy(net.dv8tion.jda.api.utils.MemberCachePolicy)
+[retrieveMembers]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembers()
 
 # Gateway Intents
 
@@ -83,4 +86,37 @@ The individual factory methods document which defaults will be used:
 
 ## MemberCachePolicy
 
-TODO
+Together with intents, discord now wants to further restrict data access for bots by limiting how many members they can cache. To properly maintain a cache of all members you need the `GUILD_MEMBERS` intent, because it will enable the `GuildMemberRemoveEvent` to remove members from cache once they leave the guild. Without this intent, JDA would infinitely grow its cache without knowing when to remove members.
+
+To handle this new default we now have a [`MemberCachePolicy`][MemberCachePolicy] which can be configured using [`setMemberCachePolicy`][setMemberCachePolicy]. Each factory method will set a default cache policy which will only retain members under certain conditions:
+
+- [`createLight`][createLight] Will only cache the self member
+- [`createDefault`][createDefault] Will only cache members who are connected to a voice channel, the guild owner, and the self member
+- [`create`][create] Will cache all members it can properly track. See the docs for further details.
+
+It is important to understand the difference between *cache* and *load* in this system.
+
+```java
+JDABuilder.createDefault(token)
+          .enableIntents(GatewayIntent.GUILD_MEMBERS)
+          .setMemberCachePolicy(MemberCachePolicy.ALL)
+          .builder();
+```
+
+The difference becomes clear when you try to access the member list using this configuration. The `MemberCachePolicy.ALL` will specifically cache **all** members once they are **loaded**. However, we are lazy loading members and start off with only a small subset of all members in cache.
+This cache will grow over time by loading members when they are active in the guilds, such as sending a message or connecting to a voice channel.
+
+## Loading Members
+
+We offer a number of ways to load and cache members:
+
+- [Guild.retrieveMembersByPrefix(String, int)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembersByPrefix(java.lang.String,int))
+- [Guild.retrieveOwner()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveOwner())
+- [Guild.retrieveMemberById(long|String)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMemberById(long))
+- [Guild.retrieveMembersByIds(long...|String..)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembersByIds(long...))
+- [Guild.retrieveMembers(Collection&lt;User>)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembers(java.util.Collection))
+- [Message.getMember()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#getMember()) (from events)
+
+All of these methods will load the members from cache or fallback to requesting them from the Discord API.
+
+You can also load the entire member list at runtime by using [`retrieveMembers`][retrieveMembers], however this requires the privileged `GUILD_MEMBERS` intent. This process is called *guild member chunking* (aka chunking).
