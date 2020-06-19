@@ -70,7 +70,15 @@ This describes the changes for older versions of IntelliJ IDEA
 
 8. If IntelliJ IDEA didn't already do so automatically, set up a source folder as `src/main/java`
 9. Create your group package. Example: `me.name.bot`
-10. Make your main class. Example: `Bot.java`
+10. Make your main class. Example: `Bot.java`.
+    Your directory tree should look like this:
+    ```
+    ProjectName -> src/main/java -> me/name/bot -> Bot.java
+                -> gradle/wrapper -> gradle-wrapper.properties
+                -> gradle/wrapper -> gradle-wrapper.jar
+                -> build.gradle
+                -> settings.gradle
+    ```
 11. Configure the `mainClassName` value in the `build.gradle` to your class. Example: `me.name.bot.Bot`
 12. To build your finished project simply use the `shadowJar` task in your gradle tool window on right hand side of your editor.
     > You can also run your project with the `run` gradle task!
