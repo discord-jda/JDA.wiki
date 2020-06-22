@@ -74,6 +74,20 @@ A few methods were renamed for better consistency and clarity.
 
 Some methods have changed their signature in a breaking way. This is supposed to improve either internal code or make the interface more versatile.
 
+### JDABuilder and DefaultShardManagerBuilder
+
+As of **4.2.0** the JDABuilder constructor has been deprecated in favor of 3 factory methods:
+
+[createDefault]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#createDefault(java.lang.String)
+[createLight]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#createLight(java.lang.String)
+[create]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#create(java.lang.String,net.dv8tion.jda.api.requests.GatewayIntent,net.dv8tion.jda.api.requests.GatewayIntent...)
+
+- [`createDefault`][createDefault]
+- [`createLight`][createLight]
+- [`create`][create]
+
+Further details are explained in a dedicated wiki page here: [Gateway Intents and Member Cache Policy](https://github.com/DV8FromTheWorld/JDA/wiki/Gateway-Intents-and-Member-Cache-Policy)
+
 ### Permission Lists
 
 Everything that once returned `List<Permission>` has been changed to return `EnumSet<Permission>` instead for a better representation.
