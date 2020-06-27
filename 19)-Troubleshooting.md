@@ -115,7 +115,7 @@ There are many ways to retrieve members without chunking such as:
 - [Guild.retrieveMembers(Collection&lt;User>)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembers(java.util.Collection))
 - [Message.getMember()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#getMember()) (from events)
 
-You can also dynamically load the entire member list by using [Guild.retrieveMembers()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembers()) at any point.
+You can also dynamically load the entire member list by using [Guild.loadMembers()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#loadMembers()) at any point.
 
 ### Users/Members not in cache
 
