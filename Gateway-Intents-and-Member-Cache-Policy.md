@@ -9,7 +9,7 @@
 [enableIntents]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#enableIntents(net.dv8tion.jda.api.requests.GatewayIntent,net.dv8tion.jda.api.requests.GatewayIntent...)
 [MemberCachePolicy]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/utils/MemberCachePolicy.html
 [setMemberCachePolicy]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#setMemberCachePolicy(net.dv8tion.jda.api.utils.MemberCachePolicy)
-[retrieveMembers]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembers()
+[loadMembers]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#loadMembers()
 
 # Gateway Intents
 
@@ -117,4 +117,4 @@ We offer a number of ways to load and cache members:
 
 All of these methods will load the members from cache or fallback to requesting them from the Discord API.
 
-You can also load the entire member list at runtime by using [`retrieveMembers`][retrieveMembers], however this requires the privileged `GUILD_MEMBERS` intent. This process is called *guild member chunking* (aka chunking).
+You can also load the entire member list at runtime by using [`loadMembers`][loadMembers], however this requires the privileged `GUILD_MEMBERS` intent. This process is called *guild member chunking* (aka chunking).
