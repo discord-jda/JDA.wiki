@@ -16,6 +16,7 @@
 - [How do I test other builds?](#how-do-i-test-other-builds)
 - [How can I reduce the jar size of my bot?](#how-can-i-reduce-the-jar-size-of-my-bot)
 - [How can I reduce the memory footprint of my bot?](#how-can-i-reduce-the-memory-footprint-of-my-bot)
+- [How do I make a thread dump?](#how-do-i-make-a-thread-dump)
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
 
@@ -296,3 +297,17 @@ You can do more configuration manually though:
     1. `JDABuilder#setCallbackPool(ExecutorService)`
     2. `JDABuilder#setGatewayPool(ScheduledExecutorService)`
     3. `JDABuilder#setRateLimitPool(ScheduledExecutorService)`
+
+### How do I make a thread dump?
+
+The JDK provides a utility for creating a thread dump of a running JVM process: `jstack -l <pid>` (that's an L for "Long")
+Example: `jstack -l 1337 > dump.txt` This will list the thread dump and write it to a file called `dump.txt`.
+
+You can also create a thread dump directly in IntelliJ:
+
+![](https://i.imgur.com/W7zgF2a.png)
+
+![](https://i.imgur.com/zbLjzLY.png)
+
+This will copy the thread dump to your clipboard and you can save it to a text file.
+
