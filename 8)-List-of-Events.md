@@ -124,6 +124,7 @@ GenericGuildEvent
 │   ├── GuildMessageReceivedEvent
 │   ├── GuildMessageUpdateEvent
 │   ├── GuildMessageReactionRemoveAllEvent
+│   ├── GuildMessageReactionRemoveEmoteEvent
 │   └── GenericGuildMessageReactionEvent
 │       ├── GuildMessageReactionAddEvent
 │       └── GuildMessageReactionRemoveEvent
