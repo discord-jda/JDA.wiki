@@ -107,25 +107,16 @@ Things that contribute to the WebSocket RateLimit include:
 
 It is also possible that you get spammed by this warning if you use `ChunkingFilter.ALL` (this is done when using `create(token, intents)`). If your bot is in more than 120 guilds then this warning is unavoidable when using member chunking. It is recommended to use `setChunkingFilter(ChunkingFilter.NONE)` to reduce the startup time and get rid of this warning. If chunking on startup is absolutely necessary, you have to accept this warning.
 
-There are many ways to retrieve members without chunking such as:
-
-- [Guild.retrieveMembersByPrefix(String, int)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembersByPrefix(java.lang.String,int))
-- [Guild.retrieveOwner()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveOwner())
-- [Guild.retrieveMemberById(long|String)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMemberById(long))
-- [Guild.retrieveMembersByIds(long...|String..)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembersByIds(long...))
-- [Guild.retrieveMembers(Collection&lt;User>)](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#retrieveMembers(java.util.Collection))
-- [Message.getMember()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Message.html#getMember()) (from events)
-
-You can also dynamically load the entire member list by using [Guild.loadMembers()](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#loadMembers()) at any point.
+There are many ways to retrieve members: [Loading Members](https://github.com/DV8FromTheWorld/JDA/wiki/Gateway-Intents-and-Member-Cache-Policy#loading-members)
 
 ### Users/Members not in cache
 
 The default behavior in `createDefault` is to only cache members connected to voice channels.
 If you need members to be cached, for example to lookup users by roles, then you have to enable this explicitly.
 
-I explained this in [this stackoverflow answer](https://stackoverflow.com/a/61229594/10630900)
+I explained this in [this wiki page](https://github.com/DV8FromTheWorld/JDA/wiki/Gateway-Intents-and-Member-Cache-Policy) and [this stackoverflow answer](https://stackoverflow.com/a/61229594/10630900).
 
-There are many ways you can retrieve members dynamically: [see above](#hit-the-websocket-ratelimit)
+There are many ways you can retrieve members dynamically: [Loading Members](https://github.com/DV8FromTheWorld/JDA/wiki/Gateway-Intents-and-Member-Cache-Policy#loading-members)
 
 ### Listener must implement EventListener
 
