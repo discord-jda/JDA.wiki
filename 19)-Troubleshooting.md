@@ -9,6 +9,7 @@
 - [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
 - [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
 - [Users/Members not in cache](#usersmembers-not-in-cache)
+- [Listener must implement EventListener](#listener-must-implement-eventlistener)
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
 - [Can't get emoji from message](#cant-get-emoji-from-message)
 - [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
@@ -125,6 +126,55 @@ If you need members to be cached, for example to lookup users by roles, then you
 I explained this in [this stackoverflow answer](https://stackoverflow.com/a/61229594/10630900)
 
 There are many ways you can retrieve members dynamically: [see above](#hit-the-websocket-ratelimit)
+
+### Listener must implement EventListener
+
+```none
+Exception in thread "main" java.lang.IllegalArgumentException: Listener must implement EventListener
+        at net.dv8tion.jda.api.hooks.InterfacedEventManager.register(InterfacedEventManager.java:62)
+        at net.dv8tion.jda.internal.hooks.EventManagerProxy.register(EventManagerProxy.java:52)
+        at net.dv8tion.jda.internal.JDAImpl.addEventListener(JDAImpl.java:810)
+        at net.dv8tion.jda.api.JDABuilder.lambda$build$0(JDABuilder.java:1841)
+        at java.base/java.lang.Iterable.forEach(Iterable.java:75)
+        at net.dv8tion.jda.api.JDABuilder.build(JDABuilder.java:1841)
+```
+
+When you get an exception like this, that means one of the event listeners you registered does not implement the `EventListener` interface provided by JDA.
+
+This is not a valid event listener class:
+
+```java
+public class MyListener {
+   ...
+}
+```
+
+You can either use **ListenerAdapter** or **EventListener**:
+
+```java
+import net.dv8tion.jda.api.hooks.ListenerAdapter;
+
+public class MyListener extends ListenerAdapter {
+  ...
+}
+```
+
+When using **EventListner** make sure you actually imported the correct interface from JDA and **not** `java.util.EventListner`:
+
+```java
+import net.dv8tion.jda.api.events.GenericEvent;
+import net.dv8tion.jda.api.hooks.EventListener;
+
+public class MyListener extends EventListener {
+  @Override
+  public void onEvent(GenericEvent event) {
+    ...
+  }
+}
+```
+
+[Read More](https://github.com/DV8FromTheWorld/JDA/wiki/1%29-Events)
+
 
 ### I can't get the previous message content from delete/update
 
