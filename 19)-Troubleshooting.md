@@ -70,7 +70,7 @@ There are many reasons why your event listener might not be executed but here ar
     <br>Use `@Override` and see if it fails. Your method has to use the correct name and parameter list defined in `ListenerAdapter`. [[Read More|1)-Events]].
 1. You don't actually extend `EventListener` or `ListenerAdapter`.
     <br>Your class should **either** use `extends ListenerAdapter` or `implements EventListener`.
-1. You are missing a required `GatewayIntent` for this event.
+1. You are missing a required [`GatewayIntent`](https://github.com/DV8FromTheWorld/JDA/wiki/Gateway-Intents-and-Member-Cache-Policy) for this event.
     <br>Make sure that you `enableIntents(...)` on the `JDABuilder` to allow the events to be received.
 1. The event has other requirements that might not be satisfied such as the cache not being enabled.
     <br>Please check the requirements on the event documentation.
