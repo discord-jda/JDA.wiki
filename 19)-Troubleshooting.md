@@ -3,6 +3,7 @@
 ## Table of Contents
 
 - [Shutdown but the process doesn't exit](#shutdown-but-the-process-doesnt-exit)
+- [The provided token is invalid!](#the-provided-token-is-invalid)
 - [Nothing happens when using X](#nothing-happens-when-using-x)
 - [RestAction queue returned failure](#restaction-queue-returned-failure)
 - [My event listener code is not executed](#my-event-listener-code-is-not-executed)
@@ -30,6 +31,36 @@ OkHttpClient client = jda.getHttpClient();
 client.connectionPool().evictAll();
 client.dispatcher().executorService().shutdown();
 ```
+
+### The provided token is invalid!
+
+```
+javax.security.auth.login.LoginException: The provided token is invalid!
+```
+
+This exception indicates that the token you have used in your `JDABuilder` is not a valid bot token.
+Usually, this means you tried using the **secret** instead of the bot token. To get your token, follow these steps:
+
+1. Open the [Application Dashboard](https://discord.com/developers/applications)
+1. Select your application
+1. On the left side, click the **Bot** tab
+1. If you don't have a bot yet, you must create one
+1. Once you have a bot, there is a token section. Click **COPY**.
+1. The token is now in your clipboard and you can paste it into your code
+
+If you follow these steps and you still get the same exception, it could be due to one of these problems:
+
+- You included excess whitespace in your string. The token string should not include any newlines or spaces.
+- You were banned from the API or your server is hosted on a public hosting platform like Glitch or Heroku.
+- The token is not for a bot account, we do not support client accounts.
+
+A valid token looks like this:
+
+```
+NDkyNzQ3NzY5MDM2MDEzNTc4.Xw2cUA.LLslVBE1tfFK20sGsNm-FVFYdsA
+```
+
+**NEVER SHARE YOUR TOKEN WITH ANYONE. DO NOT COMMIT IT AND PUSH IT TO GITHUB. DO NOT SHOW IT TO ANYONE UNDER ANY CIRCUMSTANCES.**
 
 ### Nothing happens when using X
 
