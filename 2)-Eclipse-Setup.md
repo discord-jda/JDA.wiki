@@ -34,7 +34,7 @@ To start developing with Eclipse, follow one of the guides below:
   plugins {
     id 'java'
     id 'application'
-    id 'com.github.johnrengelman.shadow' version '4.0.4'
+    id 'com.github.johnrengelman.shadow' version '5.2.0'
   }
   
   mainClassName = 'com.example.jda.Bot'
