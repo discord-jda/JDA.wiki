@@ -92,6 +92,19 @@ To handle this new default we now have a [`MemberCachePolicy`][MemberCachePolicy
 - [`createDefault`][createDefault] Will only cache members who are connected to a voice channel, the guild owner, and the self member
 - [`create`][create] Will cache all members it can properly track. See the docs for further details.
 
+We also provide a few reasonable implementations to choose from and apply using [`setMemberCachePolicy`][setMemberCachePolicy]:
+
+- [All](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/utils/MemberCachePolicy.html#ALL)
+    Will keep all members cached (requires `GUILD_MEMBERS` intents)
+- [Online](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/utils/MemberCachePolicy.html#ONLINE)
+    Will keep all online members cached (requires `GUILD_PRESENCES` intent)
+- [Voice](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/utils/MemberCachePolicy.html#VOICE)
+    Will keep all voice members cached (requires `GUILD_VOICE_STATES` intent)
+- [Owner](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/utils/MemberCachePolicy.html#OWNER)
+    Will keep the guild owner cached
+- [None](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/utils/MemberCachePolicy.html#NONE)
+    Will only keep the self member cached and nobody else
+
 It is important to understand the difference between *cache* and *load* in this system.
 
 ```java
