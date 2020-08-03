@@ -104,7 +104,7 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
 
 We currently provide a fallback implementation to not lose logging completely in this case. This fallback does not allow for a lot of configuration and we suggest using a proper implementation instead.
 
-Some very popular implementations are [Log4j 2](https://logging.apache.org/log4j/2.x/) and [Logback](https://logback.qos.ch/). You can just add them to your gradle/maven file as extra dependency.
+I recommend [Logback](https://logback.qos.ch/). You can just add them to your gradle/maven file as extra dependency.
 
 ### How can I send a message to a specific channel without an event?
 
