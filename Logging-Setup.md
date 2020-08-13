@@ -1,0 +1,53 @@
+When you setup a JDA project you should also setup a logging implementation for SLF4J. This is only necessary if you get a warning like this on startup:
+
+```none
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+```
+
+I recommend logback-classic as it is my goto implementation. First add logback to your dependencies:
+
+### Gradle
+
+```gradle
+dependencies {
+    compile("ch.qos.logback:logback-classic:1.2.3")
+}
+```
+
+### Maven
+
+```xml
+<dependency>
+  <groupId>ch.qos.logback</groupId>
+  <artifactId>logback-classic</artifactId>
+  <version>1.2.3</version>
+</dependency>
+```
+
+### Jar
+
+Switch to gradle.
+
+## Configure Logback
+
+The logback configuration needs to be in your resources directory. This is `src/main/resources` in all standard gradle and maven projects.
+Add the following configuration into `src/main/resources/logback.xml`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %boldCyan(%-34.-34thread) %red(%10.10X{jda.shard}) %boldGreen(%-15.-15logger{0}) %highlight(%-6level) %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="info">
+        <appender-ref ref="STDOUT" />
+    </root>
+</configuration>
+```
+
+You can read up on how this configuration works in the [logback manual](https://logback.qos.ch/manual/configuration.html).
