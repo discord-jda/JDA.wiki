@@ -2,33 +2,9 @@
 [ ![Download](https://api.bintray.com/packages/dv8fromtheworld/maven/JDA/images/download.svg) ](https://bintray.com/dv8fromtheworld/maven/JDA/_latestVersion)
 
 To start developing with Netbeans, follow one of the guides below:
-* [Jar Setup](#jar-setup)
-* [Gradle Setup](#gradle-setup)
 * [Maven Setup](#maven-setup)
+* [Jar Setup](#jar-setup)
 
-### Jar Setup
-
-1. **Download the latest (binary) version of JDA (with dependencies), as well as the javadocs**<br>
-    https://ci.dv8tion.net/job/JDA/
-    <br>![Downloads](http://i.imgur.com/fNN4vOf.png)
-2. **Make a new Java Application**
-    
-    ![JavaApp](http://i.imgur.com/9mOkwmA.png)
-3. **Right-click the `Libraries` folder in your project, and select `Add JAR/Folder...`**
-    
-    ![Jar](http://i.imgur.com/5CZIJYF.png)<br>
-4. **Find the `JDA...withDependencies.jar` and add it.**
-5. **Right-click on the newly-added Jar file, and select `Edit...`**
-    
-    ![Edit](http://i.imgur.com/Jvt8574.png)
-6. **Select `Browse...` and add the javadoc jar**
-    
-    ![Browse](http://i.imgur.com/bm51esA.png)
-7. **Start developing!**
-
-### Gradle Setup
-
-(coming soon)
 
 ### Maven Setup
 
@@ -61,4 +37,27 @@ To start developing with Netbeans, follow one of the guides below:
     ```
 >Note: These can go anywhere within the `<project></project>` tags.
 
-5. **Start developing!**
+5. [[Setup Logback|Logging-Setup]]
+
+6. **Start developing!**
+
+### Jar Setup
+
+1. **Download the latest (binary) version of JDA (with dependencies), as well as the javadocs**<br>
+    https://ci.dv8tion.net/job/JDA/
+    <br>![Downloads](http://i.imgur.com/fNN4vOf.png)
+2. **Make a new Java Application**
+    
+    ![JavaApp](http://i.imgur.com/9mOkwmA.png)
+3. **Right-click the `Libraries` folder in your project, and select `Add JAR/Folder...`**
+    
+    ![Jar](http://i.imgur.com/5CZIJYF.png)<br>
+4. **Find the `JDA...withDependencies.jar` and add it.**
+5. **Right-click on the newly-added Jar file, and select `Edit...`**
+    
+    ![Edit](http://i.imgur.com/Jvt8574.png)
+6. **Select `Browse...` and add the javadoc jar**
+    
+    ![Browse](http://i.imgur.com/bm51esA.png)
+7. [[Setup Logback|Logging-Setup]]
+8. **Start developing!**
