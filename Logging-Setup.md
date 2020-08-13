@@ -26,9 +26,6 @@ dependencies {
 </dependency>
 ```
 
-### Jar
-
-Switch to gradle.
 
 ## Configure Logback
 
