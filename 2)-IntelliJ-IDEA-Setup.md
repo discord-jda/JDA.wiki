@@ -82,4 +82,5 @@ This describes the changes for older versions of IntelliJ IDEA
 11. Configure the `mainClassName` value in the `build.gradle` to your class. Example: `me.name.bot.Bot`
 12. To build your finished project simply use the `shadowJar` task in your gradle tool window on right hand side of your editor. This will build a jar in `build/libs`. The one with the `-all` suffix is the shadow jar.
     > You can also run your project with the `run` gradle task!
-13. Continue with [[Getting Started|3)-Getting-Started]]
+13. [[Setup Logback|Logging-Setup]]
+14. Continue with [[Getting Started|3)-Getting-Started]]
