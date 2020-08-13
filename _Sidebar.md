@@ -11,6 +11,7 @@
 - [[Eclipse Setup|2)-Eclipse-Setup]]
 - [[Intellij IDEA Setup|2)-Intellij-IDEA-Setup]]
 - [[Netbeans Setup|2)-Netbeans-Setup]]
+- [[Logging (SLF4J)|Logging-Setup]]
 
 ### Using JDA
 
