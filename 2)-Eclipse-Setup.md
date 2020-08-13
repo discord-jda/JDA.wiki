@@ -142,6 +142,7 @@ Prerequisites: Maven-Plugin and local Maven installation
   ```
 
 6. You are done! Now you can head to the [Javadocs](https://ci.dv8tion.net/job/JDA/javadoc/) or see examples at the [Examples](https://github.com/DV8FromTheWorld/JDA/tree/master/src/examples/java) page.
+7. [[Setup Logback|Logging-Setup]]
 
 ***
 #### Jar Setup
