@@ -111,7 +111,7 @@ It is important to understand the difference between *cache* and *load* in this 
 JDABuilder.createDefault(token)
           .enableIntents(GatewayIntent.GUILD_MEMBERS)
           .setMemberCachePolicy(MemberCachePolicy.ALL)
-          .builder();
+          .build();
 ```
 
 The difference becomes clear when you try to access the member list using this configuration. The `MemberCachePolicy.ALL` will specifically cache **all** members once they are **loaded**. However, we are lazy loading members and start off with only a small subset of all members in cache.
