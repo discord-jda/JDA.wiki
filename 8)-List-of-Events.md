@@ -151,7 +151,7 @@ GenericGuildEvent
 │   └── GuildUpdateVerificationLevelEvent
 ├── GenericGuildMemberEvent
 │   ├── GuildMemberJoinEvent
-│   ├── GuildMemberLeaveEvent
+│   ├── GuildMemberRemoveEvent
 │   ├── GuildMemberRoleAddEvent
 │   ├── GuildMemberRoleRemoveEvent
 │   └── GenericGuildMemberUpdateEvent <sup>(1)</sup>
@@ -182,7 +182,6 @@ GenericGuildEvent
 GenericTextChannelEvent
 ├── TextChannelCreateEvent
 ├── TextChannelDeleteEvent
-├── TextChannelUpdatePermissionsEvent
 └── GenericTextChannelUpdateEvent <sup>(1)</sup>
     ├── TextChannelUpdateNameEvent
     ├── TextChannelUpdateNSFWEvent
@@ -198,7 +197,6 @@ GenericTextChannelEvent
 GenericVoiceChannelEvent
 ├── VoiceChannelCreateEvent
 ├── VoiceChannelDeleteEvent
-├── VoiceChannelUpdatePermissionsEvent
 └── GenericVoiceChannelUpdateEvent <sup>(1)</sup>
     ├── VoiceChannelUpdateBitrateEvent
     ├── VoiceChannelUpdateNameEvent
@@ -213,7 +211,6 @@ GenericVoiceChannelEvent
 GenericCategoryEvent
 ├── CategoryCreateEvent
 ├── CategoryDeleteEvent
-├── CategoryUpdatePermissionsEvent
 └── GenericCategoryUpdateEvent <sup>(1)</sup>
     ├── CategoryUpdateNameEvent
     └── CategoryUpdatePositionEvent
@@ -225,7 +222,6 @@ GenericCategoryEvent
 GenericStoreChannelEvent
 ├── StoreChannelCreateEvent
 ├── StoreChannelDeleteEvent
-├── StoreChannelUpdatePermissionsEvent
 └── GenericStoreChannelUpdateEvent <sup>(1)</sup>
     ├── StoreChannelUpdatePositionEvent
     └── StoreChannelUpdateNameEvent
