@@ -48,3 +48,13 @@ Add the following configuration into `src/main/resources/logback.xml`:
 ```
 
 You can read up on how this configuration works in the [logback manual](https://logback.qos.ch/manual/configuration.html).
+
+### How to enable debug logs
+
+In the config above, change the level for the root logger to debug:
+
+```xml
+<root level="debug">
+  ...
+</root>
+```
