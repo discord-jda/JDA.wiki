@@ -104,7 +104,7 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
 
 We currently provide a fallback implementation to not lose logging completely in this case. This fallback does not allow for a lot of configuration and we suggest using a proper implementation instead.
 
-I recommend [Logback](https://logback.qos.ch/). You can just add it to your gradle/maven file as extra dependency.
+I recommend [Logback](https://logback.qos.ch/). You can just add it to your gradle/maven file as extra dependency. There is a basic setup guide in our wiki available here: [Logging Setup](https://github.com/DV8FromTheWorld/JDA/wiki/Logging-Setup)
 
 ### How can I send a message to a specific channel without an event?
 
@@ -169,6 +169,7 @@ RestAction.DEFAULT_FAILURE = Throwable::printStackTrace;
 ```
 
 Doing this will result in performance loss so it is recommended to only go to this extreme when you need to debug errors.
+To handle failures of a specific action, read this [RestAction queue returned failure](https://github.com/DV8FromTheWorld/JDA/wiki/19)-Troubleshooting#restaction-queue-returned-failure).
 
 ### How do I test other builds?
 
