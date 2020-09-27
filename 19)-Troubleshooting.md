@@ -87,6 +87,8 @@ public void deleteMessage(Message message) {
 }
 ```
 
+You can use [ErrorHandler](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/exceptions/ErrorHandler.html) to handle or ignore specific [ErrorResponse](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/ErrorResponse.html) failures.
+
 ### My event listener code is not executed
 
 There are many reasons why your event listener might not be executed but here are the most common issues:
