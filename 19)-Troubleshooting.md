@@ -93,6 +93,8 @@ You can use [ErrorHandler](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jd
 
 There are many reasons why your event listener might not be executed but here are the most common issues:
 
+1. You are using a deprecated part of JDA? Such as `new JDABuilder(...)`
+    <br>Use the replacement that is documented.
 1. You are using the wrong login token?
     <br>If the token is for another bot which doesn't have access to the desired guilds then the event listener code cannot run.
 1. Your bot is not actually in the guild?
