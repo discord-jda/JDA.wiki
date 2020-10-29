@@ -154,6 +154,7 @@ GenericGuildEvent
 │   ├── GuildMemberRemoveEvent
 │   ├── GuildMemberRoleAddEvent
 │   ├── GuildMemberRoleRemoveEvent
+│   ├── GuildMemberUpdateEvent
 │   └── GenericGuildMemberUpdateEvent <sup>(1)</sup>
 │       ├── GuildMemberUpdateNicknameEvent
 |       └── GuildMemberUpdateBoostTimeEvent
