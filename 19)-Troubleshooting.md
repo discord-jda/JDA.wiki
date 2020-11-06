@@ -144,6 +144,8 @@ It is also possible that you get spammed by this warning if you use `ChunkingFil
 
 There are many ways to retrieve members: [Loading Members](https://github.com/DV8FromTheWorld/JDA/wiki/Gateway-Intents-and-Member-Cache-Policy#loading-members)
 
+I explained this in a bit more detail in issue [#1290](https://github.com/DV8FromTheWorld/JDA/issues/1290)
+
 ### Users/Members not in cache
 
 The default behavior in `createDefault` is to only cache members connected to voice channels.
