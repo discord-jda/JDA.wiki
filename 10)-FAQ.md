@@ -285,7 +285,7 @@ You can do more configuration manually though:
 1. Disable cache flags with `JDABuilder#disabledCache(CacheFlag...)`
     <br>This will disable certain cached entities such as the presences (activities) of users or channel permission overrides for members.
 
-2. Enable lazy loading with `JDABuilder#setChunkingFilter(ChunkingFilter)`
+2. Enable lazy loading with `JDABuilder#setChunkingFilter(ChunkingFilter.NONE)`
     <br>This will only load members who actively participate in servers and not wait for users to load on startup.
 
 3. Disable Gateway Intents `JDABuilder#disabledIntents(EnumSet)`
