@@ -282,7 +282,7 @@ As of JDA 4.2.0 we use 3 factory methods to build JDA instances.
 
 You can do more configuration manually though:
 
-1. Disable cache flags with `JDABuilder#disabledCache(CacheFlag...)`
+1. Disable cache flags with `JDABuilder#disableCache(CacheFlag...)`
     <br>This will disable certain cached entities such as the presences (activities) of users or channel permission overrides for members.
 
 2. Enable lazy loading with `JDABuilder#setChunkingFilter(ChunkingFilter.NONE)`
