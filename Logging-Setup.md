@@ -63,7 +63,7 @@ In the config above, change the level for the root logger to debug:
 
 ### Supported MDC Options
 
-There are a few built-in MDC options used by JDA:
+There are a few built-in [MDC](https://www.slf4j.org/api/org/slf4j/MDC.html) options used by JDA:
 
 - `jda.shard` The shard id and shard total in the format `[id / total]`. (This is 0-based so with a total of 10 the last shard id `[9 / 10]`)
 - `jda.shard.id` The shard id
