@@ -15,6 +15,7 @@ dependencies {
     compile("ch.qos.logback:logback-classic:1.2.3")
 }
 ```
+
 > Newer versions of gradle may use `implementation` instead of `compile`.
 
 ### Maven
