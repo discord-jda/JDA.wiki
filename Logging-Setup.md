@@ -60,3 +60,13 @@ In the config above, change the level for the root logger to debug:
   ...
 </root>
 ```
+
+### Supported MDC Options
+
+There are a few built-in MDC options used by JDA:
+
+- `jda.shard` The shard id and shard total in the format `[id / total]`. (This is 0-based so with a total of 10 the last shard id `[9 / 10]`)
+- `jda.shard.id` The shard id
+- `jda.shard.total` The shard total
+
+You can further configure other MDC variables for JDA threads with [JDABuilder.setContextMap](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#setContextMap(java.util.concurrent.ConcurrentMap))!
