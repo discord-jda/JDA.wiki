@@ -106,6 +106,39 @@ We currently provide a fallback implementation to not lose logging completely in
 
 I recommend [Logback](https://logback.qos.ch/). You can just add it to your gradle/maven file as extra dependency. There is a basic setup guide in our wiki available here: [Logging Setup](https://github.com/DV8FromTheWorld/JDA/wiki/Logging-Setup)
 
+### What is the best way to delete messages from history?
+
+You can use [MessageChannel.getIterableHistory](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/MessageChannel.html#getIterableHistory()) to get an instance of [MessagePaginationAction](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/restaction/pagination/MessagePaginationAction.html) which can be used to load messages in various ways such as `takeAsync(amount)` or `takeUntil(condition)`. This can be combined with [MessageChannel.purgeMessages](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/MessageChannel.html#purgeMessages(java.util.List)) to bulk delete them from the channel. Keep in mind that `purgeMessages` will not delete all messages at once.
+
+Example:
+
+```java
+// Delete a number of messages
+void deleteMessages(MessageChannel channel, int amount) {
+  channel.getIterableHistory()
+    .takeAsync(amount) // CompletableFuture<List<Message>>
+    .thenAccept(channel::purgeMessages); // bulk deletes the messages from the channel (if possible)
+}
+
+// Delete messages up to the specified time
+void deleteUntil(MessageChannel channel, OffsetDateTime time) {
+  channel.getIterableHistory()
+    .takeUntil(message -> message.getTimeCreated().isAfter(time)) // Collect messages until they pass the time condition
+    .thenAccept(channel::purgeMessages); // bulk deletes the messages from the channel (if possible)
+}
+
+// Delete a number of messages for a specific author (this can be abstracted to any condition)
+void deleteFromUser(MessageChannel channel, User author, int amount) {
+  List<Message> messages = new ArrayList<>(); // First create a list for your messages
+  channel.getIterableHistory()
+    .forEachAsync(m -> { // Loop over the history and filter messages
+      if (m.getAuthor().equals(author)) messages.add(m); // Add these messages to a list (your collector)
+      return messages.size() < amount; // keep going until limit is reached (might be smart to also have a time condition here)
+    }) // This is also a CompletableFuture<Void> so you can chain a callback
+    .thenRun(() -> channel.purgeMessages(messages)); // Run after loop is over, delete the messages in your list
+}
+```
+
 ### How can I send a message to a specific channel without an event?
 
 Since you decided that you want to send a message to a specific channel you should already have either an **ID** or the **NAME and optionally GUILD (ID/NAME)** to locate this channel. Now all you need is access to the JDA instance of your bot session. This can easily be accomplished by passing the JDA instance as a parameter to the constructor of your class ([Example](#example---handling-the-jda-instance)).
