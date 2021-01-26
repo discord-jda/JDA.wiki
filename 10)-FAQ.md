@@ -10,6 +10,7 @@
 - [How can I change the Playing...?](#how-can-i-change-the-playing)
 - [What is an Emote/Emoji and what is the difference between addReaction(Emote) and addReaction(String)?](#what-is-an-emoteemoji-and-what-is-the-difference-between-addreactionemote-and-addreactionstring)
 - [Why is there a warning from SLF4J when starting up?](#why-is-there-a-warning-from-slf4j-when-starting-up)
+- [What is the best way to delete messages from history?](#what-is-the-best-way-to-delete-messages-from-history)
 - [How can I send a message to a specific channel without an event?](#how-can-i-send-a-message-to-a-specific-channel-without-an-event)
 - [How can I wait for a user response?](#how-can-i-wait-for-a-user-response)
 - [How can I find out which RestAction causes an ErrorResponseException?](#how-can-i-find-out-which-restaction-causes-an-errorresponseexception)
@@ -110,7 +111,7 @@ I recommend [Logback](https://logback.qos.ch/). You can just add it to your grad
 
 You can use [MessageChannel.getIterableHistory](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/MessageChannel.html#getIterableHistory()) to get an instance of [MessagePaginationAction](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/requests/restaction/pagination/MessagePaginationAction.html) which can be used to load messages in various ways such as `takeAsync(amount)` or `takeUntil(condition)`. This can be combined with [MessageChannel.purgeMessages](https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/MessageChannel.html#purgeMessages(java.util.List)) to bulk delete them from the channel. Keep in mind that `purgeMessages` will not delete all messages at once.
 
-Example:
+**Examples**:
 
 ```java
 // Delete a number of messages
