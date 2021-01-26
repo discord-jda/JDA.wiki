@@ -124,7 +124,7 @@ void deleteMessages(MessageChannel channel, int amount) {
 // Delete messages up to the specified time
 void deleteUntil(MessageChannel channel, OffsetDateTime time) {
   channel.getIterableHistory()
-    .takeUntil(message -> message.getTimeCreated().isAfter(time)) // Collect messages until they pass the time condition
+    .takeUntil(message -> message.getTimeCreated().isBefore(time)) // Collect messages until they pass the time condition
     .thenAccept(channel::purgeMessages); // bulk deletes the messages from the channel (if possible)
 }
 
