@@ -146,6 +146,12 @@ There are many ways to retrieve members: [Loading Members](https://github.com/DV
 
 I explained this in a bit more detail in issue [#1290](https://github.com/DV8FromTheWorld/JDA/issues/1290)
 
+### Missed 2 heartbeats! Trying to reconnect...
+
+This warning implies your event thread is too busy and will block critical events from being received. You should try to limit blocking calls and make sure your event handlers don't take up too much time. Do profiling to figure out what takes so long or create a [thread dump](https://github.com/DV8FromTheWorld/JDA/wiki/10)-FAQ#how-do-i-make-a-thread-dump) when you get this warning to see where the issue is.
+
+By default, all events are handled on the same thread they received and handled on. If you block this thread for too long then JDA cannot keep up with important lifecycle events sent by discord. Either you start writing non-blocking code (replace `complete()` with `queue()` etc.) or you use a thread pool for your event handling.
+
 ### Users/Members not in cache
 
 The default behavior in `createDefault` is to only cache members connected to voice channels.
