@@ -9,6 +9,7 @@
 - [My event listener code is not executed](#my-event-listener-code-is-not-executed)
 - [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
 - [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
+- [Missed 2 heartbeats! Trying to reconnect...](#missed-2-heartbeats-trying-to-reconnect)
 - [Users/Members not in cache](#usersmembers-not-in-cache)
 - [Listener must implement EventListener](#listener-must-implement-eventlistener)
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
