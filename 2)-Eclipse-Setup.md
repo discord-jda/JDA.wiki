@@ -48,7 +48,7 @@ To start developing with Eclipse, follow one of the guides below:
   }
   
   dependencies {
-    compile 'net.dv8tion:JDA:X.X.X_XXX'
+    implementation("net.dv8tion:JDA:X.X.X_XXX")
   }
   
   compileJava.options.encoding = 'UTF-8'
