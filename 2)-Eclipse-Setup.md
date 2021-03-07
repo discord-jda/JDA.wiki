@@ -39,12 +39,12 @@ To start developing with Eclipse, follow one of the guides below:
 
   ```gradle
   plugins {
-    id'java'
-    id'application'
-    id'com.github.johnrengelman.shadow' version '6.0.0'
+    id("java")
+    id("application")
+    id("com.github.johnrengelman.shadow") version "6.0.0"
   }
 
-  mainClassName = 'com.example.jda.Bot'
+  mainClassName = "com.example.jda.Bot"
 
   version '1.0'
 
@@ -55,10 +55,10 @@ To start developing with Eclipse, follow one of the guides below:
   }
 
   dependencies {
-    implementation 'net.dv8tion:JDA:#.#.#_###'
+    implementation("net.dv8tion:JDA:#.#.#_###")
   }
 
-  compileJava.options.encoding = 'UTF-8'
+  compileJava.options.encoding = "UTF-8"
   ```
 
 9. Adjust the version of JDA you want to use (see dependencies-section of file) and fill in your Main-Class as soon as you have one (the one containing your `public static void main(String[] args)` method)
