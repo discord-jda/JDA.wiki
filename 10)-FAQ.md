@@ -5,6 +5,7 @@
 - [What is a Guild?](#what-is-a-guild)
 - [How do I make a bot account and add it to my server?](#how-do-i-make-a-bot-account-and-add-it-to-my-server)
 - [How do I connect my bot?](#how-do-i-connect-my-bot)
+- [Does this work with Kotlin?](#does-this-work-with-kotlin]
 - [Why does method `XXX` not do anything? / What are RestActions?](#why-does-method-xxx-not-do-anything--what-are-restactions)
 - [What is sharding?](#what-is-sharding)
 - [How can I change the Playing...?](#how-can-i-change-the-playing)
@@ -46,6 +47,11 @@ public static void main(String[] args) throws Exception
     JDABuilder.createDefault(THE_TOKEN).build();
 }
 ```
+
+### Does this work with Kotlin?
+
+Yes! This library makes use of the [JSR-305](https://www.cs.umd.edu/~pugh/JSR-305.pdf) annotations to be as compatible as possible with Kotlin.
+To be more idiomatic, you can use extensions like [JDA-KTX](https://github.com/MinnDevelopment/jda-ktx) and [JDA-reactor](https://github.com/MinnDevelopment/jda-reactor).
 
 ### Why does method `XXX` not do anything? / What are RestActions?
 
