@@ -5,7 +5,7 @@
 - [What is a Guild?](#what-is-a-guild)
 - [How do I make a bot account and add it to my server?](#how-do-i-make-a-bot-account-and-add-it-to-my-server)
 - [How do I connect my bot?](#how-do-i-connect-my-bot)
-- [Does this work with Kotlin?](#does-this-work-with-kotlin]
+- [Does this work with Kotlin?](#does-this-work-with-kotlin)
 - [Why does method `XXX` not do anything? / What are RestActions?](#why-does-method-xxx-not-do-anything--what-are-restactions)
 - [What is sharding?](#what-is-sharding)
 - [How can I change the Playing...?](#how-can-i-change-the-playing)
