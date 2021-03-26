@@ -56,7 +56,8 @@ This describes the changes for older versions of IntelliJ IDEA
     sourceCompatibility = targetCompatibility = 1.8
     
     repositories {
-        jcenter()
+        mavenCentral()
+        maven("https://m2.dv8tion.net/releases")
     }
     
     dependencies {
