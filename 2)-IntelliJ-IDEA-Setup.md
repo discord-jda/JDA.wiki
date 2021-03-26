@@ -1,5 +1,7 @@
 # IntelliJ IDEA Setup
 
+![Download](https://shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fm2.dv8tion.net%2Freleases%2Fnet%2Fdv8tion%2FJDA%2Fmaven-metadata.xml&color=informational&label=Download)
+
 ## Older versions of IntelliJ IDEA
 
 This describes the changes for older versions of IntelliJ IDEA
