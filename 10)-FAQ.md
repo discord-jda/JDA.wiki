@@ -214,7 +214,7 @@ To handle failures of a specific action, read this [RestAction queue returned fa
 ### How do I test other builds?
 
 Sometimes we are working experimental or feature branches which require testing. For this testing we use [jitpack](https://jitpack.io). If you are interested in testing one of those builds you have to use [gradle](https://gradle.org) or [maven](https://maven.apache.org).
-You require the repositories `https://jitpack.io` and `https://jcenter.bintray.com` as resolvers for these builds. The format used for the version is one of the following:
+You require the repositories `https://jitpack.io`, and `https://m2.dv8tion.net/releases` as resolvers for these builds. The format used for the version is one of the following:
 
 - commit hash (7+ chars)
 - branch name (replaced `/` by `~` like `feature/thing` as `feature~thing-SNAPSHOT`)
@@ -228,7 +228,8 @@ The `artifactId` is always `JDA`.
 ```gradle
 ext.jdaVersion = 'VERSION'
 repositories {
-    jcenter()
+    mavenCentral()
+    maven { url 'https://m2.dv8tion.net/releases' }
     maven { url 'https://jitpack.io' }
 }
 dependencies {
@@ -240,7 +241,7 @@ dependencies {
 
 ```xml
 <repository>
-    <url>https://jcenter.bintray.com</url>
+    <url>https://m2.dv8tion.net</url>
 </repository>
 <repository>
     <url>https://jitpack.io</url>
