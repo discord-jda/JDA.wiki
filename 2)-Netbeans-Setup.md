@@ -14,13 +14,13 @@ To start developing with Netbeans, follow one of the guides below:
 2. **Open up the pom.xml in the Project Files**
     
     ![Pom](https://i.imgur.com/f58Dbjy.png)
-3. **Add JCenter as a repository**
+3. **Add S3 as a repository**
     ```xml
     <repositories>
         <repository>
-            <id>central</id>
-            <name>bintray</name>
-            <url>http://jcenter.bintray.com</url>
+            <id>dv8tion</id>
+            <name>m2-dv8tion</name>
+            <url>https://m2.dv8tion.net/releases</url>
         </repository>
     </repositories>
     ```
