@@ -51,7 +51,8 @@ To start developing with Eclipse, follow one of the guides below:
   sourceCompatibility = 1.8
 
   repositories {
-    jcenter()
+    mavenCentral()
+    maven("https://m2.dv8tion.net/releases")
   }
 
   dependencies {
@@ -100,9 +101,9 @@ Prerequisites: Maven-Plugin and local Maven installation
   ```xml
   <repositories>
     <repository>
-        <id>jcenter</id>
-        <name>jcenter</name>
-        <url>https://jcenter.bintray.com/</url>
+        <id>dv8tion</id>
+        <name>m2-dv8tion</name>
+        <url>https://m2.dv8tion.net/releases</url>
     </repository>
   </repositories>
   ```
