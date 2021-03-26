@@ -241,7 +241,7 @@ dependencies {
 
 ```xml
 <repository>
-    <url>https://m2.dv8tion.net</url>
+    <url>https://m2.dv8tion.net/releases</url>
 </repository>
 <repository>
     <url>https://jitpack.io</url>
