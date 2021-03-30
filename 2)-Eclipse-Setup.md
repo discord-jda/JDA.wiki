@@ -52,7 +52,9 @@ To start developing with Eclipse, follow one of the guides below:
 
   repositories {
     mavenCentral()
-    maven("https://m2.dv8tion.net/releases")
+    maven { // on kotlin dsl use `maven("https://m2.dv8tion.net/releases")` instead
+        url "https://m2.dv8tion.net/releases"
+    }
   }
 
   dependencies {
