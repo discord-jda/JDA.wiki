@@ -6,7 +6,6 @@ This is a collection of common issues and recommended solutions.
 
 - [Shutdown but the process doesn't exit](#shutdown-but-the-process-doesnt-exit)
 - [NoClassDefFoundError or ClassNotFoundException on startup](#noclassdeffounderror-or-classnotfoundexception-on-startup)
-- [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
 
 ### Discord Issues and API Limitations
 
@@ -21,6 +20,7 @@ This is a collection of common issues and recommended solutions.
 - [Missed 2 heartbeats! Trying to reconnect...](#missed-2-heartbeats-trying-to-reconnect)
 - [Listener must implement EventListener](#listener-must-implement-eventlistener)
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
+- [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
 
 ### RateLimits
 
