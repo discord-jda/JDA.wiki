@@ -8,12 +8,12 @@ This is a collection of common issues and recommended solutions.
 - [NoClassDefFoundError or ClassNotFoundException on startup](#noclassdeffounderror-or-classnotfoundexception-on-startup)
 - [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
 
-## Discord Issues and API Limitations
+### Discord Issues and API Limitations
 
 - [The provided token is invalid!](#the-provided-token-is-invalid)
 - [Can't get emoji from message](#cant-get-emoji-from-message)
 
-## Event Handling and RestActions
+### Event Handling and RestActions
 
 - [RestAction queue returned failure](#restaction-queue-returned-failure)
 - [Nothing happens when using X](#nothing-happens-when-using-x)
@@ -22,18 +22,18 @@ This is a collection of common issues and recommended solutions.
 - [Listener must implement EventListener](#listener-must-implement-eventlistener)
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
 
-## RateLimits
+### RateLimits
 
 - [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
 - [Encountered 429 or Encountered global rate limit](#encountered-429-or-encountered-global-rate-limit)
 
-## Intents and Caching
+### Intents and Caching
 
 - [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
 - [Users/Members not in cache](#usersmembers-not-in-cache)
 - [I'm getting CloseCode(4014 / Disallowed intents...)](#im-getting-closecode4014--disallowed-intents)
 
-## Interactions and Slash Commands
+### Interactions and Slash Commands
 
 - [I can't use slash commands?](#i-cant-use-slash-commands)
 - [This interaction failed](#this-interaction-failed)
