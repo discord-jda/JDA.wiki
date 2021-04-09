@@ -8,6 +8,7 @@
 - [RestAction queue returned failure](#restaction-queue-returned-failure)
 - [My event listener code is not executed](#my-event-listener-code-is-not-executed)
 - [This interaction failed](#this-interaction-failed)
+- [Interaction Followup Messages Timed out](#interaction-followup-messages-timed-out)
 - [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
 - [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
 - [Missed 2 heartbeats! Trying to reconnect...](#missed-2-heartbeats-trying-to-reconnect)
@@ -118,6 +119,10 @@ If none of the above apply to you then you might have an issue in your listener'
 
 This means you didn't acknowledge or reply to an interaction in time. You only have **3 seconds** to reply or acknowledge.
 You have to use `event.acknowledge().queue()` or `event.reply(...).queue()`. (If you don't `queue()` it won't do it)
+
+### Interaction Followup Messages Timed out 
+
+This means you sent followup messages through `CommandHook.sendMessage(...)` or similar but never acknowledged the interaction.
 
 ### Cannot get reference as it has already been Garbage Collected
 
