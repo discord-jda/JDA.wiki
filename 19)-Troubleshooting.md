@@ -1,25 +1,42 @@
 # Troubleshooting
 
-## Table of Contents
+This is a collection of common issues and recommended solutions.
+
+# Table of Contents
 
 - [Shutdown but the process doesn't exit](#shutdown-but-the-process-doesnt-exit)
+- [NoClassDefFoundError or ClassNotFoundException on startup](#noclassdeffounderror-or-classnotfoundexception-on-startup)
+- [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
+
+## Discord Issues and API Limitations
+
 - [The provided token is invalid!](#the-provided-token-is-invalid)
-- [Nothing happens when using X](#nothing-happens-when-using-x)
+- [Can't get emoji from message](#cant-get-emoji-from-message)
+
+## Event Handling and RestActions
+
 - [RestAction queue returned failure](#restaction-queue-returned-failure)
+- [Nothing happens when using X](#nothing-happens-when-using-x)
 - [My event listener code is not executed](#my-event-listener-code-is-not-executed)
-- [This interaction failed](#this-interaction-failed)
-- [Interaction Followup Messages Timed out](#interaction-followup-messages-timed-out)
-- [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
-- [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
 - [Missed 2 heartbeats! Trying to reconnect...](#missed-2-heartbeats-trying-to-reconnect)
-- [Users/Members not in cache](#usersmembers-not-in-cache)
 - [Listener must implement EventListener](#listener-must-implement-eventlistener)
 - [I can't get the previous message content from delete/update](#i-cant-get-the-previous-message-content-from-deleteupdate)
-- [Can't get emoji from message](#cant-get-emoji-from-message)
-- [Preventing use of complete() in callback threads](#preventing-use-of-complete-in-callback-threads)
-- [NoClassDefFoundError or ClassNotFoundException on startup](#noclassdeffounderror-or-classnotfoundexception-on-startup)
+
+## RateLimits
+
+- [Hit the WebSocket RateLimit](#hit-the-websocket-ratelimit)
 - [Encountered 429 or Encountered global rate limit](#encountered-429-or-encountered-global-rate-limit)
+
+## Intents and Caching
+
+- [Cannot get reference as it has already been Garbage Collected](#cannot-get-reference-as-it-has-already-been-garbage-collected)
+- [Users/Members not in cache](#usersmembers-not-in-cache)
 - [I'm getting CloseCode(4014 / Disallowed intents...)](#im-getting-closecode4014--disallowed-intents)
+
+## Interactions
+
+- [This interaction failed](#this-interaction-failed)
+- [Interaction Followup Messages Timed out](#interaction-followup-messages-timed-out)
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
 
