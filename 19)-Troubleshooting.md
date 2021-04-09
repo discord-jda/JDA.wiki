@@ -137,6 +137,7 @@ If none of the above apply to you then you might have an issue in your listener'
 
 This means you didn't acknowledge or reply to an interaction in time. You only have **3 seconds** to reply or acknowledge.
 You have to use `event.acknowledge().queue()` or `event.reply(...).queue()`. (If you don't `queue()` it won't do it)
+**Make sure your event listener code is executed.**
 
 ### Interaction Followup Messages Timed out 
 
