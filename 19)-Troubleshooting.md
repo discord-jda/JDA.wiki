@@ -2,7 +2,7 @@
 
 This is a collection of common issues and recommended solutions.
 
-# Table of Contents
+## Table of Contents
 
 - [Shutdown but the process doesn't exit](#shutdown-but-the-process-doesnt-exit)
 - [NoClassDefFoundError or ClassNotFoundException on startup](#noclassdeffounderror-or-classnotfoundexception-on-startup)
