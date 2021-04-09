@@ -33,8 +33,9 @@ This is a collection of common issues and recommended solutions.
 - [Users/Members not in cache](#usersmembers-not-in-cache)
 - [I'm getting CloseCode(4014 / Disallowed intents...)](#im-getting-closecode4014--disallowed-intents)
 
-## Interactions
+## Interactions and Slash Commands
 
+- [I can't use slash commands?](#i-cant-use-slash-commands)
 - [This interaction failed](#this-interaction-failed)
 - [Interaction Followup Messages Timed out](#interaction-followup-messages-timed-out)
 
@@ -140,6 +141,11 @@ You have to use `event.acknowledge().queue()` or `event.reply(...).queue()`. (If
 ### Interaction Followup Messages Timed out 
 
 This means you sent followup messages through `CommandHook.sendMessage(...)` or similar but never acknowledged the interaction.
+
+### I can't use slash commands?
+
+Slash Commands are currently not implemented in JDA. There is an open pull request which can be seen as a preview of the slash commands API.
+Check out this PR: https://github.com/DV8FromTheWorld/JDA/pull/1501
 
 ### Cannot get reference as it has already been Garbage Collected
 
