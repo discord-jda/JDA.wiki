@@ -3,30 +3,31 @@ The structure of the JDA repository is heavily inspired from [A Successful Git B
 
 ## Branches
 
-- [master](#master-branch)
-- [release/x](#release-branch)
-- [hotfix](#hotfix-branch)
 - [development](#development-branch)
+- [docs/development](#documentation-branch)
+- [release](#release-branch)
+- [release-x](#release-candidate-branch)
+- [hotfix](#hotfix-branch)
 - [feature/x](#feature-branch)
 - [experimental/x](#experimental-branch)
 
 -------
 
-### Master Branch
+### Release Branch
 
 This branch represents the latest stable release. If a bug is found that requires immediate handling, a [hotfix branch](#hotfix-branch) is to be based off of this branch
 and merged back into it.
 
-### Release Branch
+### Release Candidate Branch
 
-The release branches are forks of the [development branch](#development-branch) and are mainly used to prepare a release. The branch name is formatted as `release/x` where `x` would be the expected version.
+The release candidate branches are forks of the [development branch](#development-branch) and are mainly used to prepare a release. The branch name is formatted as `release-x` where `x` would be the expected version.
 
 **Based off:**
 - development
 
 **Merged into:**
 - development
-- master
+- release
 
 ### Hotfix Branch
 
@@ -35,13 +36,11 @@ These branches are used to fix critical issues on the stable release and are to 
 If a release is in the process of being established and clashes versions, the version of the unmerged release is bumped.
 
 **Based off:**
-- master
 - release
 
 **Merged into:**
 - development
 - release
-- master
 
 ### Development Branch
 
@@ -50,6 +49,13 @@ This is the core of the repository where all changes start. All Pull Requests ar
 
 **Merged into:**
 - release
+
+### Documentation Branch
+
+This is branch dedicated to updating the documentation. Since we build every change on `development`, we don't want to do a ton of "Fix typo" builds. For this reason we have this documentation branch.
+
+**Merged into:**
+- development
 
 ### Feature Branch
 
