@@ -209,7 +209,7 @@ RestAction.DEFAULT_FAILURE = Throwable::printStackTrace;
 ```
 
 Doing this will result in performance loss so it is recommended to only go to this extreme when you need to debug errors.
-To handle failures of a specific action, read this [RestAction queue returned failure](https://github.com/DV8FromTheWorld/JDA/wiki/19)-Troubleshooting#restaction-queue-returned-failure).
+To handle failures of a specific action, read this [RestAction queue returned failure](#restaction-queue-returned-failure).
 
 ### How do I test other builds?
 
