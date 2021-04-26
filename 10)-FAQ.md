@@ -233,7 +233,7 @@ repositories {
     maven { url 'https://jitpack.io' }
 }
 dependencies {
-    compile "com.github.DV8FromTheWorld:JDA:$jdaVersion"
+    implementation("com.github.DV8FromTheWorld:JDA:$jdaVersion")
 }
 ```
 
@@ -265,7 +265,7 @@ To reduce the jar size of your bot you can either use maven or gradle. Alternati
 
 1. Exclude OPUS natives if you don't need encoding/decoding of audio (With LavaPlayer you don't need these natives)
     ```gradle
-    compile("net.dv8tion:JDA:$VERSION") {
+    implementation("net.dv8tion:JDA:$VERSION") {
         exclude module: "opus-java"
     }
     ```
