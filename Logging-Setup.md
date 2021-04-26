@@ -12,7 +12,7 @@ I recommend logback-classic as it is my goto implementation. First add logback t
 
 ```gradle
 dependencies {
-    compile("ch.qos.logback:logback-classic:1.2.3")
+    implementation("ch.qos.logback:logback-classic:1.2.3")
 }
 ```
 
