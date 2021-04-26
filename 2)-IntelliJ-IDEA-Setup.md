@@ -65,7 +65,7 @@ This describes the changes for older versions of IntelliJ IDEA
     }
     
     dependencies {
-        compile "net.dv8tion:JDA:$jdaVersion"
+        implementation("net.dv8tion:JDA:$jdaVersion")
     }
     
     compileJava.options.encoding = 'UTF-8'
