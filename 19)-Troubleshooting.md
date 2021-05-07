@@ -136,12 +136,12 @@ If none of the above apply to you then you might have an issue in your listener'
 ### This interaction failed
 
 This means you didn't acknowledge or reply to an interaction in time. You only have **3 seconds** to reply or acknowledge.
-You have to use `event.acknowledge().queue()` or `event.reply(...).queue()`. (If you don't `queue()` it won't do it)
+You have to use `event.deferReply().queue()`, `event.deferEdit().queue()`, `event.editMessage(...).queue()`, or `event.reply(...).queue()`. (If you don't `queue()` it won't do it)
 <br>**Make sure your event listener code is executed.**
 
 ### Interaction Followup Messages Timed out 
 
-This means you sent followup messages through `CommandHook.sendMessage(...)` or similar but never acknowledged the interaction.
+This means you sent followup messages through `InteractionHook.sendMessage(...)` or similar but never acknowledged the interaction.
 
 ### I can't use slash commands?
 
