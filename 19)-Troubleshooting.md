@@ -36,7 +36,7 @@ This is a collection of common issues and recommended solutions.
 ### Interactions and Slash Commands
 
 - [I can't use slash commands?](#i-cant-use-slash-commands)
-- [This interaction failed](#this-interaction-failed)
+- [This interaction failed / Unknown Interaction](#this-interaction-failed--unknown-interaction)
 - [Interaction Followup Messages Timed out](#interaction-followup-messages-timed-out)
 
 Not find an answer? Try asking in [our discord server](https://discord.gg/0hMr4ce0tIl3SLv5)
