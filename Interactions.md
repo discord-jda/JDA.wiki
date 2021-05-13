@@ -52,3 +52,5 @@ When you use `deferReply` the first message sent to this webhook will act identi
 ## Buttons
 
 TODO...
+
+![Example Button Styles](https://user-images.githubusercontent.com/18090140/117976351-f595c480-b32f-11eb-8625-9e54a56e3fdd.png)
