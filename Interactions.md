@@ -48,6 +48,10 @@ Sometimes commands need more than one response. However, you can only send one i
 
 When you use `deferReply` the first message sent to this webhook will act identically to using `editOriginal(...)`. The message you send is also referred to as *deferred reply* in this case. Your deferred reply will **edit** your initial `Thinking...` message instead of sending an additional message to channel. This means you cannot use `setEphemeral` on this deferred reply since you already decided whether the message will be ephemeral through your initial acknowledgement.
 
+### Options
+
+TODO...
+
 
 ## Buttons
 
