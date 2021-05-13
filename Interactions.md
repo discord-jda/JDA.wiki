@@ -52,6 +52,14 @@ When you use `deferReply` the first message sent to this webhook will act identi
 
 TODO...
 
+### Subcommands and Groups
+
+TODO...
+
+### Permissions
+
+TODO...
+
 
 ## Buttons
 
