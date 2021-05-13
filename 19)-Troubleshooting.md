@@ -133,7 +133,7 @@ There are many reasons why your event listener might not be executed but here ar
 
 If none of the above apply to you then you might have an issue in your listener's code, at that point you should use a debugger.
 
-### This interaction failed
+### This interaction failed / Unknown Interaction
 
 This means you didn't acknowledge or reply to an interaction in time. You only have **3 seconds** to reply or acknowledge.
 You have to use `event.deferReply().queue()`, `event.deferEdit().queue()`, `event.editMessage(...).queue()`, or `event.reply(...).queue()`. (If you don't `queue()` it won't do it)
