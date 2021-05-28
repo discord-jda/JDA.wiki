@@ -3,8 +3,8 @@
 This guide will give you a brief introduction to an API for adding and handling interactions in Discord. Interactions are a way to integrate your bot features directly into the Discord User Interface. These things include features such as:
 
 - Slash Commands
-- Buttons / Selection Menus
-- Forms (soon)
+- Buttons
+- Selection Menus (soon)
 
 ### Ephemeral Messages
 
