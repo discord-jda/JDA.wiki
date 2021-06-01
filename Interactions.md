@@ -44,7 +44,7 @@ You can create commands through these methods in JDA:
 - `updateCommands()`
 - `upsertCommand(name, description)`
 
-To create global commands you need to call these on a `JDA` instance and for guild commands on a `Guild` instance. Your bot needs the `applications.commands` scope in addition to the `bot` scope for your bot invite link. Example: https://discord.com/authorize?client_id=123456789&scope=bot+applications.command <- here
+To create global commands you need to call these on a `JDA` instance and for guild commands on a `Guild` instance. Your bot needs the `applications.commands` scope in addition to the `bot` scope for your bot invite link. Example: https://discord.com/authorize?client_id=123456789&scope=bot+applications.commands <- here
 
 ### Responding to Slash Commands
 
