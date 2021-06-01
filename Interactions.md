@@ -14,7 +14,7 @@ TODO...
 
 A slash command is something you might already be familiar with from the olden times of Discord. Commands such as `/shrug` or `/me` have existed for quite a long time. With Slash Command interactions you can now make your very own commands like this!
 
-![Example Slash Commands](https://cdn.discordapp.com/attachments/831119732701659146/842358696285175867/unknown.png)
+![Example Slash Commands](https://raw.githubusercontent.com/DV8FromTheWorld/JDA/52377f69d1f3bfba909c51a449ac6b258f606956/assets/wiki/interactions/SlashCommands.png)
 
 All of these commands are used through the interactions API. They do not require the user to send an actual message in the channel and you don't have to do string parsing either.
 
@@ -40,7 +40,7 @@ The flow of a slash command response is as follows:
 This means you need to either **reply** or **deferReply**. You only have ***3 SECONDS*** to acknowledge a command.
 Since some commands may take longer than 3 seconds you may want to use `deferReply` to have more time for handling. This will instead send a `Thinking...` message to channel which is later updated by a followup message (see step 2).
 
-![Example Thinking](https://cdn.discordapp.com/attachments/831119732701659146/842361911151820830/pHMxtGsGRJ.gif)
+![Example Thinking](https://raw.githubusercontent.com/DV8FromTheWorld/JDA/52377f69d1f3bfba909c51a449ac6b258f606956/assets/wiki/interactions/DeferredReply.gif)
 
 2. Send followup messages
 
@@ -96,4 +96,4 @@ TODO...
 
 TODO...
 
-![Example Button Styles](https://support.discord.com/hc/article_attachments/1500019725621/buttons.png)
+![Example Button Styles](https://raw.githubusercontent.com/DV8FromTheWorld/JDA/52377f69d1f3bfba909c51a449ac6b258f606956/assets/wiki/interactions/ButtonExamples.png)
