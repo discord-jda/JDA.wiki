@@ -93,19 +93,6 @@ public class TagCommand extends ListenerAdapter {
 ```
 
 
-### Options
-
-TODO...
-
-### Subcommands and Groups
-
-TODO...
-
-### Permissions
-
-TODO...
-
-
 ## Buttons
 
 Every message supports a set of components within specific layouts. Currently, the only component is [Button](https://javadoc.jitpack.io/com/github/dv8fromtheworld/jda/fe6dc24/javadoc/net/dv8tion/jda/api/interactions/components/Button.html) and the only layout is [ActionRow](https://javadoc.jitpack.io/com/github/dv8fromtheworld/jda/fe6dc24/javadoc/net/dv8tion/jda/api/interactions/components/ActionRow.html).
