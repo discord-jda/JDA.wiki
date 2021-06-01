@@ -102,6 +102,25 @@ Each button can be enabled or disabled, have a specific style, label, and emoji:
 
 To add such buttons to a message you can use up to 5 ActionRows.
 
+You can add multiple ActionRows with either `setActionRows` or `addActionRows` (depending on whether you are sending or editing a message).
+For the common case of a single ActionRow you can also use `setActionRow(Button...)` or `addActionRow(Button...)`.
+
+### Handling ButtonClickEvent
+
+To properly use an interactive Button, meaning any non-link button, you need to use the **Component ID** (aka **Custom ID**, **Button ID**).
+Each non-link button requires such an ID in order to be used and this ID can also be used to then *identify* which button was pressed by the user.
+
+When a user presses one of these buttons, you will receive a `ButtonClickEvent` for the respective interaction. This event provides the configured ID with `getComponentId()`.
+
+These button interactions, or component interactions, offer 4 response types:
+
+- Reply
+- Deferred Reply
+- Edit Message
+- Deferred Edit Message
+
+The reply and deferred reply responses are identical to the Slash-Commands response types. However, these new edit response types are used to update the existing message the button is attached to. If you simply want to acknowledge that the button was pressed, you can simply do a `deferEdit()` without any further updates, which will prevent the interaction from failing on the user side.
+
 **Example**:
 
 ```java
@@ -127,7 +146,9 @@ To add such buttons to a message you can use up to 5 ActionRows.
    @Override
    public void onButtonClick(ButtonClickEvent event) {
        if (event.getComponentId().equals("hello")) {
-           event.reply("Hello :)").queue();
+           event.reply("Hello :)").queue(); // send a message in the channel
+       } else if (event.getComponentId().equals("emoji")) {
+           event.editMessage("That button didn't say click me").queue(); // update the message
        }
    }
  }
