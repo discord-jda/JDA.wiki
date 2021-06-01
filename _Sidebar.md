@@ -22,6 +22,7 @@
     - [[Blocking|7)-Using-RestAction#using-complete]]
     - [[Cancellable|7)-Using-RestAction#using-submit]]
     - [[Planning|7)-Using-RestAction#using-completeafter-submitafter-and-queueafter]]
+- [[Interactions (Slash-Commands, Buttons)|Interactions]]
 - [[Paginating Entities|7)-Paginating-Entities]]
 - [[Gateway Intents and Member Cache Policy|Gateway-Intents-and-Member-Cache-Policy]]
 - [Webhooks](https://github.com/MinnDevelopment/discord-webhooks)
