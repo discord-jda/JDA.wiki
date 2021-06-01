@@ -94,6 +94,41 @@ TODO...
 
 ## Buttons
 
-TODO...
+Every message supports a set of components within specific layouts. Currently, the only component is [Button](https://javadoc.jitpack.io/com/github/dv8fromtheworld/jda/fe6dc24/javadoc/net/dv8tion/jda/api/interactions/components/Button.html) and the only layout is [ActionRow](https://javadoc.jitpack.io/com/github/dv8fromtheworld/jda/fe6dc24/javadoc/net/dv8tion/jda/api/interactions/components/ActionRow.html).
+
+Each button can be enabled or disabled, have a specific style, label, and emoji:
 
 ![Example Button Styles](https://raw.githubusercontent.com/DV8FromTheWorld/JDA/52377f69d1f3bfba909c51a449ac6b258f606956/assets/wiki/interactions/ButtonExamples.png)
+
+To add such buttons to a message you can use up to 5 ActionRows.
+
+**Example**:
+
+```java
+ public class HelloBot extends ListenerAdapter {
+   @Override
+   public void onSlashCommand(SlashCommandEvent event) {
+       if (event.getName().equals("hello")) {
+           event.reply("Click the button to say hello")
+               .addActionRow(
+                 Button.primary("hello", "Click Me"), // Button with only a label
+                 Button.success("emoji", Emoji.fromMarkdown("<:minn:245267426227388416>"))) // Button with only an emoji
+               .queue();
+       } else if (event.getName().equals("info")) {
+           event.reply("Click the buttons for more info")
+               .addActionRow( // link buttons don't send events, they just open a link in the browser when clicked
+                   Button.link("https://github.com/DV8FromTheWorld/JDA", "GitHub")
+                     .withEmoji(Emoji.fromMarkdown("<:github:849286315580719104>")), // Link Button with label and emoji
+                   Button.link("https://ci.dv8tion.net/job/JDA/javadoc/", "Javadocs")) // Link Button with only a label
+               .queue();
+       }
+   }
+
+   @Override
+   public void onButtonClick(ButtonClickEvent event) {
+       if (event.getComponentId().equals("hello")) {
+           event.reply("Hello :)").queue();
+       }
+   }
+ }
+```
