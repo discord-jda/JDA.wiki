@@ -46,6 +46,8 @@ You can create commands through these methods in JDA:
 
 To create global commands you need to call these on a `JDA` instance and for guild commands on a `Guild` instance. Your bot needs the `applications.commands` scope in addition to the `bot` scope for your bot invite link. Example: https://discord.com/authorize?client_id=123456789&scope=bot+applications.commands <- here
 
+Once a command is created, it will continue persisting even when your bot restarts. Commands stay until the bot is either kicked or your bot explicitly deletes the command. **You don't need to create your commands every time your bot starts!**
+
 ### Responding to Slash Commands
 
 When a user tries to use one of your commands you will receive a `SlashCommandEvent`. This event needs to be handled by your event listener.
