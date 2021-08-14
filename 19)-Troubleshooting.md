@@ -35,7 +35,6 @@ This is a collection of common issues and recommended solutions.
 
 ### Interactions and Slash Commands
 
-- [I can't use slash commands?](#i-cant-use-slash-commands)
 - [This interaction failed / Unknown Interaction](#this-interaction-failed--unknown-interaction)
 - [Interaction Followup Messages Timed out](#interaction-followup-messages-timed-out)
 
@@ -143,10 +142,6 @@ You have to use `event.deferReply().queue()`, `event.deferEdit().queue()`, `even
 
 This means you sent followup messages through `InteractionHook.sendMessage(...)` or similar but never acknowledged the interaction.
 
-### I can't use slash commands?
-
-Slash Commands are currently not implemented in JDA. There is an open pull request which can be seen as a preview of the slash commands API.
-Check out this PR: https://github.com/DV8FromTheWorld/JDA/pull/1501
 
 ### Cannot get reference as it has already been Garbage Collected
 
