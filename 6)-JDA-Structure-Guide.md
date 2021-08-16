@@ -114,7 +114,7 @@ If you however want to also have nested links or other JavaDoc tags in your code
 
 ### Linking
 
-Always use the fully qualified name when you are linking to something through JavaDoc!
+If the class is not already imported, use the fully qualified name when you are linking to something through JavaDoc!
 <br>Bad: `{@link RestAction}`
 <br>Good: `{@link net.dv8tion.jda.core.requests.RestAction RestAction}`
 > Note: We also highly recommend setting an alias name as you can see in the 2nd example snippet.
@@ -122,7 +122,7 @@ Always use the fully qualified name when you are linking to something through Ja
 When you link to an external resource (such as the official api docs) you can use the `<a>` tag to create
 a hyperlink.
 <br>It is recommended to use the `target="_blank"` tag.
-<br>Example: `<a href="https://home.dv8tion.net:8080/job/JDA" target="_blank">Download JDA</a>`
+<br>Example: `<a href="https://ci.dv8tion.net/job/JDA" target="_blank">Download JDA</a>`
 
 **Hint**: Sometimes it helps to link other methods in the description and then also including an `@see #otherMethod` at the very bottom.
 
