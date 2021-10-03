@@ -4,7 +4,6 @@ This guide will give you a brief introduction to an API for adding and handling 
 
 - Slash Commands
 - Buttons
-- Selection Menus (soon)
 
 ### Ephemeral Messages
 
