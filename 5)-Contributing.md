@@ -30,25 +30,25 @@
     $ git remote add upstream https://github.com/DV8FromTheWorld/JDA.git
     ```
 
-5. Create branch based on `upstream/development` (or `upstream/docs/development` for documentation changes)
+5. Create branch based on `upstream/master`
     
     ```sh
-    $ git fetch upstream development
+    $ git fetch upstream master
     From https://github.com/DV8FromTheWorld/JDA
      * branch              development -> FETCH_HEAD
-     * [new branch]        development -> upstream/development
+     * [new branch]        development -> upstream/master
 
-    $ git checkout -b patch-1 upstream/development
+    $ git checkout -b patch-1 upstream/master
     Switched to a new branch 'patch-1'
     ```
 
 ## Making Changes
 
-Depending on your changes there are certain rules you have to follow if you expect
+Depending on your changes, there are certain rules you have to follow if you expect
 your Pull Request to be merged.
 
 **Note**: It is recommended to create a new remote branch for each Pull Request. 
-Based on the current `upstream/development` (or `upstream/docs/development`) changes!
+Based on the current `upstream/master`!
 
 1. Adding a new Method or Class
     - If your addition is not internal (e.g. an impl class or private method) you have to write documentation.
@@ -97,7 +97,7 @@ Based on the current `upstream/development` (or `upstream/docs/development`) cha
     ![open pull request](https://i.imgur.com/YpRISyh.png)
 
 4. Set base branch to 
-    `base fork: DV8FromTheWorld/JDA` `base: development` (OR `base: docs/development`)
+    `base fork: DV8FromTheWorld/JDA` `base: master`
 
 5. Allow edits from Maintainers
 
