@@ -35,8 +35,8 @@
     ```sh
     $ git fetch upstream master
     From https://github.com/DV8FromTheWorld/JDA
-     * branch              development -> FETCH_HEAD
-     * [new branch]        development -> upstream/master
+     * branch              master -> FETCH_HEAD
+     * [new branch]        master -> upstream/master
 
     $ git checkout -b patch-1 upstream/master
     Switched to a new branch 'patch-1'
