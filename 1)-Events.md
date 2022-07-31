@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/introduction/events](https://jda.wiki/introduction/events/)
+
+***
+
 # Events
 
 ## Registering your Listener
