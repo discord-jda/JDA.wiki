@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/using-jda/troubleshooting](https://jda.wiki/using-jda/troubleshooting/)
+
+***
+
 # Troubleshooting
 
 This is a collection of common issues and recommended solutions.
