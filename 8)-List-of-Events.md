@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/introduction/events-list](https://jda.wiki/introduction/events-list/)
+
+***
+
 # List of Events
 
  - [Core Events](#core-events)
