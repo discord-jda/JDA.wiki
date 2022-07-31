@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/contributing/repository-structure](https://jda.wiki/contributing/repository-structure/)
+
+***
+
 # Repository Structure
 The structure of the JDA repository is heavily inspired from [A Successful Git Branching Model](http://nvie.com/posts/a-successful-git-branching-model/)
 
