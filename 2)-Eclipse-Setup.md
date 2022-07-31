@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/setup/eclipse](https://jda.wiki/setup/eclipse/)
+
+***
+
 ## How to start developing with Eclipse
 
 [ ![Download](https://shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fm2.dv8tion.net%2Freleases%2Fnet%2Fdv8tion%2FJDA%2Fmaven-metadata.xml&color=informational&label=Download) ](https://ci.dv8tion.net/job/JDA/lastSuccessfulBuild/)
