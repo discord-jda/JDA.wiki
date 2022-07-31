@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/contributing/structure-guide](https://jda.wiki/contributing/structure-guide/)
+
+***
+
 # How does JDA stay consistent in its code style and structure?
 
 On this page we will try to concentrate all structure and code style guides that we ourself
