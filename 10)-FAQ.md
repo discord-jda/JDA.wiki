@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/introduction/faq](https://jda.wiki/introduction/faq/)
+
+***
+
 # Frequently Asked Questions
 
 ## Summary
