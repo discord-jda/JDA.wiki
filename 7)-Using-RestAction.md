@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/using-jda/using-restaction](https://jda.wiki/using-jda/using-restaction/)
+
+***
+
 # What is a RestAction?
 
 If you understand RestAction you understand JDA.
