@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/using-jda/separation-of-concerns](https://jda.wiki/using-jda/separation-of-concerns/)
+
+***
+
 # Separation of Concerns
 
 In JDA we follow the pattern of [Separation of Concerns](https://en.wikipedia.org/wiki/Separation_of_concerns) (SoC) for our entities.
