@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/setup/logging](https://jda.wiki/setup/logging/)
+
+***
+
 When you setup a JDA project you should also setup a logging implementation for SLF4J. This is only necessary if you get a warning like this on startup:
 
 ```none
