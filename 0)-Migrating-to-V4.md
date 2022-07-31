@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/introduction/migration-v3-v4](https://jda.wiki/introduction/migration-v3-v4/)
+
+***
+
 # Migration Guide 3.X to 4.X
 
 This version includes a number of breaking changes.
