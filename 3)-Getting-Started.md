@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/using-jda/getting-started](https://jda.wiki/using-jda/getting-started/)
+
+***
+
 # Making a Ping-Pong Bot
 
 ## Creating a Discord Bot
