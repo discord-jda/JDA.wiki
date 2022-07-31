@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/using-jda/paginating-entities](https://jda.wiki/using-jda/paginating-entities/)
+
+***
+
 # PaginationAction
 
 In some scenarios the Discord API allows to _paginate_ endpoints to retrieve entities in bulks.
