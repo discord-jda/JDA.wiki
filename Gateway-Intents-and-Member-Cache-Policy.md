@@ -11,6 +11,10 @@
 [setMemberCachePolicy]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/JDABuilder.html#setMemberCachePolicy(net.dv8tion.jda.api.utils.MemberCachePolicy)
 [loadMembers]: https://ci.dv8tion.net/job/JDA/javadoc/net/dv8tion/jda/api/entities/Guild.html#loadMembers()
 
+# This wiki page is migrating to [jda.wiki/using-jda/gateway-intents-and-member-cache-policy](https://jda.wiki/using-jda/gateway-intents-and-member-cache-policy/)
+
+***
+
 # Gateway Intents
 
 In version **4.2.0** we have introduced the [`GatewayIntent`][GatewayIntent] enum. This marks a change in the way bots will work in the future.
