@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/contributing/contributing](https://jda.wiki/contributing/contributing/)
+
+***
+
 ## Setting up your Environment
 
 
