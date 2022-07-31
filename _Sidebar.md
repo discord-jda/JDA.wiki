@@ -1,3 +1,5 @@
+# The Wiki is Migrating to [jda.wiki](https://jda.wiki/)
+
 ## Introduction
 
 - [[Home]]
