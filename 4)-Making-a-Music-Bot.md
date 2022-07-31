@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/using-jda/making-a-music-bot](https://jda.wiki/using-jda/making-a-music-bot/)
+
+***
+
 # What do I need to get started?
 
 1. [[Setup your project|2)-Setup]]
