@@ -1,4 +1,11 @@
+# This wiki page is migrating to [jda.wiki/introduction/jda](https://jda.wiki/introduction/jda/)
+
+***
+
+
+
 # JDA (Java Discord API)
+
 JDA strives to provide a clean and full wrapping of the Discord REST api and its Websocket-Events for Java.
 > Note: If you have any suggestions/questions/feedback for this wiki please contact Minn#6688 or DV8FromTheWorld#6297 via [Discord](https://discord.gg/0hMr4ce0tIk3pSjp)
 
