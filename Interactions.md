@@ -1,3 +1,7 @@
+# This wiki page is migrating to [jda.wiki/using-jda/interactions](https://jda.wiki/using-jda/interactions/)
+
+***
+
 # Interactions
 
 This guide will give you a brief introduction to an API for adding and handling interactions in Discord. Interactions are a way to integrate your bot features directly into the Discord User Interface. These things include features such as:
