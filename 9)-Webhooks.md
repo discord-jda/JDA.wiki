@@ -1,6 +1,7 @@
 # Webhook Support is moving to [discord-webhooks](https://github.com/MinnDevelopment/discord-webhooks)
+# Webhooks are no longer supported in JDA.
 
-# Webhooks
+## Webhooks
 
 In this section we break down how JDA allows to look at and send to webhooks.
 
@@ -9,14 +10,14 @@ In this section we break down how JDA allows to look at and send to webhooks.
 
 In the Discord client webhooks are used to send messages and files to specific channels using a webhook endpoint.
 
-## Using Webhooks
+### Using Webhooks
 
 Webhooks do not require a Discord account and thus do not have to be used with a running JDA instance.
 <br>JDA allows to get webhook objects from a TextChannel and from a Guild:
 <br>[`guild.getWebhooks(): RestAction<List<Webhook>>`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/TextChannel.html#getWebhooks--),
 [`channel.getWebhooks(): RestAction<List<Webhook>>`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Guild.html#getWebhooks--)
 
-### Sending to Webhooks
+#### Sending to Webhooks
 
 We provide a class called [`WebhookClient`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/webhook/WebhookClient.html)
 which allows to send messages to a single Webhook and automatically handles rate limits.
@@ -25,7 +26,7 @@ These builders require either a `Webhook` instance or the id and token for a Web
 
 **_Remember that these clients have an internal pool that can be changed from the WebhookClientBuilder and should be closed with WebhookClient.close()_**
 
-#### Example: Getting a Client
+##### Example: Getting a Client
 ```java
 Webhook webhook; // some webhook instance
 WebhookClientBuilder builder = webhook.newClient();
@@ -39,7 +40,7 @@ which allows to set a **username** and **avatar** for each message!
 Creating WebhookMessages is also done through a builder via [`WebhookMessageBuilder`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/webhook/WebhookMessageBuilder.html).
 <br>In addition you can send simple [`Message`](http://home.dv8tion.net:8080/job/JDA/javadoc/net/dv8tion/jda/core/entities/Message.html) instances or extend them by providing them to the WebhookMessageBuilder constructor.
 
-#### Example: Sending
+##### Example: Sending
 ```java
 WebhookMessageBuilder builder = new WebhookMessageBuilder();
 builder.setContent("This is a normal message content");
@@ -69,7 +70,7 @@ cluster.addWebhooks(webhook);
 
 Due to the WebhookCluster being a central control unit it allows both **broadcasting** and **multicasting** messages to registered Webhooks.
 <br>Broadcasting will send a message to every Webhook and Multicasting will send a message to a filtered selection of Webhooks.
-#### Example: Broadcast & Multicast
+##### Example: Broadcast & Multicast
 ```java
 cluster.broadcast("PSA: JDA is pretty powerful");
 WebhookMessage message = new WebhookMessageBuilder().setContent("This is only for you: I love you <3").build();
